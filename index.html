@@ -79,11 +79,18 @@ body{background:#171615;color:#f3eee7}
 @media(max-width:650px){.menu-card{padding:20px 15px}.menu-card .controls{max-height:31vh;overflow:auto}.menu-title{font-size:44px}}
 
 </style>
+<script type="importmap">
+{"imports":{
+ "three":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js",
+ "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/",
+ "three/":"https://cdn.jsdelivr.net/npm/three@0.188.0/"
+}}
+</script>
 </head>
 <body>
 <canvas id="game" aria-label="Yakima 3D game"></canvas>
 <div id="hud">
-  <div class="brand glass"><b>YAKIMA PROJECT</b><span>YAKIMA VALLEY · AFTERGLOW BUILD 016</span></div>
+  <div class="brand glass"><b>YAKIMA PROJECT</b><span>YAKIMA VALLEY · AFTERGLOW BUILD 017</span></div>
   <div class="stats glass"><div class="statlabel">CASH</div><div class="statvalue" id="cashReadout">$100.00</div><div class="statlabel">TIME / SKY</div><div class="statvalue" id="timeReadout">DAY · 12:00</div><div class="statlabel">MOVEMENT</div><div class="statvalue" id="movementReadout">IDLE</div><div class="statlabel">POLICE ATTENTION</div><div class="statvalue wanted-stars" id="wantedReadout">☆☆☆☆☆</div><div class="statlabel">SYSTEM / FPS · DRAW CALLS</div><div class="statvalue" id="perfReadout">WARMING UP</div></div>
   <div class="actions"><button class="btn primary" id="mapButton">MAP [M]</button><button class="btn" id="settingsButton">SETTINGS [O]</button></div>
   <div class="help glass"><b>W / A / S / D</b> move · <b>SHIFT</b> jog · <b>SPACE</b> jump<br><b>Q</b> scanner focus · <b>LEFT CLICK</b> scan pulse<br><b>RIGHT MOUSE</b> hold to look around<br><b>E</b> interact · hold <b>E</b> inventory<br><b>R</b> handbrake while driving · <b>M</b> map · <b>O</b> settings</div>
@@ -98,9 +105,9 @@ body{background:#171615;color:#f3eee7}
   <div class="product"><div class="emoji">🍎</div><b>Apple</b><div class="price">$1.00</div><button data-item="apple">BUY</button></div>
   <div class="product"><div class="emoji">🍊</div><b>Orange</b><div class="price">$1.00</div><button data-item="orange">BUY</button></div>
 </div><div class="shopstatus" id="shopStatus">Choose a drink or fruit.</div></div></div>
-<div id="startScreen" style="display:flex"><div class="startcard menu-card"><div class="eyebrow">AN ORIGINAL OPEN-WORLD STORY · WASHINGTON</div><div class="menu-kicker">YAKIMA VALLEY / 1980s-INSPIRED NIGHTLIFE</div><h1 class="menu-title">AFTERGLOW <span>YAKIMA</span></h1><p>Warm asphalt. Long valley sunsets. Neon storefronts. A changing city that feels lived in. Explore a fictionalized Yakima district built for this original open-world project.</p><div class="menu-divider"></div><div class="controls"><div class="control"><b>W / A / S / D</b><span>Move around</span></div><div class="control"><b>SHIFT</b><span>Jog</span></div><div class="control"><b>RIGHT MOUSE</b><span>Hold to look</span></div><div class="control"><b>Q</b><span>Toggle scanner focus</span></div><div class="control"><b>SPACE</b><span>Jump</span></div><div class="control"><b>E</b><span>Tap to interact · hold for inventory</span></div><div class="control"><b>R</b><span>Handbrake / drift</span></div><div class="control"><b>W A S D</b><span>Drive when in the car</span></div><div class="control"><b>M</b><span>Open custom map</span></div><div class="control"><b>O</b><span>Settings</span></div></div><button id="startButton">ENTER THE VALLEY</button><div class="menu-foot">SINGLE PLAYER · LOCAL SAVE · BUILD 016</div></div></div>
-<div id="loadingScreen" aria-live="polite"><div class="loading-card"><div class="eyebrow">YAKIMA VALLEY · BUILD 016</div><h2>SETTING THE SCENE</h2><p id="loadStatus">Warming the evening light…</p><div class="load-track"><div id="loadBar"></div></div><div class="load-meta"><span id="loadPct">0%</span><span>STREAMING PLAYER · MATERIALS · LIGHTING</span></div><div class="load-tip" id="loadTip">Tip: hold right mouse to look around.</div></div></div>
-<div id="errorScreen"><div class="startcard"><div class="eyebrow">STARTUP ERROR · BUILD 016</div><h1>3D ENGINE DID NOT LOAD</h1><p>The game could not finish starting. Check the message below, then reload the page.</p><div id="errorText"></div><button class="btn primary" style="margin-top:16px;width:100%" onclick="location.reload()">RELOAD GAME</button></div></div>
+<div id="startScreen" style="display:flex"><div class="startcard menu-card"><div class="eyebrow">AN ORIGINAL OPEN-WORLD STORY · WASHINGTON</div><div class="menu-kicker">YAKIMA VALLEY / 1980s-INSPIRED NIGHTLIFE</div><h1 class="menu-title">AFTERGLOW <span>YAKIMA</span></h1><p>Warm asphalt. Long valley sunsets. Neon storefronts. A changing city that feels lived in. Explore a fictionalized Yakima district built for this original open-world project.</p><div class="menu-divider"></div><div class="controls"><div class="control"><b>W / A / S / D</b><span>Move around</span></div><div class="control"><b>SHIFT</b><span>Jog</span></div><div class="control"><b>RIGHT MOUSE</b><span>Hold to look</span></div><div class="control"><b>Q</b><span>Toggle scanner focus</span></div><div class="control"><b>SPACE</b><span>Jump</span></div><div class="control"><b>E</b><span>Tap to interact · hold for inventory</span></div><div class="control"><b>R</b><span>Handbrake / drift</span></div><div class="control"><b>W A S D</b><span>Drive when in the car</span></div><div class="control"><b>M</b><span>Open custom map</span></div><div class="control"><b>O</b><span>Settings</span></div></div><button id="startButton">ENTER THE VALLEY</button><div class="menu-foot">SINGLE PLAYER · LOCAL SAVE · BUILD 017</div></div></div>
+<div id="loadingScreen" aria-live="polite"><div class="loading-card"><div class="eyebrow">YAKIMA VALLEY · BUILD 017</div><h2>SETTING THE SCENE</h2><p id="loadStatus">Warming the evening light…</p><div class="load-track"><div id="loadBar"></div></div><div class="load-meta"><span id="loadPct">0%</span><span>STREAMING PLAYER · MATERIALS · LIGHTING</span></div><div class="load-tip" id="loadTip">Tip: hold right mouse to look around.</div></div></div>
+<div id="errorScreen"><div class="startcard"><div class="eyebrow">STARTUP ERROR · BUILD 017</div><h1>3D ENGINE DID NOT LOAD</h1><p>The game could not finish starting. Check the message below, then reload the page.</p><div id="errorText"></div><button class="btn primary" style="margin-top:16px;width:100%" onclick="location.reload()">RELOAD GAME</button></div></div>
 <script>
 // Install a tiny boot listener before the large 3D module initializes. This captures
 // an early click and reports module/import errors instead of leaving a dead start button.
@@ -125,20 +132,18 @@ window.__yakimaBoot={startRequested:false,moduleReady:false,started:false};
     if(target&&target.tagName==='SCRIPT')fail('A game script or 3D engine module failed to load. Check your internet connection or try reloading. '+(target.src||''));
     else if(event.message)fail('Game startup error: '+event.message);
   },true);
-  window.addEventListener('unhandledrejection',(event)=>fail('Game startup promise failed: '+(event.reason?.message||event.reason||'unknown error')));
+  window.addEventListener('unhandledrejection',(event)=>window.__yakimaBoot.moduleReady?console.warn('Non-fatal:',event.reason):fail('Game startup promise failed: '+(event.reason?.message||event.reason||'unknown error')));
 })();
 </script>
 <script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js';
-import { mergeGeometries } from 'https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/utils/BufferGeometryUtils.js';
-import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/loaders/GLTFLoader.js';
-import { KTX2Loader } from 'https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/loaders/KTX2Loader.js';
-import { MeshoptDecoder } from 'https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/libs/meshopt_decoder.module.js';
+import * as THREE from 'three';
+// Addons are optional: each loads dynamically so one failed download cannot stop the game.
+const mergeGeometries=await import('three/addons/utils/BufferGeometryUtils.js').then(m=>m.mergeGeometries).catch(err=>{console.warn('Geometry merging unavailable.',err);return null;});
 // Visual pipeline is initialized with dynamic imports so a post-processing CDN hiccup never blocks the base game.
 let composer=null,bloomPass=null,gradePass=null,postProcessingError=null;
 async function setupPostProcessing(){
  try{
-  const base='https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/postprocessing/';
+  const base='three/addons/postprocessing/';
   const [EC,RP,UB,SP,OP]=await Promise.all([import(base+'EffectComposer.js'),import(base+'RenderPass.js'),import(base+'UnrealBloomPass.js'),import(base+'ShaderPass.js'),import(base+'OutputPass.js')]);
   composer=new EC.EffectComposer(renderer);composer.addPass(new RP.RenderPass(scene,camera));
   bloomPass=new UB.UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),.34,.52,.79);composer.addPass(bloomPass);
@@ -146,16 +151,20 @@ async function setupPostProcessing(){
  }catch(err){postProcessingError=err;console.warn('Post-processing unavailable; using direct renderer.',err);composer=null;return false;}
 }
 let postProcessingReady=null;
-function renderSceneFrame(dt){if(composer){if(gradePass)gradePass.uniforms.uTime.value=animClock||0;composer.render(dt||0);}else renderer.render(scene,camera);}
+function renderSceneFrame(dt){if(composer){if(gradePass)gradePass.uniforms.uTime.value=animClock||0;try{composer.render(dt||0);}catch(err){console.warn('Post-processing failed; using direct renderer.',err);composer=null;renderer.setRenderTarget(null);renderer.render(scene,camera);}}else renderer.render(scene,camera);}
 const $=s=>document.querySelector(s), gameCanvas=$('#game'), mapOverlay=$('#mapOverlay'), shopOverlay=$('#shopOverlay'), startScreen=$('#startScreen'), errorScreen=$('#errorScreen');
 let renderer;
 try{renderer=new THREE.WebGLRenderer({canvas:gameCanvas,antialias:true,powerPreference:'high-performance'});}catch(e){errorScreen.style.display='flex';$('#errorText').textContent=String(e?.message||e);throw e;}
 renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.65));renderer.setSize(innerWidth,innerHeight);
-let sharedGLTFLoader=null,sharedGLTFLoaderPromise=null;async function getSharedGLTFLoader(){if(sharedGLTFLoader)return sharedGLTFLoader;if(!sharedGLTFLoaderPromise)sharedGLTFLoaderPromise=(async()=>{await MeshoptDecoder.ready;const ktx2=new KTX2Loader().setTranscoderPath('https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/libs/basis/').detectSupport(renderer);sharedGLTFLoader=new GLTFLoader().setKTX2Loader(ktx2).setMeshoptDecoder(MeshoptDecoder);return sharedGLTFLoader;})();return sharedGLTFLoaderPromise;}
+let sharedGLTFLoader=null,sharedGLTFLoaderPromise=null;async function getSharedGLTFLoader(){if(sharedGLTFLoader)return sharedGLTFLoader;if(!sharedGLTFLoaderPromise)sharedGLTFLoaderPromise=(async()=>{const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');const loader=new GLTFLoader();
+try{const {KTX2Loader}=await import('three/addons/loaders/KTX2Loader.js');loader.setKTX2Loader(new KTX2Loader().setTranscoderPath('https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/libs/basis/').detectSupport(renderer));}catch(err){console.warn('KTX2 textures unavailable.',err);}
+try{const {MeshoptDecoder}=await import('three/addons/libs/meshopt_decoder.module.js');await MeshoptDecoder.ready;loader.setMeshoptDecoder(MeshoptDecoder);}catch(err){console.warn('Meshopt decoder unavailable.',err);}
+sharedGLTFLoader=loader;return loader;})();return sharedGLTFLoaderPromise;}
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.30;renderer.sortObjects=true;
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x9eb5c2);scene.fog=new THREE.Fog(0x9eb5c2,260,1450);
 const camera=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,5200);
 postProcessingReady=setupPostProcessing();
+let collisionGrid=null,regionalWorldReady=false,regionalHalfW=0,regionalHalfH=0;
 let cameraYaw=0,cameraPitch=.18,cameraDistance=7.8,sensitivity=1;
 try{const n=Number(localStorage.getItem('yakimaSensitivity'));if(n>=.2&&n<=2.5)sensitivity=n;}catch(_){}
 $('#sensitivitySlider').value=String(sensitivity);$('#sensitivityValue').textContent=sensitivity.toFixed(2)+'x';
@@ -455,6 +464,7 @@ function createPlayerCar(){
 const playerCar=createPlayerCar();let inCar=false;
 // A distinct local patrol cruiser: a gameplay pursuit system, not copied police branding.
 function createPatrolCruiser(){
+ const chrome=mat(0xadb2ad,.24,.82);
  const root=playerCar.root.clone(true);root.userData.dynamicRoot=true;root.scale.setScalar(1.035);root.position.set(78,0,78);root.visible=false;scene.add(root);const patrolDetails=new THREE.Group();patrolDetails.name='PoliceLiveryAndEmergencyEquipment';root.add(patrolDetails);
  const whitePaint=new THREE.MeshPhysicalMaterial({color:0xe9e5d9,roughness:.38,metalness:.22,clearcoat:.7});
  const originalPaint=playerCar.paint;root.traverse(o=>{if(o.isMesh&&o.material===originalPaint)o.material=whitePaint;});
@@ -766,7 +776,8 @@ async function startGame(){
   [100,'The city is ready.','Hold E near the driver door to enter the sedan.']
  ];
  try{
-   const [postReady,characterReady,vehicleReady,gisReady]=await Promise.all([postProcessingReady||Promise.resolve(false),loadCharacterAsset(p=>{const n=Math.min(82,Math.round(65+p*17));bar.style.width=n+'%';pct.textContent=n+'%';status.textContent='Loading the rigged player model and animation set…';tip.textContent='Preparing full character movement clips.';}),loadPlayerVehicleAsset(),Promise.race([worldGISPromise,new Promise(resolve=>setTimeout(()=>resolve(false),15000))])]);
+   const within=p=>Promise.race([p,new Promise(resolve=>setTimeout(()=>resolve(false),20000))]);
+   const [postReady,characterReady,vehicleReady,gisReady]=await Promise.all([postProcessingReady||Promise.resolve(false),within(loadCharacterAsset(p=>{const n=Math.min(82,Math.round(65+p*17));bar.style.width=n+'%';pct.textContent=n+'%';status.textContent='Loading the rigged player model and animation set…';tip.textContent='Preparing full character movement clips.';})),within(loadPlayerVehicleAsset()),Promise.race([worldGISPromise,new Promise(resolve=>setTimeout(()=>resolve(false),15000))])]);
    for(let i=0;i<stages.length;i++){
      if(i===0){started=true;window.__yakimaBoot.started=true;clock.getDelta();}
      try{renderSceneFrame(0);}catch(err){throw err;}
@@ -1029,13 +1040,13 @@ async function buildGISWorld(payload){
    }
    if(i%100===99)await new Promise(resolve=>requestAnimationFrame(()=>resolve()));
   }
-  for(let i=0;i<buildingGeos.length;i++){if(gableBuffers[i].idx.length){const gg=new THREE.BufferGeometry();gg.setAttribute('position',new THREE.Float32BufferAttribute(gableBuffers[i].p,3));gg.setIndex(gableBuffers[i].idx);gg.computeVertexNormals();buildingGeos[i].push(gg);}if(!buildingGeos[i].length)continue;let merged=null;try{merged=mergeGeometries(buildingGeos[i],false);}catch(e){merged=null;}if(merged){merged.computeBoundingSphere();const mesh=new THREE.Mesh(merged,wallMats[i]);mesh.castShadow=true;mesh.receiveShadow=true;mesh.userData.noBatch=true;scene.add(mesh);}for(const g of buildingGeos[i])g.dispose();}
+  for(let i=0;i<buildingGeos.length;i++){if(gableBuffers[i].idx.length){const gg=new THREE.BufferGeometry();gg.setAttribute('position',new THREE.Float32BufferAttribute(gableBuffers[i].p,3));gg.setIndex(gableBuffers[i].idx);gg.computeVertexNormals();buildingGeos[i].push(gg);}if(!buildingGeos[i].length)continue;let merged=null;try{merged=mergeGeometries(buildingGeos[i],false);}catch(e){merged=null;}if(merged){merged.computeBoundingSphere();const mesh=new THREE.Mesh(merged,wallMats[i]);mesh.castShadow=true;mesh.receiveShadow=true;mesh.userData.noBatch=true;scene.add(mesh);for(const g of buildingGeos[i])g.dispose();}else for(const g of buildingGeos[i]){const mesh=new THREE.Mesh(g,wallMats[i]);mesh.castShadow=true;mesh.receiveShadow=true;scene.add(mesh);}}
   buildRoofs();buildDetailInstances();
   $('#mapStatus').textContent='3D region: '+built.toLocaleString()+' individual building footprints · '+houseCount.toLocaleString()+' residential houses · '+shopCount.toLocaleString()+' commercial buildings · '+industrialCount.toLocaleString()+' industrial properties.';
   rebuildCollisionGrid();regionalWorldReady=true;
   // A broad Yakima River corridor sits east of the main street network, with a greenway strip along its banks.
   const riverPts=[new THREE.Vector3(1330,.015,-regionalHalfH*.95),new THREE.Vector3(1390,.015,-regionalHalfH*.65),new THREE.Vector3(1320,.015,-regionalHalfH*.32),new THREE.Vector3(1455,.015,0),new THREE.Vector3(1395,.015,regionalHalfH*.28),new THREE.Vector3(1510,.015,regionalHalfH*.58),new THREE.Vector3(1440,.015,regionalHalfH*.95)];
-  function waterRibbon(points,width){const curve=new THREE.CatmullRomCurve3(points);const verts=[],inds=[];const samples=220;for(let i=0;i<=samples;i++){const t=i/samples,p=curve.getPoint(t),tan=curve.getTangent(t),nx=-tan.z,nz=tan.x,len=Math.hypot(nx,nz)||1;nx/=len;nz/=len;verts.push(p.x-nx*width*.5,p.y,p.z-nz*width*.5,p.x+nx*width*.5,p.y,p.z+nz*width*.5);if(i<samples){const a=i*2;inds.push(a,a+1,a+3,a,a+3,a+2);}}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));g.setIndex(inds);g.computeVertexNormals();const m=new THREE.Mesh(g,waterMat);m.userData.noBatch=true;m.receiveShadow=false;scene.add(m);return m;}
+  function waterRibbon(points,width){const curve=new THREE.CatmullRomCurve3(points);const verts=[],inds=[];const samples=220;for(let i=0;i<=samples;i++){const t=i/samples,p=curve.getPoint(t),tan=curve.getTangent(t);let nx=-tan.z,nz=tan.x;const len=Math.hypot(nx,nz)||1;nx/=len;nz/=len;verts.push(p.x-nx*width*.5,p.y,p.z-nz*width*.5,p.x+nx*width*.5,p.y,p.z+nz*width*.5);if(i<samples){const a=i*2;inds.push(a,a+1,a+3,a,a+3,a+2);}}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));g.setIndex(inds);g.computeVertexNormals();const m=new THREE.Mesh(g,waterMat);m.userData.noBatch=true;m.receiveShadow=false;scene.add(m);return m;}
   worldRiverMesh=waterRibbon(riverPts,84);
   const greenway=waterRibbon(riverPts.map(p=>new THREE.Vector3(p.x-58,.008,p.z)),18);greenway.material=new THREE.MeshStandardMaterial({color:0x81996d,roughness:1});
   // Populate a readable set of local anchors on the data-driven terrain.
