@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#141a1e" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <title>Yakima Project | Player Prototype 003</title>
+  <style>
+    :root{color-scheme:dark;--panel:rgba(16,22,27,.84);--line:rgba(255,255,255,.14);--muted:#aab5bc;--text:#f2f5f6;--accent:#d9ad79;--cyan:#67d7dc}
+    *{box-sizing:border-box}
+    html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#aebcc5;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    #game{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none}
+    #hud{position:fixed;inset:0;pointer-events:none;color:var(--text)}
+    .brand,.stats,.help,.top-actions,.panel{background:var(--panel);border:1px solid var(--line);box-shadow:0 8px 26px rgba(0,0,0,.16);backdrop-filter:blur(10px)}
+    .brand{position:absolute;top:16px;left:18px;padding:10px 13px;border-radius:9px}
+    .brand strong{display:block;font-size:12px;letter-spacing:.19em;font-weight:850}
+    .brand span{display:block;margin-top:4px;font-size:10px;color:var(--muted);letter-spacing:.11em}
+    .stats{position:absolute;top:16px;right:18px;min-width:145px;padding:9px 12px;border-radius:9px;text-align:right}
+    .label{font-size:9px;color:var(--muted);letter-spacing:.16em}.value{margin-top:3px;font-size:12px;font-weight:750;font-variant-numeric:tabular-nums}
+    .help{position:absolute;left:18px;bottom:16px;padding:9px 12px;border-radius:9px;color:var(--muted);font-size:10px;line-height:1.8}.help b{color:var(--text)}
+    .top-actions{pointer-events:auto;position:absolute;right:18px;top:103px;display:flex;gap:7px;padding:6px;border-radius:10px}
+    .ui-button{border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.07);color:var(--text);padding:9px 12px;border-radius:7px;font-size:10px;font-weight:850;letter-spacing:.09em;cursor:pointer}
+    .ui-button:hover{background:rgba(255,255,255,.14)}.ui-button.primary{background:rgba(217,173,121,.19);border-color:rgba(217,173,121,.4)}
+    #crosshair{position:absolute;left:50%;top:50%;width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:0 0 5px rgba(0,0,0,.65);transform:translate(-50%,-50%);opacity:.55}
+    .panel{pointer-events:auto;position:absolute;right:18px;top:151px;width:min(300px,calc(100vw - 36px));padding:15px;border-radius:11px;display:none}
+    .panel h2{font-size:12px;letter-spacing:.12em;margin:0 0 12px}.panel p{color:var(--muted);font-size:11px;line-height:1.5;margin:8px 0 0}
+    .setting-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11px;color:#dce3e6}
+    input[type=range]{width:100%;accent-color:var(--accent);margin:13px 0 3px}
+    .range-note{display:flex;justify-content:space-between;color:var(--muted);font-size:9px}
+    #mapOverlay{position:fixed;inset:0;z-index:6;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(4,8,10,.75);backdrop-filter:blur(5px)}
+    .map-window{width:min(900px,100%);max-height:95vh;overflow:auto;background:#171f20;border:1px solid rgba(255,255,255,.18);border-radius:14px;box-shadow:0 24px 80px rgba(0,0,0,.5);padding:15px}
+    .map-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}.map-head h2{margin:0;font-size:13px;letter-spacing:.15em}.map-head span{display:block;margin-top:4px;color:#9eaaa5;font-size:10px;letter-spacing:.1em}
+    #mapCanvas{display:block;width:100%;height:min(66vh,650px);min-height:340px;border-radius:8px;background:#d9d6cc;border:1px solid rgba(255,255,255,.12);z-index:1}.leaflet-container{font:12px Inter,ui-sans-serif,system-ui,sans-serif}.leaflet-control-attribution{font-size:10px!important}.map-foot{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;color:#aeb9b4;font-size:10px}.map-foot a{color:#d9c39e}.map-status{color:#d9c39e;font-size:10px;margin-top:8px}
+    #startScreen,#errorScreen{position:fixed;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;padding:22px;background:linear-gradient(130deg,rgba(18,25,31,.82),rgba(19,29,34,.55));color:#f4f5f6}
+    .card{width:min(460px,100%);padding:27px;text-align:center;background:rgba(17,23,28,.93);border:1px solid rgba(255,255,255,.17);border-radius:15px;box-shadow:0 20px 70px rgba(0,0,0,.35);backdrop-filter:blur(15px)}
+    .eyebrow{color:var(--accent);font-size:10px;letter-spacing:.24em;font-weight:850}h1{margin:11px 0 7px;font-size:clamp(25px,5vw,36px);letter-spacing:-.045em}.subtitle{margin:0 auto 19px;max-width:340px;color:#b4bec5;font-size:13px;line-height:1.6}
+    .control-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 20px;text-align:left}.control{padding:9px 10px;border:1px solid rgba(255,255,255,.1);border-radius:8px;background:rgba(255,255,255,.035)}.control b{display:block;font-size:11px}.control span{display:block;margin-top:3px;color:#a8b2b9;font-size:10px}
+    #startButton{width:100%;border:0;border-radius:8px;padding:13px 18px;cursor:pointer;background:#d5a36a;color:#1a1b1c;font-size:12px;font-weight:900;letter-spacing:.13em}
+    #errorScreen{display:none;z-index:10}#errorScreen .card{text-align:left}#errorText{color:#c8d0d5;font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+    @media(max-width:600px){.brand{top:9px;left:9px;padding:8px 9px}.stats{top:9px;right:9px;min-width:120px;padding:8px 9px}.top-actions{top:91px;right:9px}.help{left:9px;bottom:9px;font-size:9px}.panel{top:139px;right:9px}.card{padding:21px 17px}.map-window{padding:10px}}
+  </style>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js"}}</script>
+</head>
+<body>
+  <canvas id="game" aria-label="Yakima 3D game world"></canvas>
+  <div id="hud">
+    <div class="brand"><strong>YAKIMA PROJECT</strong><span>PLAYER TEST · BUILD 003</span></div>
+    <div class="stats"><div class="label">POSITION X / Z</div><div class="value" id="positionReadout">0.0 / 0.0</div><div class="label" style="margin-top:7px">MOVEMENT</div><div class="value" id="movementReadout">IDLE</div><div class="label" style="margin-top:7px">ITEM</div><div class="value">FIELD SCANNER</div></div>
+    <div class="top-actions"><button class="ui-button primary" id="mapButton" type="button">MAP [M]</button><button class="ui-button" id="settingsButton" type="button">SETTINGS [O]</button></div>
+    <div class="help"><b>W A S D</b> &nbsp; move<br><b>SHIFT</b> &nbsp; jog &nbsp; <b>RIGHT MOUSE</b> &nbsp; hold to look<br><b>LEFT CLICK</b> &nbsp; scanner pulse &nbsp; <b>M</b> &nbsp; map</div>
+    <div id="crosshair"></div>
+    <div class="panel" id="settingsPanel"><h2>GAME SETTINGS</h2><div class="setting-row"><span>Camera sensitivity</span><strong id="sensitivityValue">1.00x</strong></div><input id="sensitivitySlider" type="range" min="0.20" max="2.50" step="0.05" value="1.00"><div class="range-note"><span>Slow</span><span>Fast</span></div><p>Hold right mouse and move to rotate the camera. Your sensitivity is saved in this browser.</p></div>
+  </div>
+
+  <div id="mapOverlay" role="dialog" aria-modal="true" aria-label="Yakima and Union Gap live street map">
+    <div class="map-window"><div class="map-head"><div><h2>YAKIMA VALLEY</h2><span>LIVE STREET MAP · YAKIMA VALLEY</span></div><button class="ui-button" id="closeMapButton" type="button">CLOSE [M]</button></div><div id="mapCanvas" role="application" aria-label="Interactive real street map of Yakima and Union Gap"></div><div class="map-foot"><span>REAL STREET LAYOUT</span><span>Yakima · Selah · Union Gap</span><span>Pan and zoom with mouse or touch</span></div><div class="map-status" id="mapStatus">Map tiles load from OpenStreetMap when the map opens.</div></div>
+  </div>
+
+  <div id="startScreen"><div class="card"><div class="eyebrow">YAKIMA, WASHINGTON</div><h1>PLAYER PROTOTYPE</h1><p class="subtitle">Build 003 brings a more natural character animation, a lived-in Yakima-style street block, and a real interactive street map for Yakima and Union Gap.</p><div class="control-list"><div class="control"><b>W A S D</b><span>Move around</span></div><div class="control"><b>RIGHT MOUSE</b><span>Hold and move to look</span></div><div class="control"><b>SHIFT</b><span>Jog</span></div><div class="control"><b>LEFT CLICK</b><span>Send a scanner pulse</span></div><div class="control"><b>M</b><span>Open the area map</span></div><div class="control"><b>O</b><span>Open settings</span></div></div><button id="startButton" type="button">START WALKING</button></div></div>
+  <div id="errorScreen"><div class="card"><div class="eyebrow">STARTUP ERROR</div><h1>3D engine did not load</h1><p class="subtitle" style="text-align:left">This one-file page loads Three.js from a CDN when the website opens. Check your internet connection, then reload the page.</p><div id="errorText"></div></div></div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    const $ = selector => document.querySelector(selector);
+    const canvas=$('#game'),startScreen=$('#startScreen'),errorScreen=$('#errorScreen'),errorText=$('#errorText');
+    const positionReadout=$('#positionReadout'),movementReadout=$('#movementReadout');
+    const mapOverlay=$('#mapOverlay'),mapButton=$('#mapButton'),settingsButton=$('#settingsButton'),settingsPanel=$('#settingsPanel');
+    const sensitivitySlider=$('#sensitivitySlider'),sensitivityValue=$('#sensitivityValue');
+    let renderer;
+    try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});}catch(error){errorScreen.style.display='flex';errorText.textContent=String(error?.message||error);throw error;}
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.75));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+
+    const scene=new THREE.Scene();scene.background=new THREE.Color(0xb9c7cc);scene.fog=new THREE.Fog(0xb9c7cc,85,205);
+    const camera=new THREE.PerspectiveCamera(66,innerWidth/innerHeight,.1,360);
+    let cameraYaw=0,cameraPitch=.19,cameraDistance=6.3,sensitivity=1;
+    try{const saved=Number(localStorage.getItem('yakimaCameraSensitivity'));if(Number.isFinite(saved)&&saved>=.2&&saved<=2.5)sensitivity=saved;}catch(_){}
+    sensitivitySlider.value=String(sensitivity);sensitivityValue.textContent=sensitivity.toFixed(2)+'x';
+    const cameraTarget=new THREE.Vector3(),desiredCameraPosition=new THREE.Vector3();
+    scene.add(new THREE.HemisphereLight(0xeaf2f2,0x777364,1.45));
+    const sun=new THREE.DirectionalLight(0xffe5c6,2.15);sun.position.set(-24,36,18);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-48,right:48,top:48,bottom:-48,near:1,far:110});sun.shadow.normalBias=.035;sun.shadow.bias=-.00012;scene.add(sun);
+
+    const mat=(color,roughness=.9,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
+    const box=(w,h,d,material,parent,pos)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.position.set(...pos);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;};
+    function noiseTexture(base,variation=18,size=512){const c=document.createElement('canvas');c.width=c.height=size;const ctx=c.getContext('2d');ctx.fillStyle=base;ctx.fillRect(0,0,size,size);for(let i=0;i<18000;i++){const v=Math.floor(Math.random()*variation),a=.05+Math.random()*.17;ctx.fillStyle=`rgba(${v>variation/2?255:0},${v>variation/2?255:0},${v>variation/2?255:0},${a})`;const r=Math.random()*2.2+0.3;ctx.fillRect(Math.random()*size,Math.random()*size,r,r);}const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=Math.min(renderer.capabilities.getMaxAnisotropy(),8);return t;}
+    const terrainTexture=noiseTexture('#89866b',24);terrainTexture.repeat.set(72,72);
+    const ground=new THREE.Mesh(new THREE.PlaneGeometry(650,650),new THREE.MeshStandardMaterial({map:terrainTexture,color:0xc9c5a6,roughness:1}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+
+    // A compact Yakima-style street block: warm dry-valley ground, paved streets, sidewalks and storefronts.
+    const asphaltTexture=noiseTexture('#45494a',16);asphaltTexture.repeat.set(9,1.1);
+    const asphalt=new THREE.MeshStandardMaterial({map:asphaltTexture,color:0xb9b9b3,roughness:.98});
+    const concrete=mat(0xb9b6aa,1),curbMat=mat(0xaaa89e,1),lineMat=mat(0xe7e1c9,.82),grassMat=mat(0x72815c,1),dryGrassMat=mat(0x99916a,1);
+    function roadX(z,len=150,width=9){const road=new THREE.Mesh(new THREE.PlaneGeometry(len,width),asphalt);road.rotation.x=-Math.PI/2;road.position.set(0,.035,z);road.receiveShadow=true;scene.add(road);for(const side of [-1,1]){const sidewalk=new THREE.Mesh(new THREE.PlaneGeometry(len,width*.30),concrete);sidewalk.rotation.x=-Math.PI/2;sidewalk.position.set(0,.07,z+side*(width/2+1.15));sidewalk.receiveShadow=true;scene.add(sidewalk);box(len,.14,.18,curbMat,scene,[0,.12,z+side*(width/2+.10)]);}for(let x=-len/2+5;x<len/2;x+=8){const dash=new THREE.Mesh(new THREE.PlaneGeometry(3.2,.12),lineMat);dash.rotation.x=-Math.PI/2;dash.position.set(x,.052,z);scene.add(dash);}}
+    function roadZ(x,len=125,width=8){const road=new THREE.Mesh(new THREE.PlaneGeometry(width,len),asphalt);road.rotation.x=-Math.PI/2;road.position.set(x,.04,-12);road.receiveShadow=true;scene.add(road);for(const side of [-1,1]){const sidewalk=new THREE.Mesh(new THREE.PlaneGeometry(width*.27,len),concrete);sidewalk.rotation.x=-Math.PI/2;sidewalk.position.set(x+side*(width/2+1.1),.075,-12);sidewalk.receiveShadow=true;scene.add(sidewalk);}}
+    roadX(-12.5,155,9);roadZ(25,115,8);
+    // A handful of crosswalk bars at the junction.
+    for(let i=0;i<7;i++){const stripe=new THREE.Mesh(new THREE.PlaneGeometry(.85,4.8),lineMat);stripe.rotation.x=-Math.PI/2;stripe.position.set(18+i*1.15,.055,-12.5);scene.add(stripe);}
+    // Irregular planted verges and open lots keep the scene from feeling like a blank test plane.
+    for(let i=0;i<34;i++){const x=((i*37)%118)-59,z=-((i*23)%105)-5,r=2.5+(i%4)*1.1;const patch=new THREE.Mesh(new THREE.CircleGeometry(r,24),i%3===0?grassMat:dryGrassMat);patch.rotation.x=-Math.PI/2;patch.position.set(x,.018,z);patch.receiveShadow=true;scene.add(patch);}
+
+    function makeSign(text){const c=document.createElement('canvas');c.width=512;c.height=96;const ctx=c.getContext('2d');ctx.fillStyle='#e8dfc9';ctx.fillRect(0,0,512,96);ctx.fillStyle='#4a453b';ctx.font='800 44px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,256,49);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return new THREE.MeshBasicMaterial({map:t});}
+    const windowMat=new THREE.MeshStandardMaterial({color:0x344951,roughness:.24,metalness:.14});
+    const trimMat=mat(0xe1d4b9,.8),roofMat=mat(0x514d46,1),doorMat=mat(0x55463b,.8);
+    function createBuilding(x,z,w,d,h,color,signText){const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);const wall=mat(color,.92);box(w,h,d,wall,g,[0,h/2+.12,0]);box(w+.16,.18,d+.16,trimMat,g,[0,.22,0]);box(w+.25,.22,d+.25,roofMat,g,[0,h+.24,0]);
+      const faceZ=d/2+.055;const count=Math.max(2,Math.floor(w/2.35));for(let row=0;row<Math.max(1,Math.floor((h-1.7)/2.0));row++){for(let j=0;j<count;j++){const wx=-w/2+(j+.5)*w/count,wy=1.35+row*1.9;box(.94,.92,.08,trimMat,g,[wx,wy,faceZ]);box(.78,.75,.04,windowMat,g,[wx,wy,faceZ+.045]);box(.82,.045,.08,trimMat,g,[wx,wy+.49,faceZ+.05]);}}
+      box(1.1,2.05,.09,doorMat,g,[0,1.17,faceZ+.03]);box(.13,.13,.12,mat(0xc7a66e,.35,.45),g,[.35,1.15,faceZ+.11]);
+      if(signText){const sign=new THREE.Mesh(new THREE.PlaneGeometry(Math.min(w*.72,5.0),.76),makeSign(signText));sign.position.set(0,Math.min(h-.35,3.25),faceZ+.09);g.add(sign);}
+      return g;}
+    createBuilding(-14,-29,9,8,7.2,0xb9785d,'MARKET');
+    createBuilding(-1.5,-31,8,8.5,8.7,0xc5b69b,'YAKIMA CAFE');
+    createBuilding(12,-29,9,8,6.3,0xb9a58a,'LOCAL SHOP');
+    createBuilding(-15,-49,10,10,6.1,0xc4b795,'AUTO SERVICE');
+    createBuilding(-2,-50,10,9,5.5,0xa69a84,'SUPPLY CO');
+    createBuilding(12,-49,11,10,7.8,0xb9b5a8,'OFFICES');
+    createBuilding(38,-24,12,13,5.2,0xc6b89a,'');
+    createBuilding(42,-43,13,12,6.8,0xa79d8b,'');
+
+    function addTree(x,z,scale=1){const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(scale);scene.add(g);const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.12,.2,2.15,12),mat(0x66503a,1));trunk.position.y=1.05;trunk.castShadow=true;g.add(trunk);const leafMat=mat(0x55734d,1);for(const [ox,oy,oz,r] of [[0,2.45,0,1.05],[-.55,2.05,.05,.72],[.52,2.12,-.08,.78],[.1,2.93,.12,.72]]){const leaf=new THREE.Mesh(new THREE.SphereGeometry(r,18,14),leafMat);leaf.position.set(ox,oy,oz);leaf.scale.set(1,.9,1);leaf.castShadow=true;leaf.receiveShadow=true;g.add(leaf);}return g;}
+    [[-22,-8,1],[-22,-19,.9],[20,-7,.9],[20,-20,1.05],[-22,-39,.9],[22,-39,.9],[34,-8,1.1],[35,-53,1.1],[-34,-55,1.2]].forEach(v=>addTree(...v));
+    function addStreetLight(x,z){const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);const pole=new THREE.Mesh(new THREE.CylinderGeometry(.055,.075,5.6,10),mat(0x4b5050,.55,.45));pole.position.y=2.8;pole.castShadow=true;g.add(pole);const arm=new THREE.Mesh(new THREE.BoxGeometry(1.05,.075,.075),mat(0x4b5050,.55,.45));arm.position.set(.46,5.45,0);g.add(arm);const lamp=new THREE.Mesh(new THREE.BoxGeometry(.42,.15,.28),mat(0xe2d8b6,.35,.15));lamp.position.set(.9,5.38,0);g.add(lamp);}
+    addStreetLight(-25,-13);addStreetLight(28,-13);addStreetLight(-25,-42);addStreetLight(28,-42);
+    // Dry golden foothills on the horizon, softened by atmospheric fog.
+    const hillMaterials=[mat(0x9c8968,1),mat(0x857b65,1),mat(0xa89570,1)];
+    for(let i=0;i<12;i++){const a=i/12*Math.PI*2,r=143+(i%3)*11;const hill=new THREE.Mesh(new THREE.SphereGeometry(1,28,18),hillMaterials[i%hillMaterials.length]);hill.scale.set(22+(i%4)*9,10+(i%3)*5,25+(i%5)*5);hill.position.set(Math.sin(a)*r,3+hill.scale.y*.48,Math.cos(a)*r);hill.rotation.y=a;hill.receiveShadow=true;scene.add(hill);}
+
+    const skin=mat(0xb98268,.82),hair=mat(0x292521,.96),jacket=mat(0x35464a,.9),shirt=mat(0xb9b8ac,.95),pants=mat(0x303943,.95),shoes=mat(0x252729,.8),sole=mat(0xb2afa4,.95),detail=mat(0x20282a,.65),eyeWhite=mat(0xe4ded0,.45),iris=mat(0x4c5a58,.4);
+    function part(geometry,material,parent,pos=[0,0,0],scale=null){const m=new THREE.Mesh(geometry,material);m.position.set(...pos);if(scale)m.scale.set(...scale);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;}
+    const sphere=(r=1,w=32,h=24)=>new THREE.SphereGeometry(r,w,h);
+    const capsule=(r,len)=>new THREE.CapsuleGeometry(r,len,12,28);
+    const player=new THREE.Group();scene.add(player);
+    const pelvis=new THREE.Group();pelvis.position.set(0,.92,0);player.add(pelvis);
+    part(sphere(.235,32,24),pants,pelvis,[0,-.015,0],[1.12,.72,.88]);
+    // Smooth lathed jacket creates one continuous torso silhouette instead of stacked hard-looking pieces.
+    const torso=new THREE.Group();torso.position.set(0,1.015,0);player.add(torso);
+    const torsoProfile=[[0,0],[.17,0],[.205,.055],[.215,.20],[.245,.38],[.285,.55],[.29,.64],[.24,.72],[.14,.755],[0,.755]].map(v=>new THREE.Vector2(v[0],v[1]));
+    const torsoMesh=part(new THREE.LatheGeometry(torsoProfile,48),jacket,torso);
+    part(sphere(.255,32,22),jacket,torso,[0,.58,0],[1.28,.57,.82]);
+    part(capsule(.073,.14),skin,torso,[0,.745,0]);
+    // Collar, shirt opening and a soft jacket seam add shape without hard polygon edges.
+    part(new THREE.CapsuleGeometry(.12,.20,8,24),shirt,torso,[0,.43,-.235],[.72,1,.35]);
+    const seamMat=mat(0x202c30,.9);part(new THREE.CylinderGeometry(.008,.008,.48,8),seamMat,torso,[0,.34,-.258]);
+    const head=new THREE.Group();head.position.set(0,.87,-.005);torso.add(head);
+    part(sphere(.177,40,30),skin,head,[0,.075,0],[.96,1.12,.94]);
+    part(sphere(.18,36,26),hair,head,[0,.163,.018],[1.04,.57,1.02]);
+    part(sphere(.105,28,20),hair,head,[0,.235,.035],[1.13,.46,1.05]);
+    part(sphere(.052,20,16),hair,head,[-.145,.095,-.035],[.48,1.1,.85]);part(sphere(.052,20,16),hair,head,[.145,.095,-.035],[.48,1.1,.85]);
+    part(sphere(.034,20,16),skin,head,[-.174,.045,0],[.72,1,1]);part(sphere(.034,20,16),skin,head,[.174,.045,0],[.72,1,1]);
+    part(sphere(.014,16,12),eyeWhite,head,[-.058,.085,-.159],[1.2,1.0,.7]);part(sphere(.014,16,12),eyeWhite,head,[.058,.085,-.159],[1.2,1.0,.7]);
+    part(sphere(.0075,14,10),iris,head,[-.058,.085,-.169]);part(sphere(.0075,14,10),iris,head,[.058,.085,-.169]);
+    part(sphere(.012,16,12),skin,head,[0,.035,-.171],[.8,1.2,.78]);
+    part(capsule(.012,.045),hair,head,[-.058,.121,-.16]);part(capsule(.012,.045),hair,head,[.058,.121,-.16]);
+
+    function makeLeg(x){const hip=new THREE.Group();hip.position.set(x,.91,0);player.add(hip);part(capsule(.109,.37),pants,hip,[0,-.195,0]);
+      const knee=new THREE.Group();knee.position.set(0,-.385,0);hip.add(knee);part(sphere(.101,24,18),pants,knee,[0,0,0],[1,.98,1]);part(capsule(.083,.335),pants,knee,[0,-.17,0]);
+      const ankle=new THREE.Group();ankle.position.set(0,-.36,-.015);knee.add(ankle);part(sphere(.115,28,20),shoes,ankle,[0,-.045,-.08],[1,.66,1.48]);part(sphere(.116,24,18),sole,ankle,[0,-.095,-.075],[1,.22,1.5]);part(sphere(.075,20,16),shoes,ankle,[0,.005,-.15],[.88,.45,.62]);return{hip,knee,ankle};}
+    function makeArm(x){const shoulder=new THREE.Group();shoulder.position.set(x,.605,0);torso.add(shoulder);part(sphere(.112,24,18),jacket,shoulder,[0,-.035,0],[1,1.05,1]);part(capsule(.075,.245),jacket,shoulder,[0,-.16,0]);
+      const elbow=new THREE.Group();elbow.position.set(0,-.305,0);shoulder.add(elbow);part(sphere(.067,20,16),jacket,elbow);part(capsule(.061,.235),jacket,elbow,[0,-.135,0]);
+      const wrist=new THREE.Group();wrist.position.set(0,-.285,0);elbow.add(wrist);part(sphere(.069,22,16),skin,wrist,[0,-.025,-.012],[.88,1.02,.9]);return{shoulder,elbow,wrist};}
+    const leftLeg=makeLeg(-.135),rightLeg=makeLeg(.135),leftArm=makeArm(-.305),rightArm=makeArm(.305);
+    // Rounded handheld scanner remains a harmless fictional gadget.
+    const scanner=new THREE.Group();scanner.position.set(0,-.045,-.075);rightArm.wrist.add(scanner);
+    part(sphere(.095,32,24),mat(0x344b50,.45,.25),scanner,[0,-.015,-.045],[.82,1.12,.7]);
+    const lensMat=new THREE.MeshStandardMaterial({color:0x68e0e0,emissive:0x1c9da3,emissiveIntensity:1.4,roughness:.25,metalness:.15});
+    part(sphere(.045,28,20),lensMat,scanner,[0,.0,-.108],[1,1,.48]);
+    part(new THREE.TorusGeometry(.054,.009,10,32),mat(0x9fe8e6,.35,.2),scanner,[0,0,-.115]).rotation.y=Math.PI;
+
+    const keys=Object.create(null),velocity=new THREE.Vector3(),desiredVelocity=new THREE.Vector3(),forward=new THREE.Vector3(),right=new THREE.Vector3(),moveDirection=new THREE.Vector3();
+    let started=false,lookHeld=false,lastMouseX=0,lastMouseY=0,walkPhase=0,smoothedSpeed=0,mapOpen=false,settingsOpen=false,animTime=0,jogBlend=0;
+    const clock=new THREE.Clock(),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+    const damp=(a,b,l,dt)=>THREE.MathUtils.lerp(a,b,1-Math.exp(-l*dt));
+    const angleDifference=(a,b)=>Math.atan2(Math.sin(b-a),Math.cos(b-a));
+    function startGame(){started=true;startScreen.style.display='none';clock.getDelta();}$('#startButton').addEventListener('click',startGame);
+
+    const pulses=[];
+    function scannerPulse(){if(!started||mapOpen||settingsOpen)return;const ringMat=new THREE.MeshBasicMaterial({color:0x79e4e5,transparent:true,opacity:.86,side:THREE.DoubleSide,depthWrite:false});const ring=new THREE.Mesh(new THREE.RingGeometry(.35,.42,72),ringMat);ring.rotation.x=-Math.PI/2;ring.position.set(player.position.x,.035,player.position.z);ring.scale.set(.12,.12,.12);scene.add(ring);pulses.push({mesh:ring,age:0,duration:.95});lensMat.emissiveIntensity=3.6;}
+    canvas.addEventListener('mousedown',event=>{if(!started||mapOpen||settingsOpen)return;if(event.button===2){lookHeld=true;lastMouseX=event.clientX;lastMouseY=event.clientY;if(canvas.requestPointerLock){try{const result=canvas.requestPointerLock();if(result&&typeof result.catch==='function')result.catch(()=>{});}catch(_){}}}else if(event.button===0){scannerPulse();}});
+    function endLook(event){if(event&&event.button!==2)return;lookHeld=false;if(document.pointerLockElement===canvas)document.exitPointerLock?.();}
+    document.addEventListener('mouseup',endLook);document.addEventListener('pointerlockchange',()=>{if(document.pointerLockElement!==canvas&&lookHeld)lookHeld=false;});
+    window.addEventListener('blur',()=>{Object.keys(keys).forEach(k=>keys[k]=false);endLook();});
+    canvas.addEventListener('contextmenu',e=>e.preventDefault());
+    canvas.addEventListener('mousemove',event=>{if(!lookHeld||!started)return;let dx,dy;if(document.pointerLockElement===canvas){dx=event.movementX||0;dy=event.movementY||0;}else{dx=event.clientX-lastMouseX;dy=event.clientY-lastMouseY;lastMouseX=event.clientX;lastMouseY=event.clientY;}cameraYaw-=dx*.00225*sensitivity;cameraPitch=clamp(cameraPitch+dy*.0019*sensitivity,-.08,.82);});
+    sensitivitySlider.addEventListener('input',()=>{sensitivity=Number(sensitivitySlider.value);sensitivityValue.textContent=sensitivity.toFixed(2)+'x';try{localStorage.setItem('yakimaCameraSensitivity',String(sensitivity));}catch(_){}});
+
+    let leafletMap=null;
+    function drawMap(){const status=$('#mapStatus');if(!window.L){status.textContent='Map library could not load. Check your internet connection and reopen the map.';return;}
+      const L=window.L;
+      if(!leafletMap){leafletMap=L.map('mapCanvas',{center:[46.5675,-120.492],zoom:12,scrollWheelZoom:true,zoomControl:true});
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{minZoom:9,maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'}).addTo(leafletMap);
+        L.control.scale({imperial:true,metric:true,position:'bottomleft'}).addTo(leafletMap);
+        const yakima=L.marker([46.60194,-120.50583]).addTo(leafletMap).bindPopup('<b>Yakima</b><br>Downtown Yakima, Washington');
+        const unionGap=L.marker([46.53207,-120.46979]).addTo(leafletMap).bindPopup('<b>Union Gap</b><br>South of Yakima, Washington');
+        L.marker([46.658,-120.530]).addTo(leafletMap).bindPopup('<b>Selah</b><br>North of Yakima');
+        status.textContent='Actual street layout and place labels. © OpenStreetMap contributors.';
+        yakima.openPopup();
+      }
+      setTimeout(()=>leafletMap.invalidateSize(true),140);
+    }
+    function setMap(open){mapOpen=open;mapOverlay.style.display=open?'flex':'none';if(open){endLook();drawMap();}}
+    function setSettings(open){settingsOpen=open;settingsPanel.style.display=open?'block':'none';if(open)endLook();}
+    mapButton.addEventListener('click',()=>setMap(!mapOpen));$('#closeMapButton').addEventListener('click',()=>setMap(false));
+    settingsButton.addEventListener('click',()=>setSettings(!settingsOpen));
+    document.addEventListener('keydown',event=>{const key=event.key.toLowerCase();if(mapOpen||settingsOpen){if(key==='escape'){if(mapOpen)setMap(false);if(settingsOpen)setSettings(false);}return;}if(['w','a','s','d',' ','arrowup','arrowdown','arrowleft','arrowright'].includes(key))event.preventDefault();if(key==='m'&&started)setMap(!mapOpen);else if(key==='o'&&started)setSettings(!settingsOpen);else if(key==='escape'){if(mapOpen)setMap(false);if(settingsOpen)setSettings(false);endLook();}else keys[key]=true;},{passive:false});
+    document.addEventListener('keyup',event=>{keys[event.key.toLowerCase()]=false;});
+
+    function updatePlayer(dt){
+      animTime+=dt;
+      const f=(keys.w?1:0)-(keys.s?1:0),s=(keys.d?1:0)-(keys.a?1:0);
+      moveDirection.set(0,0,0);forward.set(-Math.sin(cameraYaw),0,-Math.cos(cameraYaw));right.set(Math.cos(cameraYaw),0,-Math.sin(cameraYaw));
+      moveDirection.addScaledVector(forward,f).addScaledVector(right,s);if(moveDirection.lengthSq()>1)moveDirection.normalize();
+      const hasInput=moveDirection.lengthSq()>.0001,requestedJog=!!keys.shift&&hasInput;
+      const walkSpeed=2.8,jogSpeed=4.9,maxSpeed=requestedJog?jogSpeed:walkSpeed;
+      desiredVelocity.copy(moveDirection).multiplyScalar(hasInput?maxSpeed:0);
+      const accel=hasInput?7.2:5.4;velocity.x=damp(velocity.x,desiredVelocity.x,accel,dt);velocity.z=damp(velocity.z,desiredVelocity.z,accel,dt);
+      player.position.x+=velocity.x*dt;player.position.z+=velocity.z*dt;smoothedSpeed=Math.hypot(velocity.x,velocity.z);
+      if(smoothedSpeed>.14){const targetYaw=Math.atan2(-velocity.x,-velocity.z);player.rotation.y+=angleDifference(player.rotation.y,targetYaw)*(1-Math.exp(-8.5*dt));}
+      const moving=smoothedSpeed>.16,jogging=!!keys.shift&&moving;
+      jogBlend=damp(jogBlend,jogging?1:0,5.5,dt);
+      const strideWeight=clamp(smoothedSpeed/1.6,0,1);const idle=1-strideWeight;
+      const cadence=THREE.MathUtils.lerp(8.1,12.9,jogBlend);
+      walkPhase+=dt*cadence*clamp(smoothedSpeed/Math.max(maxSpeed,.01),0,1);
+      const phase=walkPhase,leftSwing=Math.sin(phase),rightSwing=Math.sin(phase+Math.PI);
+      const stride=THREE.MathUtils.lerp(.39,.59,jogBlend)*strideWeight;
+      const kneeFlex=THREE.MathUtils.lerp(.42,.9,jogBlend)*strideWeight;
+      leftLeg.hip.rotation.x=leftSwing*stride;rightLeg.hip.rotation.x=rightSwing*stride;
+      leftLeg.knee.rotation.x=Math.max(0,Math.cos(phase))*kneeFlex+.025*idle;
+      rightLeg.knee.rotation.x=Math.max(0,Math.cos(phase+Math.PI))*kneeFlex+.025*idle;
+      leftLeg.ankle.rotation.x=-leftLeg.hip.rotation.x*.42-leftLeg.knee.rotation.x*.36+Math.max(0,-leftSwing)*.16*strideWeight;
+      rightLeg.ankle.rotation.x=-rightLeg.hip.rotation.x*.42-rightLeg.knee.rotation.x*.36+Math.max(0,-rightSwing)*.16*strideWeight;
+      const armSwing=THREE.MathUtils.lerp(.25,.43,jogBlend)*strideWeight;
+      leftArm.shoulder.rotation.x=-leftSwing*armSwing+.025*idle+Math.sin(animTime*1.05)*.012*idle;
+      rightArm.shoulder.rotation.x=-rightSwing*armSwing+.025*idle;
+      leftArm.elbow.rotation.x=.19+Math.max(0,leftSwing)*THREE.MathUtils.lerp(.22,.42,jogBlend)*strideWeight;
+      rightArm.elbow.rotation.x=.19+Math.max(0,rightSwing)*THREE.MathUtils.lerp(.22,.42,jogBlend)*strideWeight;
+      leftArm.shoulder.rotation.z=.035+leftSwing*.045*strideWeight;
+      rightArm.shoulder.rotation.z=-.035-rightSwing*.045*strideWeight;
+      leftArm.wrist.rotation.x=Math.sin(phase+.7)*.055*strideWeight+Math.sin(animTime*.8)*.012*idle;
+      rightArm.wrist.rotation.x=Math.sin(phase+Math.PI+.7)*.055*strideWeight;
+      // Natural weight transfer, torso counter-rotation, heel lift and a soft idle breathing cycle.
+      const bounce=moving?Math.abs(Math.sin(phase*2))*(.018+.027*jogBlend):.004*Math.sin(animTime*1.6);
+      player.position.y=bounce;
+      pelvis.position.x=Math.sin(animTime*.85)*.012*idle;pelvis.rotation.z=(moving?Math.sin(phase)*.024:Math.sin(animTime*.85)*.017);
+      pelvis.rotation.y=moving?-Math.sin(phase)*.025:Math.sin(animTime*.42)*.014;
+      torso.rotation.z=(moving?Math.sin(phase)*.025:Math.sin(animTime*.72)*.012);
+      torso.rotation.x=moving?THREE.MathUtils.lerp(-.018,-.075,jogBlend)*strideWeight:Math.sin(animTime*.55)*.008;
+      torso.rotation.y=moving?Math.sin(phase)*.022:Math.sin(animTime*.39)*.018;
+      torso.scale.y=1+.006*Math.sin(animTime*1.45);
+      head.rotation.z=-torso.rotation.z*.55+Math.sin(animTime*.49)*.009;
+      head.rotation.x=moving?-.012*strideWeight:Math.sin(animTime*.57)*.014;
+      head.rotation.y=Math.sin(animTime*.31)*.04;
+      scanner.rotation.x=.08+Math.sin(phase)*.045*strideWeight+Math.sin(animTime*.8)*.01*idle;scanner.rotation.z=.04;
+      positionReadout.textContent=`${player.position.x.toFixed(1)} / ${player.position.z.toFixed(1)}`;
+      movementReadout.textContent=moving?(jogging?'JOGGING':'WALKING'):'IDLE';
+    }
+    function updateCamera(dt){cameraTarget.set(player.position.x,player.position.y+1.28,player.position.z);const horizontal=cameraDistance*Math.cos(cameraPitch);desiredCameraPosition.set(cameraTarget.x+Math.sin(cameraYaw)*horizontal,cameraTarget.y+Math.sin(cameraPitch)*cameraDistance+.18,cameraTarget.z+Math.cos(cameraYaw)*horizontal);camera.position.lerp(desiredCameraPosition,1-Math.exp(-6.9*dt));camera.lookAt(cameraTarget);}
+    function updatePulses(dt){for(let i=pulses.length-1;i>=0;i--){const p=pulses[i];p.age+=dt;const t=Math.min(1,p.age/p.duration),size=.12+t*5.0;p.mesh.scale.set(size,size,size);p.mesh.material.opacity=(1-t)*.82;if(t>=1){scene.remove(p.mesh);p.mesh.geometry.dispose();p.mesh.material.dispose();pulses.splice(i,1);}}lensMat.emissiveIntensity=damp(lensMat.emissiveIntensity,1.4,5,dt);}
+    function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.75));renderer.setSize(innerWidth,innerHeight);}window.addEventListener('resize',resize);
+    function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.045);if(started&&!mapOpen&&!settingsOpen){updatePlayer(dt);updateCamera(dt);}else if(!started){camera.position.set(0,3.6,7.5);camera.lookAt(0,1.05,0);}updatePulses(dt);renderer.render(scene,camera);}animate();
+  </script>
+</body>
+</html>
