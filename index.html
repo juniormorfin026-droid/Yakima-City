@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#101820">
-<title>Yakima Afterglow | Build 020 Collision Remaster</title>
+<title>Yakima Afterglow | Build 021 GIS Remaster</title>
 <style>
 :root{color-scheme:dark;--panel:rgba(13,20,25,.88);--line:rgba(255,255,255,.14);--muted:#aeb9bd;--text:#f3f4ef;--gold:#d4ae78;--green:#a8c58d}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#9aa9b0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text)}button{font:inherit}#game{position:fixed;inset:0;width:100%;height:100%;display:block;outline:0}
@@ -91,7 +91,7 @@ body{background:#171615;color:#f3eee7}
 <body>
 <canvas id="game" aria-label="Yakima 3D game"></canvas>
 <div id="hud">
-  <div class="brand glass"><b>YAKIMA PROJECT</b><span>YAKIMA VALLEY · AFTERGLOW BUILD 020</span></div>
+  <div class="brand glass"><b>YAKIMA PROJECT</b><span>YAKIMA VALLEY · AFTERGLOW BUILD 021</span></div>
   <div class="stats glass"><div class="statlabel">CASH</div><div class="statvalue" id="cashReadout">$100.00</div><div class="statlabel">TIME / SKY</div><div class="statvalue" id="timeReadout">DAY · 12:00</div><div class="statlabel">MOVEMENT</div><div class="statvalue" id="movementReadout">IDLE</div><div class="statlabel">POLICE ATTENTION</div><div class="statvalue wanted-stars" id="wantedReadout">☆☆☆☆☆</div><div class="statlabel">SYSTEM / FPS · DRAW CALLS</div><div class="statvalue" id="perfReadout">WARMING UP</div></div>
   <div class="actions"><button class="btn primary" id="mapButton">MAP [M]</button><button class="btn" id="settingsButton">SETTINGS [O]</button></div>
   <div class="help glass"><b>W / A / S / D</b> move · <b>SHIFT</b> jog · <b>SPACE</b> jump<br><b>Q</b> scanner focus · <b>LEFT CLICK</b> scan pulse<br><b>RIGHT MOUSE</b> hold to look around<br><b>E</b> interact · hold <b>E</b> inventory<br><b>R</b> handbrake while driving · <b>M</b> map · <b>O</b> settings</div>
@@ -106,9 +106,9 @@ body{background:#171615;color:#f3eee7}
   <div class="product"><div class="emoji">🍎</div><b>Apple</b><div class="price">$1.00</div><button data-item="apple">BUY</button></div>
   <div class="product"><div class="emoji">🍊</div><b>Orange</b><div class="price">$1.00</div><button data-item="orange">BUY</button></div>
 </div><div class="shopstatus" id="shopStatus">Choose a drink or fruit.</div></div></div>
-<div id="startScreen" style="display:flex"><div class="startcard menu-card"><div class="eyebrow">AN ORIGINAL OPEN-WORLD STORY · WASHINGTON</div><div class="menu-kicker">YAKIMA VALLEY / 1980s-INSPIRED NIGHTLIFE</div><h1 class="menu-title">AFTERGLOW <span>YAKIMA</span></h1><p>Warm asphalt. Long valley sunsets. Neon storefronts. A changing city that feels lived in. Explore a fictionalized Yakima district built for this original open-world project.</p><div class="menu-divider"></div><div class="controls"><div class="control"><b>W / A / S / D</b><span>Move around</span></div><div class="control"><b>SHIFT</b><span>Jog</span></div><div class="control"><b>RIGHT MOUSE</b><span>Hold to look</span></div><div class="control"><b>Q</b><span>Toggle scanner focus</span></div><div class="control"><b>SPACE</b><span>Jump</span></div><div class="control"><b>E</b><span>Tap to interact · hold for inventory</span></div><div class="control"><b>R</b><span>Handbrake / drift</span></div><div class="control"><b>W A S D</b><span>Drive when in the car</span></div><div class="control"><b>M</b><span>Open custom map</span></div><div class="control"><b>O</b><span>Settings</span></div></div><button id="startButton">ENTER THE VALLEY</button><div class="menu-foot">SINGLE PLAYER · LOCAL SAVE · BUILD 020</div></div></div>
-<div id="loadingScreen" aria-live="polite"><div class="loading-card"><div class="eyebrow">YAKIMA VALLEY · BUILD 020</div><h2>SETTING THE SCENE</h2><p id="loadStatus">Warming the evening light…</p><div class="load-track"><div id="loadBar"></div></div><div class="load-meta"><span id="loadPct">0%</span><span>STREAMING PLAYER · MATERIALS · LIGHTING</span></div><div class="load-tip" id="loadTip">Tip: hold right mouse to look around.</div></div></div>
-<div id="errorScreen"><div class="startcard"><div class="eyebrow">STARTUP ERROR · BUILD 020</div><h1>3D ENGINE DID NOT LOAD</h1><p>The game could not finish starting. Check the message below, then reload the page.</p><div id="errorText"></div><button class="btn primary" style="margin-top:16px;width:100%" onclick="location.reload()">RELOAD GAME</button></div></div>
+<div id="startScreen" style="display:flex"><div class="startcard menu-card"><div class="eyebrow">AN ORIGINAL OPEN-WORLD STORY · WASHINGTON</div><div class="menu-kicker">YAKIMA VALLEY / 1980s-INSPIRED NIGHTLIFE</div><h1 class="menu-title">AFTERGLOW <span>YAKIMA</span></h1><p>Warm asphalt. Long valley sunsets. Neon storefronts. A changing city that feels lived in. Explore a fictionalized Yakima district built for this original open-world project.</p><div class="menu-divider"></div><div class="controls"><div class="control"><b>W / A / S / D</b><span>Move around</span></div><div class="control"><b>SHIFT</b><span>Jog</span></div><div class="control"><b>RIGHT MOUSE</b><span>Hold to look</span></div><div class="control"><b>Q</b><span>Toggle scanner focus</span></div><div class="control"><b>SPACE</b><span>Jump</span></div><div class="control"><b>E</b><span>Tap to interact · hold for inventory</span></div><div class="control"><b>R</b><span>Handbrake / drift</span></div><div class="control"><b>W A S D</b><span>Drive when in the car</span></div><div class="control"><b>M</b><span>Open custom map</span></div><div class="control"><b>O</b><span>Settings</span></div></div><button id="startButton">ENTER THE VALLEY</button><div class="menu-foot">SINGLE PLAYER · LOCAL SAVE · BUILD 021</div></div></div>
+<div id="loadingScreen" aria-live="polite"><div class="loading-card"><div class="eyebrow">YAKIMA VALLEY · BUILD 021</div><h2>SETTING THE SCENE</h2><p id="loadStatus">Warming the evening light…</p><div class="load-track"><div id="loadBar"></div></div><div class="load-meta"><span id="loadPct">0%</span><span>STREAMING PLAYER · MATERIALS · LIGHTING</span></div><div class="load-tip" id="loadTip">Tip: hold right mouse to look around.</div></div></div>
+<div id="errorScreen"><div class="startcard"><div class="eyebrow">STARTUP ERROR · BUILD 021</div><h1>3D ENGINE DID NOT LOAD</h1><p>The game could not finish starting. Check the message below, then reload the page.</p><div id="errorText"></div><button class="btn primary" style="margin-top:16px;width:100%" onclick="location.reload()">RELOAD GAME</button></div></div>
 <script>
 // Install a tiny boot listener before the large 3D module initializes. This captures
 // an early click and reports module/import errors instead of leaving a dead start button.
@@ -165,7 +165,7 @@ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;r
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x9eb5c2);scene.fog=new THREE.Fog(0x9eb5c2,260,1450);
 const camera=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,5200);
 postProcessingReady=setupPostProcessing();
-let collisionGrid=null,regionalWorldReady=false,regionalHalfW=0,regionalHalfH=0;
+let collisionGrid=null,regionalWorldReady=false,regionalHalfW=0,regionalHalfH=0,regionalBounds=null;
 let cameraYaw=0,cameraPitch=.18,cameraDistance=7.8,sensitivity=1;
 try{const n=Number(localStorage.getItem('yakimaSensitivity'));if(n>=.2&&n<=2.5)sensitivity=n;}catch(_){}
 $('#sensitivitySlider').value=String(sensitivity);$('#sensitivityValue').textContent=sensitivity.toFixed(2)+'x';
@@ -684,7 +684,7 @@ function polygonBlocksPoint(x,z,poly,radius){if(x<poly.minX-radius-poly.padding|
  return inside||minDistSq<=(radius+poly.padding)*(radius+poly.padding);
 }
 function rebuildCollisionGrid(){collisionGrid=new Map();const cell=64;const insert=r=>{const x0=Math.floor(r.minX/cell),x1=Math.floor(r.maxX/cell),z0=Math.floor(r.minZ/cell),z1=Math.floor(r.maxZ/cell);for(let x=x0;x<=x1;x++)for(let z=z0;z<=z1;z++){const k=x+','+z;if(!collisionGrid.has(k))collisionGrid.set(k,[]);collisionGrid.get(k).push(r);}};for(const r of collisionRects)insert(r);for(const p of collisionPolygons)insert(p);}
-function collides(x,z,radius=.30){if(regionalWorldReady){const nx=x/Math.max(1,regionalHalfW),nz=z/Math.max(1,regionalHalfH);if(nx*nx+nz*nz>1)return true;}else if(Math.hypot(x,z)>116-radius)return true;
+function collides(x,z,radius=.30){if(regionalWorldReady&&regionalBounds&&(x<regionalBounds.minX-radius||x>regionalBounds.maxX+radius||z<regionalBounds.minZ-radius||z>regionalBounds.maxZ+radius))return true;else if(!regionalWorldReady&&Math.hypot(x,z)>116-radius)return true;
  const candidates=[],seen=new Set();if(collisionGrid){const cell=64,cx=Math.floor(x/cell),cz=Math.floor(z/cell);for(let ix=cx-1;ix<=cx+1;ix++)for(let iz=cz-1;iz<=cz+1;iz++){const a=collisionGrid.get(ix+','+iz);if(a)for(const r of a)if(!seen.has(r)){seen.add(r);candidates.push(r);}}}else candidates.push(...collisionRects,...collisionPolygons);
  if(insideMarket){for(const r of marketWalls)if(nearRect(x,z,r,radius))return true;return false;}for(const r of candidates){if(r.points?polygonBlocksPoint(x,z,r,radius):nearRect(x,z,r,radius))return true;}for(const r of marketWalls)if(nearRect(x,z,r,radius))return true;return false;}
 function vehicleCollides(position,yaw){const c=Math.cos(yaw),sn=Math.sin(yaw);for(let i=0;i<vehicleFootprint.length;i++){const lx=vehicleFootprint[i][0],lz=vehicleFootprint[i][1],x=position.x+c*lx+sn*lz,z=position.z-sn*lx+c*lz;if(collides(x,z,.05))return true;}return false;}
@@ -831,24 +831,45 @@ function bounds(fs){let west=Infinity,south=Infinity,east=-Infinity,north=-Infin
 function expand(b,p=.065){const dx=(b.east-b.west)*p,dy=(b.north-b.south)*p;return{west:b.west-dx,south:b.south-dy,east:b.east+dx,north:b.north+dy};}
 const WORLD_CENTER_LON=-120.5059,WORLD_CENTER_LAT=46.6021,WORLD_SCALE=1;
 function worldXY(p){const lon=p[0],lat=p[1],x=(lon-WORLD_CENTER_LON)*111320*Math.cos(WORLD_CENTER_LAT*Math.PI/180)*WORLD_SCALE,z=(WORLD_CENTER_LAT-lat)*110540*WORLD_SCALE;return[x,z];}
-function packWorldRoads(features){const out=[];for(const f of features){const props=f.properties||{},name=String(props.NAME||props.STREET_NAM||'');const type=String(props.Hwy_Type||'').toLowerCase(),num=String(props.Hwy_Number||'');const kind=/interstate|freeway|expressway/.test(type)||/I-?82|US-?12|US-?97|SR-?24/i.test(name)?'freeway':(/state route|highway|arterial|principal/.test(type)||num&&num!=='0'&&num!=='null'?'major':'local');const coords=f.geometry?.type==='LineString'?[f.geometry.coordinates]:f.geometry?.type==='MultiLineString'?f.geometry.coordinates:[];const lines=[];for(const line of coords){if(!line||line.length<2)continue;const step=Math.max(1,Math.ceil(line.length/70)),pts=[];for(let i=0;i<line.length;i+=step){const p=worldXY(line[i]);if(!pts.length||Math.hypot(p[0]-pts[pts.length-2],p[1]-pts[pts.length-1])>1.5)pts.push(p[0],p[1]);}const last=worldXY(line[line.length-1]);if(!pts.length||Math.hypot(last[0]-pts[pts.length-2],last[1]-pts[pts.length-1])>.25)pts.push(last[0],last[1]);if(pts.length>=4)lines.push(pts);}if(lines.length)out.push({n:name.slice(0,70),k:kind,l:lines});}return out;}
-function packWorldBuildings(features){const out=[];for(const f of features){const g=f.geometry;if(!g)continue;const polys=g.type==='Polygon'?[g.coordinates]:g.type==='MultiPolygon'?g.coordinates:[];if(!polys.length)continue;const ring=polys[0]?.[0];if(!ring||ring.length<4)continue;const step=Math.max(1,Math.ceil(ring.length/28)),pts=[];for(let i=0;i<ring.length;i+=step){const p=worldXY(ring[i]);pts.push(p[0],p[1]);}const last=worldXY(ring[ring.length-1]);if(!pts.length||Math.hypot(last[0]-pts[pts.length-2],last[1]-pts[pts.length-1])>.3)pts.push(last[0],last[1]);if(pts.length<8)continue;let minX=Infinity,maxX=-Infinity,minZ=Infinity,maxZ=-Infinity;for(let i=0;i<pts.length;i+=2){minX=Math.min(minX,pts[i]);maxX=Math.max(maxX,pts[i]);minZ=Math.min(minZ,pts[i+1]);maxZ=Math.max(maxZ,pts[i+1]);}const area=(maxX-minX)*(maxZ-minZ);if(area<9||area>180000)continue;out.push({p:pts,a:area,w:maxX-minX,d:maxZ-minZ});if(out.length>=2400)break;}return out;}
-async function loadBuildingFeatures(geom){const base={where:'1=1',geometry:geom,geometryType:'esriGeometryEnvelope',inSR:'4326',spatialRel:'esriSpatialRelIntersects',outFields:'OBJECTID,status,redrawn',returnGeometry:'true',outSR:'4326',f:'geojson',resultRecordCount:'1800',maxAllowableOffset:'0.00004',geometryPrecision:'6',returnZ:'false',returnM:'false'};const pages=await Promise.all([0,1800,3600].map(async offset=>{try{const q=new URLSearchParams({...base,resultOffset:String(offset)});return(await fetchJSON(footprintURL+q)).features||[];}catch(_){return[];}}));return pages.flat();}
+function packWorldRoads(features){
+ const out=[];
+ for(const f of features){
+  const props=f.properties||{},name=String(props.NAME||props.STREET_NAM||''),type=String(props.Hwy_Type||'').toLowerCase(),num=String(props.Hwy_Number||''),cls=Number(props.STREET_CLA||0);
+  const kind=/interstate|freeway|expressway/.test(type)||/I-?82|US-?12|US-?97|SR-?24/i.test(name)?'freeway':(/state route|highway|arterial|principal/.test(type)||num&&num!=='0'&&num!=='null'||cls>0&&cls<=2?'major':'local');
+  const coords=f.geometry?.type==='LineString'?[f.geometry.coordinates]:f.geometry?.type==='MultiLineString'?f.geometry.coordinates:[],lines=[];
+  for(const line of coords){if(!line||line.length<2)continue;const pts=[];let lastX=NaN,lastZ=NaN;for(const coord of line){const q=worldXY(coord);if(!Number.isFinite(lastX)||Math.hypot(q[0]-lastX,q[1]-lastZ)>.45){pts.push(q[0],q[1]);lastX=q[0];lastZ=q[1];}}if(pts.length>=4)lines.push(pts);}
+  if(lines.length)out.push({n:name.slice(0,70),k:kind,l:lines});
+ }
+ return out;
+}
+function packWorldBuildings(features){
+ const out=[];
+ for(const f of features){const g=f.geometry;if(!g)continue;const polys=g.type==='Polygon'?[g.coordinates]:g.type==='MultiPolygon'?g.coordinates:[];
+  for(const poly of polys){const ring=poly?.[0];if(!ring||ring.length<4)continue;const pts=[];let lx=NaN,lz=NaN;
+   for(const coord of ring){const q=worldXY(coord);if(!Number.isFinite(lx)||Math.hypot(q[0]-lx,q[1]-lz)>.12){pts.push(q[0],q[1]);lx=q[0];lz=q[1];}}
+   if(pts.length<8)continue;let minX=Infinity,maxX=-Infinity,minZ=Infinity,maxZ=-Infinity;for(let i=0;i<pts.length;i+=2){minX=Math.min(minX,pts[i]);maxX=Math.max(maxX,pts[i]);minZ=Math.min(minZ,pts[i+1]);maxZ=Math.max(maxZ,pts[i+1]);}
+   const area=Math.abs((maxX-minX)*(maxZ-minZ));if(area<4||area>220000)continue;out.push({p:pts,a:area,w:maxX-minX,d:maxZ-minZ,id:f.properties?.OBJECTID||f.properties?.objectid||null,status:f.properties?.status||''});
+  }
+ }
+ return out;
+}
+async function loadBuildingFeatures(geom){
+ const base={where:'1=1',geometry:geom,geometryType:'esriGeometryEnvelope',inSR:'4326',spatialRel:'esriSpatialRelIntersects',outFields:'OBJECTID,status,redrawn,outline_id',returnGeometry:'true',outSR:'4326',f:'geojson',resultRecordCount:'2000',maxAllowableOffset:'0.000006',geometryPrecision:'7',returnZ:'false',returnM:'false',orderByFields:'OBJECTID ASC'};
+ const all=[],pageSize=2000,maxGroups=60;
+ for(let group=0;group<maxGroups;group+=3){const offsets=[group,group+1,group+2].map(i=>i*pageSize);const pages=await Promise.all(offsets.map(async offset=>{try{const q=new URLSearchParams({...base,resultOffset:String(offset)});return(await fetchJSON(footprintURL+q)).features||[];}catch(err){if(offset===0)throw err;console.warn('Footprint page failed at '+offset,err);return[];}}));let last=false;for(const page of pages){all.push(...page);if(page.length<pageSize)last=true;}postMessage({type:'building-progress',count:all.length});if(last)break;}
+ return all;
+}
 async function loadData(){if(loading||loaded)return;loading=true;try{
  const bp=new URLSearchParams({where:"CityName IN ('Yakima','Union Gap')",outFields:'CityName',returnGeometry:'true',outSR:'4326',f:'geojson'});
  const bj=await fetchJSON(bURL+bp);boundaries=(bj.features||[]).filter(f=>/yakima|union gap/i.test(String(f.properties?.CityName||'')));if(!boundaries.length)throw new Error('Yakima and Union Gap city limits were not returned.');extent=expand(bounds(boundaries));
- const e=extent,geom=[e.west,e.south,e.east,e.north].join(','),base={where:'1=1',geometry:geom,geometryType:'esriGeometryEnvelope',inSR:'4326',spatialRel:'esriSpatialRelIntersects',outFields:'OBJECTID,NAME,STREET_NAM,STREET_CLA,Hwy_Number,Hwy_Type,LOCATION',returnGeometry:'true',outSR:'4326',f:'geojson',resultRecordCount:'2000',maxAllowableOffset:'0.000055',geometryPrecision:'5',returnZ:'false',returnM:'false',orderByFields:'OBJECTID'};
+ const e=extent,geom=[e.west,e.south,e.east,e.north].join(','),base={where:'1=1',geometry:geom,geometryType:'esriGeometryEnvelope',inSR:'4326',spatialRel:'esriSpatialRelIntersects',outFields:'OBJECTID,NAME,STREET_NAM,STREET_CLA,Hwy_Number,Hwy_Type,LOCATION',returnGeometry:'true',outSR:'4326',f:'geojson',resultRecordCount:'2000',maxAllowableOffset:'0.000008',geometryPrecision:'7',returnZ:'false',returnM:'false',orderByFields:'OBJECTID'};
  // Parallel page groups reduce the old serial wait; server-side generalization retains street geometry at screen scale.
  const pageSize=2000,all=[];let done=false;
- for(let group=0;group<2&&!done;group++){
-   const offsets=[0,1,2].map(i=>(group*3+i)*pageSize);
-   const pages=await Promise.all(offsets.map(async offset=>{const q=new URLSearchParams({...base,resultOffset:String(offset)});try{return(await fetchJSON(roadURL+q)).features||[];}catch(_){return[];}}));
-   for(const pg of pages){all.push(...pg);if(pg.length<pageSize)done=true;}
- }
+ for(let group=0;group<30&&!done;group+=3){const offsets=[group,group+1,group+2].map(i=>i*pageSize);const pages=await Promise.all(offsets.map(async offset=>{const q=new URLSearchParams({...base,resultOffset:String(offset)});try{return(await fetchJSON(roadURL+q)).features||[];}catch(err){if(offset===0)throw err;console.warn('Road page failed at '+offset,err);return[];}}));for(const pg of pages){all.push(...pg);if(pg.length<pageSize)done=true;}}
  roads=all.filter(f=>f.geometry?.coordinates);if(!roads.length)throw new Error('No road centerlines were returned for the selected city area.');
  // Real road centre-lines and parcel building outlines feed the 3D scene as well as the map.
  loaded=true;postMessage({type:'ready',roads:roads.length,boundaries:boundaries.length,water:0});if(lastRender)renderMap(lastRender);
- try{const buildingFeatures=await loadBuildingFeatures(geom);const worldRoads=packWorldRoads(roads),worldBuildings=packWorldBuildings(buildingFeatures);postMessage({type:'world',roads:worldRoads,buildings:worldBuildings,roadCount:roads.length,buildingCount:worldBuildings.length,center:[WORLD_CENTER_LON,WORLD_CENTER_LAT],scale:WORLD_SCALE});}catch(worldErr){postMessage({type:'world-error',message:String(worldErr?.message||worldErr)});}
+ try{const buildingFeatures=await loadBuildingFeatures(geom);const worldRoads=packWorldRoads(roads),worldBuildings=packWorldBuildings(buildingFeatures);postMessage({type:'world',roads:worldRoads,buildings:worldBuildings,roadCount:roads.length,buildingCount:worldBuildings.length,center:[WORLD_CENTER_LON,WORLD_CENTER_LAT],scale:WORLD_SCALE,extent:[extent.west,extent.south,extent.east,extent.north]});}catch(worldErr){postMessage({type:'world-error',message:String(worldErr?.message||worldErr)});}
  const waterBase='https://maps.yakimacounty.us/server/rest/services/Planning/Primary_Critical_Areas/MapServer/';
  const waterResults=await Promise.allSettled([5,6].map(id=>{const q=new URLSearchParams({where:'1=1',geometry:geom,geometryType:'esriGeometryEnvelope',inSR:'4326',spatialRel:'esriSpatialRelIntersects',outFields:'*',returnGeometry:'true',outSR:'4326',f:'geojson',resultRecordCount:'450',maxAllowableOffset:'0.00008',geometryPrecision:'5',returnZ:'false',returnM:'false'});return fetchJSON(waterBase+id+'/query?'+q);}));
  water=waterResults.filter(x=>x.status==='fulfilled').flatMap(x=>x.value.features||[]).filter(f=>f.geometry);
@@ -968,8 +989,13 @@ function bridgeY(x,z,cur){let best=null;for(const s of decks){const dx=s.bx-s.ax
 const LOOK={house:['house',['#d9c7a8','#a9bcc4','#c9d0bd','#e8e4da','#b7a08a','#8fa3a0'],4,3.2,3.2],stucco:['stucco',['#d8b792','#cfc4b0','#c98f72'],4,3.2,3.2],garage:['garage',['#b9b2a4','#8d8f8c'],6,2.8,2.8],store:['store',['#c9a27c','#9a5443','#d8d0c0','#6f8592'],6,4.8,4.8],office:['glass',['#5f7f92','#8a9aa4'],3,3.5,7],warehouse:['metal',['#8f979c','#b7ab95','#7d8a7c'],6,7,7],church:['church',['#cfc6b4','#a55d48'],5,8,8],school:['school',['#a85f45','#c08a63'],4,3.6,7.2],apt:['apt',['#a9694f','#c7b9a2','#8c7a6b'],4,3,6]};
 function lookFor(t,area,n){const b=t?.building||'',a=t?.amenity||'';if(/church|chapel/.test(b)||a==='place_of_worship')return'church';if(/school|college|university/.test(b+a))return'school';if(/apartments|dormitory|hotel/.test(b+(t?.tourism||'')))return'apt';if(/office|hospital|civic|government|public/.test(b+a))return'office';if(/warehouse|industrial|manufacture|hangar/.test(b))return'warehouse';if(t?.shop||a||/retail|commercial|supermarket|mall/.test(b))return'store';if(/garage|shed|carport/.test(b))return'garage';
  return area<55?'garage':area<260?(n%5?'house':'stucco'):area<1200?['store','apt','house'][n%3]:'warehouse';}
-async function buildingTags(){const grid=new Map();try{loadMsg('Loading building types and heights…');for(const e of await osm('(way["building"]["building"!="yes"]'+BBOX+';way["building"]["name"]'+BBOX+';way["building"]["building:levels"]'+BBOX+';);out center tags;')){const [x,z]=geoXZ(e.center.lon,e.center.lat),k=Math.floor(x/60)+','+Math.floor(z/60);if(!grid.has(k))grid.set(k,[]);grid.get(k).push({x,z,t:e.tags});}}catch(err){console.warn('Building types unavailable',err);}
- return(x0,x1,z0,z1)=>{for(let i=Math.floor(x0/60);i<=Math.floor(x1/60);i++)for(let j=Math.floor(z0/60);j<=Math.floor(z1/60);j++)for(const e of grid.get(i+','+j)||[])if(e.x>=x0&&e.x<=x1&&e.z>=z0&&e.z<=z1)return e.t;};}
+async function buildingTags(){
+ const grid=new Map(),cell=80;
+ try{loadMsg('Reading mapped building types and heights…');const elements=await osm('(way["building"]'+BBOX+';relation["building"]'+BBOX+';);out center tags qt;');
+  for(const e of elements){if(!e.center)continue;const [x,z]=geoXZ(e.center.lon,e.center.lat),key=Math.floor(x/cell)+','+Math.floor(z/cell);if(!grid.has(key))grid.set(key,[]);grid.get(key).push({x,z,t:e.tags||{}});}
+ }catch(err){console.warn('Building tags unavailable; county footprint shapes remain authoritative',err);}
+ return(cx,cz,maxDistance=28)=>{const gx=Math.floor(cx/cell),gz=Math.floor(cz/cell);let best=null,bd=maxDistance;for(let ix=gx-1;ix<=gx+1;ix++)for(let iz=gz-1;iz<=gz+1;iz++)for(const e of grid.get(ix+','+iz)||[]){const d=Math.hypot(e.x-cx,e.z-cz);if(d<bd){bd=d;best=e.t;}}return best;};
+}
 const BBOX='(46.52,-120.62,46.64,-120.45)';const regionalBusinessFootprints=[];let labels=[],signT=0;
 async function osm(q){for(const url of ['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter']){try{const r=await fetch(url,{method:'POST',body:new URLSearchParams({data:'[out:json][timeout:40];'+q}),signal:AbortSignal.timeout(45000)});if(r.ok)return(await r.json()).elements;}catch(err){console.warn('OSM server failed',url,err);}}throw new Error('OpenStreetMap unavailable');}
 function updateSigns(){const t=performance.now();if(t-signT<500)return;signT=t;const p=mePos(),near=labels.filter(l=>{l.dist=Math.hypot(l.x-p.x,l.z-p.z);const keep=l.dist<170;if(!keep&&l.o){scene.remove(l.o);l.o.material.map.dispose();l.o.material.dispose();l.o=null;}return keep;}).sort((a,b)=>a.dist-b.dist);
@@ -1128,25 +1154,42 @@ function addLandmark(l){const g=new THREE.Group();g.position.set(l.x,0,l.z);cons
  if(l.k==='dome'){const r=new THREE.Mesh(new THREE.SphereGeometry(w*.52,32,12,0,Math.PI*2,0,Math.PI/2),trim);r.scale.y=.45;r.position.y=h;g.add(r);}
  if(l.k==='wheel'){const wh=new THREE.Mesh(new THREE.TorusGeometry(13,.35,8,48),trim);wh.position.set(18,15,0);g.add(wh);for(let i=0;i<8;i++){const a=i*Math.PI/8;box(26,.18,.18,trim,g,[18,15,0],false);g.children.at(-1).rotation.z=a;}for(let i=0;i<16;i++){const a=i*Math.PI/8;box(1.6,1.4,1.4,wall,g,[18+13*Math.cos(a),15+13*Math.sin(a),0],false);}}
  const sg=sign(l.n);sg.position.set(0,h+5,d/2);sg.scale.set(16,3,1);g.add(sg);g.name=l.n;scene.add(g);chunks.push({o:g,x:l.x,z:l.z,r:l.r+20});collisionRects.push({minX:l.x-w/2,maxX:l.x+w/2,minZ:l.z-d/2,maxZ:l.z+d/2});}
+
+async function addRealHydrology(){
+ const waterMat=new THREE.MeshPhysicalMaterial({color:0x4e8fa5,roughness:.28,metalness:.03,clearcoat:.32,side:THREE.DoubleSide});
+ try{const features=await osm('(way["waterway"~"^(river|stream|canal|drain)$"]'+BBOX+';way["natural"="water"]'+BBOX+';);out geom;');let made=0;
+  for(const f of features){const t=f.tags||{},g=f.geometry||[];if(!Array.isArray(g)||g.length<3||g[0]?.lon===undefined)continue;const pts=g.map(q=>geoXZ(q.lon,q.lat));
+   if(t.waterway){const width=t.waterway==='river'?Math.max(9,Math.min(45,Number.parseFloat(t.width)||22)):t.waterway==='canal'?Math.max(3,Math.min(16,Number.parseFloat(t.width)||8)):t.waterway==='stream'?Math.max(1.2,Math.min(6,Number.parseFloat(t.width)||2.4)):1.5;const verts=[],indices=[];for(let i=0;i<pts.length;i++){const a=pts[Math.max(0,i-1)],b=pts[Math.min(pts.length-1,i+1)],dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz)||1,nx=-dz/len,nz=dx/len,q=pts[i];verts.push(q[0]-nx*width*.5,.012,q[1]-nz*width*.5,q[0]+nx*width*.5,.012,q[1]+nz*width*.5);if(i<pts.length-1){const k=i*2;indices.push(k,k+1,k+3,k,k+3,k+2);}}const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));geo.setIndex(indices);geo.computeVertexNormals();const mesh=new THREE.Mesh(geo,waterMat);mesh.name='GIS_Waterway_'+(t.name||t.waterway);mesh.userData.noBatch=true;scene.add(mesh);chunks.push({o:mesh,x:pts.reduce((a,q)=>a+q[0],0)/pts.length,z:pts.reduce((a,q)=>a+q[1],0)/pts.length,r:Math.max(90,pts.length*6)});made++;}
+   else if(t.natural==='water'){const v=[];for(const tri of THREE.ShapeUtils.triangulateShape(pts.map(q=>new THREE.Vector2(q[0],-q[1])),[]))for(const i of tri)v.push(pts[i][0],.008,pts[i][1]);const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(v,3));geo.computeVertexNormals();const mesh=new THREE.Mesh(geo,waterMat);mesh.userData.noBatch=true;scene.add(mesh);made++;}
+  }
+  console.info('Actual mapped water features:',made);
+ }catch(err){console.warn('Mapped local hydrography unavailable; no artificial river added',err);}
+}
+
 function addTrees(payload){const spots=[];for(const r of payload.roads){if(r.k==='freeway'||r.br)continue;for(const line of r.l)for(let i=0;i<line.length-2;i+=2){const ax=line[i],az=line[i+1],dx=line[i+2]-ax,dz=line[i+3]-az,len=Math.hypot(dx,dz);for(let t=20;t<len&&spots.length<5000;t+=47){const side=spots.length%2?1:-1,off=(r.k==='major'?11:8)*side,x=ax+dx*t/len-dz/len*off,z=az+dz*t/len+dx/len*off;if(!LANDMARKS.some(l=>Math.hypot(x-l.x,z-l.z)<l.r))spots.push([x,z]);}}}
  const o=new THREE.Object3D();for(const [geo,m,y] of [[new THREE.CylinderGeometry(.18,.26,2.4,6),mat(0x5b432f,1),1.2],[new THREE.IcosahedronGeometry(1.7,1),mat(0x55703a,1),3.5]]){const im=new THREE.InstancedMesh(geo,m,spots.length);spots.forEach(([x,z],i)=>{o.position.set(x,y,z);o.scale.setScalar(.8+(i%5)*.1);o.updateMatrix();im.setMatrixAt(i,o.matrix);});scene.add(im);splitMesh(im);}}
 function addUnionGap(){const m=mat(0x9a8a5c,1);for(const lon of [-120.492,-120.452]){const [x,z]=geoXZ(lon,46.529);const hill=new THREE.Mesh(new THREE.SphereGeometry(1,40,12,0,Math.PI*2,0,Math.PI/2),m);hill.scale.set(930,150,380);hill.position.set(x,-1,z);scene.add(hill);chunks.push({o:hill,x,z,r:900});}}
-function addValleyExtras(payload,before){for(const m of scene.children.filter(o=>!before.has(o)&&o.isMesh))splitMesh(m);addTrees(payload);addUnionGap();cullChunks(true);initNav(payload);extras=addInfill(payload).then(addPlaces).catch(err=>console.warn("Infill failed",err));}
+function addValleyExtras(payload,before){for(const m of scene.children.filter(o=>!before.has(o)&&o.isMesh))splitMesh(m);cullChunks(true);initNav(payload);extras=addPlaces().then(()=>addRealHydrology()).catch(err=>console.warn('Local mapped details incomplete',err));}
 async function buildGISWorld(payload){
  if(regionalWorldReady||!payload?.roads?.length)return false;worldGISStarted=true;worldGISStatus='building';
  try{
-  try{await osmRoads(payload);}catch(err){console.warn("OSM roads unavailable; using county roads",err);}
+  // Yakima County GIS road centerlines remain the authoritative street layout.
   let minX=Infinity,maxX=-Infinity,minZ=Infinity,maxZ=-Infinity,pointCount=0;for(const r of payload.roads)for(const line of r.l)for(let i=0;i<line.length;i+=2){const x=line[i],z=line[i+1];if(x<minX)minX=x;if(x>maxX)maxX=x;if(z<minZ)minZ=z;if(z>maxZ)maxZ=z;pointCount++;}
   if(!pointCount)throw new Error('GIS road geometry was empty.');
   regionalHalfW=(maxX-minX)*.58+180;regionalHalfH=(maxZ-minZ)*.58+220;
   // Hide the tiny placeholder grid, its generic blocks, and its local light poles only after real GIS geometry is ready.
   for(const o of legacyTownObjects)o.visible=false;for(const o of legacyStaticMeshes)o.visible=false;ground.visible=false;for(const o of ridgeWorld)o.visible=false;
   const before_=0;collisionRects.length=0;collisionPolygons.length=0;collisionGrid=null;regionalBusinessFootprints.length=0;const before=new Set(scene.children);
-  const waterMat=new THREE.MeshPhysicalMaterial({color:0x3a8093,roughness:.24,metalness:.08,clearcoat:.35,clearcoatRoughness:.2});
-  const landShape=new THREE.Shape(),rx=regionalHalfW,rz=regionalHalfH;const coastPts=[];for(let i=0;i<96;i++){const a=i/96*Math.PI*2,wobble=1+.018*Math.sin(a*7)+.012*Math.sin(a*17+.5);coastPts.push([Math.cos(a)*rx*wobble,Math.sin(a)*rz*wobble]);}landShape.moveTo(coastPts[0][0],-coastPts[0][1]);for(let i=1;i<coastPts.length;i++)landShape.lineTo(coastPts[i][0],-coastPts[i][1]);landShape.closePath();
-  const landGeo=new THREE.ShapeGeometry(landShape,96);landGeo.rotateX(-Math.PI/2);const landMat=new THREE.MeshStandardMaterial({map:makeTexture("#a8a06e",46,512,1/16,1/16),color:0xffffff,roughness:1});worldLandMesh=new THREE.Mesh(landGeo,landMat);worldLandMesh.position.y=-.045;worldLandMesh.receiveShadow=true;worldLandMesh.userData.noBatch=true;scene.add(worldLandMesh);
-  const ocean=new THREE.Mesh(new THREE.PlaneGeometry(rx*2.8,rz*2.8),waterMat);ocean.rotation.x=-Math.PI/2;ocean.position.y=-.32;ocean.receiveShadow=false;ocean.userData.noBatch=true;scene.add(ocean);worldWaterMesh=ocean;
-  const shore=new THREE.Mesh(new THREE.RingGeometry(1,1.045,160),mat(0xbda77d,.96));shore.rotation.x=-Math.PI/2;shore.scale.set(rx,rz,1);shore.position.y=-.012;shore.userData.noBatch=true;scene.add(shore);
+  const photoExtent=payload.extent||[-120.62,46.52,-120.45,46.64];const [west,south,east,north]=photoExtent;
+  const [westX,northZ]=geoXZ(west,north),[eastX,southZ]=geoXZ(east,south);const groundWidth=eastX-westX,groundDepth=southZ-northZ,groundCenterX=(westX+eastX)*.5,groundCenterZ=(northZ+southZ)*.5;
+  regionalBounds={minX:westX,maxX:eastX,minZ:northZ,maxZ:southZ};regionalHalfW=Math.max(Math.abs(westX),Math.abs(eastX))+30;regionalHalfH=Math.max(Math.abs(northZ),Math.abs(southZ))+30;
+  const groundGeo=new THREE.PlaneGeometry(groundWidth,groundDepth,1,1);groundGeo.rotateX(-Math.PI/2);const aerialFloorMat=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.98,metalness:0});
+  worldLandMesh=new THREE.Mesh(groundGeo,aerialFloorMat);worldLandMesh.position.set(groundCenterX,-.075,groundCenterZ);worldLandMesh.receiveShadow=true;worldLandMesh.frustumCulled=false;worldLandMesh.name='Yakima_County_2021_Orthophoto_Ground';scene.add(worldLandMesh);worldWaterMesh=null;
+  const aerialRoofMat=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.94,metalness:0,side:THREE.DoubleSide});
+  const photoW=4096,photoH=Math.max(1024,Math.min(4096,Math.round(photoW*groundDepth/groundWidth)));
+  const imageryUrl='https://maps.yakimacounty.us/server/rest/services/Imagery/2021_Orthophotography/MapServer/export?'+new URLSearchParams({bbox:[west,south,east,north].join(','),bboxSR:'4326',imageSR:'4326',size:photoW+','+photoH,format:'jpg',f:'image'});
+  const imageryLoader=new THREE.TextureLoader();imageryLoader.setCrossOrigin('anonymous');imageryLoader.load(imageryUrl,texture=>{texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());texture.generateMipmaps=true;texture.minFilter=THREE.LinearMipmapLinearFilter;texture.magFilter=THREE.LinearFilter;aerialFloorMat.map=texture;aerialRoofMat.map=texture;aerialFloorMat.needsUpdate=true;aerialRoofMat.needsUpdate=true;console.info('Yakima County 2021 orthophoto loaded');},undefined,err=>console.warn('Yakima orthophoto image could not be loaded from the county export service',err));
+  const aerialRoofBuffer={p:[],uv:[]};function addAerialRoof(points,y){for(const tri of THREE.ShapeUtils.triangulateShape(points,[]))for(const index of tri){const q=points[index];aerialRoofBuffer.p.push(q.x,y+.025,q.y);aerialRoofBuffer.uv.push((q.x-westX)/(eastX-westX),1-(q.y-northZ)/(southZ-northZ));}}
   // Real county street centre-lines become triangulated road ribbons. One mesh per road class keeps draw calls low.
   const roadBuffers={local:{p:[],uv:[],idx:[]},major:{p:[],uv:[],idx:[]},freeway:{p:[],uv:[],idx:[]}},sidewalkBuffer={p:[],uv:[],idx:[]},markBuffer={p:[],uv:[],idx:[]};
   function quad(buffer,a,b,c,d,uvs){const n=buffer.p.length/3;for(const p of [a,b,c,d])buffer.p.push(p[0],p[1],p[2]);for(const uv of uvs)buffer.uv.push(uv[0],uv[1]);buffer.idx.push(n,n+1,n+2,n,n+2,n+3);}
@@ -1193,7 +1236,8 @@ async function buildGISWorld(payload){
     ];
     for(const [key,material] of sets){const arr=detailSets[key];if(!arr.length)continue;const inst=new THREE.InstancedMesh(boxGeo,material,arr.length);inst.name='GIS_'+key;for(let i=0;i<arr.length;i++){inst.setMatrixAt(i,arr[i].m);if(arr[i].c!==0xffffff)inst.setColorAt(i,new THREE.Color(arr[i].c));}inst.instanceMatrix.needsUpdate=true;inst.castShadow=['porchPost','treeTrunk','treeLeaf','chimney','hvac'].includes(key);inst.receiveShadow=true;inst.userData.noBatch=true;scene.add(inst);}
   }
-  for(let i=0;i<0;i++){
+  const tagAtBuilding=await buildingTags();
+  for(let i=0;i<payload.buildings.length;i++){
    const b=payload.buildings[i],pts=b.p;if(!pts||pts.length<8)continue;
    let cx=0,cz=0,minx=Infinity,maxx=-Infinity,minz=Infinity,maxz=-Infinity,cxx=0,czz=0,cxz=0;
    for(let j=0;j<pts.length;j+=2){cx+=pts[j];cz+=pts[j+1];}
@@ -1206,15 +1250,27 @@ async function buildGISWorld(payload){
    const w=maxU-minU,d=maxV-minV,area=Math.abs(polyArea)*.5;if(w<3||d<3||w>330||d>330||area<12)continue;
    if(LANDMARKS.some(l=>Math.hypot(cx-l.x,cz-l.z)<l.r))continue;
    if(Math.abs(cx-14)<46&&Math.abs(cz+14)<46)continue;
-   const style=(i*17+Math.floor(Math.abs(cx*.7+cz)))%wallMats.length,roofStyle=(i*13+Math.floor(Math.abs(cx+cz)))%roofMats.length;
-   const residential=area<680&&w<34&&d<34&&Math.max(w,d)>6.5;
-   const industrial=area>4200||w>68||d>68;
-   let h=residential?(area>330?4.15:3.35)+(i%5)*.17:industrial?6.1+Math.min(8,Math.sqrt(area)*.05):4.6+Math.min(10,Math.sqrt(area)*.11);
-   if(!residential&&area>1400)h+=1.5;
+   const seedRaw=Math.abs(Math.sin(cx*12.9898+cz*78.233)*43758.5453),seed=seedRaw-Math.floor(seedRaw),seed2=Math.abs(Math.sin(cx*39.346+cz*11.135)*24634.6345)%1;
+   const style=Math.floor(seed*wallMats.length)%wallMats.length,roofStyle=Math.floor(seed2*roofMats.length)%roofMats.length;
+   const tags=tagAtBuilding(cx,cz,Math.max(22,Math.min(58,Math.sqrt(area)*.72)))||{},bt=String(tags.building||'').toLowerCase(),roofShape=String(tags['roof:shape']||'').toLowerCase(),knownType=bt&&bt!=='yes';
+   const explicitHouse=/^(house|detached|semidetached_house|bungalow|residential|cabin|terrace)$/.test(bt),explicitIndustrial=/industrial|warehouse|factory|hangar|manufacture/.test(bt),explicitCommercial=/commercial|retail|supermarket|office|hotel|school|hospital|church|civic|public/.test(bt);
+   const residential=explicitHouse||(!knownType&&area<680&&w<34&&d<34&&Math.max(w,d)>6.5),industrial=explicitIndustrial||(!knownType&&(area>4200||w>68||d>68));
+   const levels=Math.max(0,Math.min(18,Number.parseFloat(tags['building:levels'])||0));const hText=String(tags.height||'').trim(),hParsed=parseFloat(hText),taggedHeight=Number.isFinite(hParsed)?(/ft|feet|foot/i.test(hText)?hParsed*.3048:hParsed):0;
+   let h=taggedHeight;
+   if(!h){
+    if(levels)h=levels*3.15;
+    else if(residential)h=(area>330?4.4:3.55)+seed2*.55;
+    else if(industrial)h=6.2+Math.min(9,Math.sqrt(area)*.052);
+    else if(explicitCommercial)h=5.2+Math.min(11,Math.sqrt(area)*.12);
+    else h=4.7+Math.min(9,Math.sqrt(area)*.10);
+   }
+   h=THREE.MathUtils.clamp(h,2.7,42);if(!residential&&area>1400&&!taggedHeight&&!levels)h+=1.2;
    const shape=new THREE.Shape();for(let j=0;j<pts.length;j+=2){if(j===0)shape.moveTo(pts[j],-pts[j+1]);else shape.lineTo(pts[j],-pts[j+1]);}shape.closePath();
    const wallGeo=new THREE.ExtrudeGeometry(shape,{depth:h,bevelEnabled:true,bevelSegments:1,steps:1,bevelSize:.035,bevelThickness:.025,curveSegments:1});wallGeo.rotateX(-Math.PI/2);buildingGeos[style].push(wallGeo);
-   collisionRects.push({minX:minx-.55,maxX:maxx+.55,minZ:minz-.55,maxZ:maxz+.55});built++;
-   const halfW=w*.5,halfD=d*.5,front=-halfD-.055,back=halfD+.055,levels=residential?1:Math.max(1,Math.min(5,Math.floor((h-1.3)/2.9)));
+   const actualFootprint=Array.from({length:pts.length/2},(_,j)=>new THREE.Vector2(pts[j*2],pts[j*2+1]));addPolygonCollider(actualFootprint,.16);built++;
+   regionalBusinessFootprints.push({x:cx,z:cz,w,d,yaw:-theta,theta,area,h,type:residential?'house':industrial?'warehouse':'store',tags,claimed:false});
+   addAerialRoof(actualFootprint,h);
+   const halfW=w*.5,halfD=d*.5,front=-halfD-.055,back=halfD+.055,storeyCount=residential?1:Math.max(1,Math.min(5,Math.floor((h-1.3)/2.9)));
    if(residential){
     houseCount++;
     // One-story and story-and-a-half Yakima stock: Craftsman, bungalow, ranch and foursquare cues.
@@ -1262,7 +1318,7 @@ async function buildGISWorld(payload){
     // Downtown and neighborhood commercial forms: masonry walls, upper sash windows,
     // storefront glazing, pilasters, metal canopy and stepped parapet.
     for(const side of [-1,1]){orientedBox('parapet',cx,cz,ux,uz,vx,vz,0,eave,side*halfD,w+.5,.35,.24,0xe2d4bf);orientedBox('parapet',cx,cz,ux,uz,vx,vz,side*halfW,eave,0,.24,.35,d+.2,0xd0c1ad);}
-    const count=Math.max(2,Math.min(7,Math.floor(w/4.0)));for(let row=0;row<levels;row++){const y=2.15+row*2.85;if(y>h-.5)continue;for(let q=0;q<count;q++){const wx=-halfW+(q+1)*w/(count+1);facadeWindow(cx,cz,ux,uz,vx,vz,wx,front,y,-theta,1.35,1.5,0xd9c9b3,false);}}
+    const count=Math.max(2,Math.min(7,Math.floor(w/4.0)));for(let row=0;row<storeyCount;row++){const y=2.15+row*2.85;if(y>h-.5)continue;for(let q=0;q<count;q++){const wx=-halfW+(q+1)*w/(count+1);facadeWindow(cx,cz,ux,uz,vx,vz,wx,front,y,-theta,1.35,1.5,0xd9c9b3,false);}}
     for(let q=0;q<Math.max(2,Math.floor(w/6));q++){const wx=-halfW+(q+.5)*w/Math.max(2,Math.floor(w/6));orientedBox('storeGlass',cx,cz,ux,uz,vx,vz,wx,front,.97,Math.min(4.4,w*.25),1.78,.08,0x99b7b8);}
     orientedBox('door',cx,cz,ux,uz,vx,vz,0,1.12,front-.075,1.05,2.22,.12,0x5b4939);
     orientedBox('porchRoof',cx,cz,ux,uz,vx,vz,0,3.15,front-.44,w*.82,.16,.95,0x4a5250);
@@ -1272,25 +1328,45 @@ async function buildGISWorld(payload){
    }
    if(i%100===99)await new Promise(resolve=>requestAnimationFrame(()=>resolve()));
   }
+  realCount=built;
+  if(aerialRoofBuffer.p.length){const roofImageGeo=new THREE.BufferGeometry();roofImageGeo.setAttribute('position',new THREE.Float32BufferAttribute(aerialRoofBuffer.p,3));roofImageGeo.setAttribute('uv',new THREE.Float32BufferAttribute(aerialRoofBuffer.uv,2));roofImageGeo.computeVertexNormals();const roofImageMesh=new THREE.Mesh(roofImageGeo,aerialRoofMat);roofImageMesh.name='GIS_Actual_Aerial_Roof_Imagery';roofImageMesh.receiveShadow=true;roofImageMesh.castShadow=false;roofImageMesh.userData.noBatch=true;scene.add(roofImageMesh);}
   for(let i=0;i<buildingGeos.length;i++){if(gableBuffers[i].idx.length){const gg=new THREE.BufferGeometry();gg.setAttribute('position',new THREE.Float32BufferAttribute(gableBuffers[i].p,3));gg.setIndex(gableBuffers[i].idx);gg.computeVertexNormals();buildingGeos[i].push(gg);}if(!buildingGeos[i].length)continue;let merged=null;try{merged=mergeGeometries(buildingGeos[i],false);}catch(e){merged=null;}if(merged){merged.computeBoundingSphere();const mesh=new THREE.Mesh(merged,wallMats[i]);mesh.castShadow=true;mesh.receiveShadow=true;mesh.userData.noBatch=true;scene.add(mesh);for(const g of buildingGeos[i])g.dispose();}else for(const g of buildingGeos[i]){const mesh=new THREE.Mesh(g,wallMats[i]);mesh.castShadow=true;mesh.receiveShadow=true;scene.add(mesh);}}
   buildRoofs();buildDetailInstances();
   $('#mapStatus').textContent='3D region: '+built.toLocaleString()+' individual building footprints · '+houseCount.toLocaleString()+' residential houses · '+shopCount.toLocaleString()+' commercial buildings · '+industrialCount.toLocaleString()+' industrial properties.';
-  rebuildCollisionGrid();regionalWorldReady=true;
-  // A broad Yakima River corridor sits east of the main street network, with a greenway strip along its banks.
-  const riverPts=[new THREE.Vector3(1330,.015,-regionalHalfH*.95),new THREE.Vector3(1390,.015,-regionalHalfH*.65),new THREE.Vector3(1320,.015,-regionalHalfH*.32),new THREE.Vector3(1455,.015,0),new THREE.Vector3(1395,.015,regionalHalfH*.28),new THREE.Vector3(1510,.015,regionalHalfH*.58),new THREE.Vector3(1440,.015,regionalHalfH*.95)];
-  function waterRibbon(points,width){const curve=new THREE.CatmullRomCurve3(points);const verts=[],inds=[];const samples=220;for(let i=0;i<=samples;i++){const t=i/samples,p=curve.getPoint(t),tan=curve.getTangent(t);let nx=-tan.z,nz=tan.x;const len=Math.hypot(nx,nz)||1;nx/=len;nz/=len;verts.push(p.x-nx*width*.5,p.y,p.z-nz*width*.5,p.x+nx*width*.5,p.y,p.z+nz*width*.5);if(i<samples){const a=i*2;inds.push(a,a+1,a+3,a,a+3,a+2);}}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));g.setIndex(inds);g.computeVertexNormals();const m=new THREE.Mesh(g,waterMat);m.userData.noBatch=true;m.receiveShadow=false;scene.add(m);return m;}
-  worldRiverMesh=waterRibbon(riverPts,84);
-  const greenway=waterRibbon(riverPts.map(p=>new THREE.Vector3(p.x-58,.008,p.z)),18);greenway.material=new THREE.MeshStandardMaterial({color:0x81996d,roughness:1});
-  // Populate a readable set of local anchors on the data-driven terrain.
-  function signAt(x,z,label,color=0xe2a477){const plaque=new THREE.Group();plaque.position.set(x,0,z);const face=new THREE.Mesh(new THREE.PlaneGeometry(16,2.2),facadeSign(label));face.position.set(0,4.6,0);plaque.add(face);const post=box(.24,4.8,.24,mat(0x49433c,.8),plaque,[-7.2,2.4,0],false);const post2=box(.24,4.8,.24,mat(0x49433c,.8),plaque,[7.2,2.4,0],false);scene.add(plaque);}
-  signAt(-230,120,'DOWNTOWN YAKIMA');signAt(-160,regionalHalfH*.55,'UNION GAP');
+  rebuildCollisionGrid();regionalWorldReady=true;updateAerialDetailTiles(true);
+  // Water geometry is sourced from mapped local hydrography.
   try{addValleyExtras(payload,before);rebuildCollisionGrid();}catch(err){console.warn("Extra details skipped",err);}
   const details=payload.buildings.length+' county building footprints';worldGISStatus='ready';worldGISResolve?.(true);showToast('Regional map loaded · '+lineCount.toLocaleString()+' real road sections');
-  $('#mapStatus').textContent='3D region ready: '+lineCount.toLocaleString()+' road sections and '+built.toLocaleString()+' real building outlines.';
+  $('#mapStatus').textContent='3D region ready: '+lineCount.toLocaleString()+' official county road sections and '+built.toLocaleString()+' county building footprints; aerial imagery loading.';
   return true;
  }catch(err){worldGISStatus='error';worldGISResolve?.(false);console.warn('3D county GIS build failed; keeping fallback town.',err);return false;}
 }
-function startMapWorker(){if(mapWorker||mapWorkerLoading)return;mapWorkerLoading=true;try{if(!('Worker'in window)||!('OffscreenCanvas'in window))throw new Error('This browser does not support background map rendering. Please use current Chrome or Edge.');const blob=new Blob([MAP_WORKER_SOURCE],{type:'text/javascript'});const url=URL.createObjectURL(blob);mapWorker=new Worker(url);mapWorker.onmessage=e=>{const m=e.data||{};if(m.type==='status')$('#mapStatus').textContent=m.message;else if(m.type==='ready'){mapWorkerReady=true;$('#mapStatus').textContent=`Loaded ${m.roads.toLocaleString()} county road features and ${m.boundaries} city boundaries. Building footprints are being converted into the 3D world.`;requestMapRender();}else if(m.type==='world'){buildGISWorld(m);}else if(m.type==='world-error'){worldGISStatus='error';worldGISResolve?.(false);$('#mapStatus').textContent='3D regional data unavailable. Keeping the generated fallback town. '+m.message;}else if(m.type==='water'){if(mapOpen){$('#mapStatus').textContent='Street network, city limits and '+m.count.toLocaleString()+' water features loaded.';}}else if(m.type==='frame'){if(mapBitmap)mapBitmap.close?.();mapFrame=m,mapBitmap=m.bitmap;drawTownMap();}else if(m.type==='error'){mapWorkerError=m.message;worldGISStatus='error';worldGISResolve?.(false);$('#mapStatus').textContent='Map data error: '+m.message;drawTownMap();}};mapWorker.onerror=e=>{worldGISStatus='error';worldGISResolve?.(false);$('#mapStatus').textContent='Map worker failed: '+(e.message||'unknown worker error');};$('#mapStatus').textContent='Loading official street and water vectors in background…';mapWorker.postMessage({type:'load'});}catch(err){mapWorkerLoading=false;mapWorkerError=String(err?.message||err);worldGISStatus='error';worldGISResolve?.(false);$('#mapStatus').textContent=mapWorkerError;}}
+// Stream a sharper county orthophoto window around the player. The full-region
+// image stays underneath as a fallback; these smaller exports replace its blurry
+// pixels near the player without downloading a city-sized 100k-pixel mosaic.
+const aerialDetailTileSize=512,aerialDetailTiles=new Map(),aerialDetailLoader=new THREE.TextureLoader();
+const aerialDetailGeometry=new THREE.PlaneGeometry(aerialDetailTileSize,aerialDetailTileSize,1,1);
+aerialDetailGeometry.rotateX(-Math.PI/2);
+let aerialDetailCenterKey='';
+function updateAerialDetailTiles(force=false){
+ if(!regionalWorldReady||!regionalBounds||!started)return;
+ const p=mePos(),tx=Math.floor(p.x/aerialDetailTileSize),tz=Math.floor(p.z/aerialDetailTileSize),centerKey=tx+','+tz;
+ if(!force&&centerKey===aerialDetailCenterKey)return;aerialDetailCenterKey=centerKey;
+ const wanted=new Set(),lonScale=111320*Math.cos(GEO.lat*Math.PI/180),tileUrl='https://maps.yakimacounty.us/server/rest/services/Imagery/2021_Orthophotography/MapServer/export?';
+ for(let dx=-1;dx<=1;dx++)for(let dz=-1;dz<=1;dz++){
+  const ix=tx+dx,iz=tz+dz,k=ix+','+iz,x0=ix*aerialDetailTileSize,x1=x0+aerialDetailTileSize,z0=iz*aerialDetailTileSize,z1=z0+aerialDetailTileSize;
+  if(x1<regionalBounds.minX||x0>regionalBounds.maxX||z1<regionalBounds.minZ||z0>regionalBounds.maxZ)continue;
+  wanted.add(k);if(aerialDetailTiles.has(k))continue;
+  const west=GEO.lon+x0/lonScale,east=GEO.lon+x1/lonScale,north=GEO.lat-z0/110540,south=GEO.lat-z1/110540;
+  const url=tileUrl+new URLSearchParams({bbox:[west,south,east,north].join(','),bboxSR:'4326',imageSR:'4326',size:'1024,1024',format:'jpg',f:'image'});
+  const texture=aerialDetailLoader.load(url,t=>{const rec=aerialDetailTiles.get(k);if(!rec||rec.texture!==t)return;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;rec.material.needsUpdate=true;},undefined,err=>{console.warn('High-resolution aerial tile unavailable',k,err);const rec=aerialDetailTiles.get(k);if(rec){scene.remove(rec.mesh);rec.material.dispose();aerialDetailTiles.delete(k);}});
+  const material=new THREE.MeshStandardMaterial({map:texture,color:0xffffff,roughness:.98,metalness:0,side:THREE.DoubleSide});
+  const mesh=new THREE.Mesh(aerialDetailGeometry,material);mesh.position.set(x0+aerialDetailTileSize/2,-.028,z0+aerialDetailTileSize/2);mesh.frustumCulled=false;mesh.receiveShadow=true;mesh.castShadow=false;mesh.renderOrder=-1;mesh.name='Yakima_HighResolution_Aerial_'+k;scene.add(mesh);
+  aerialDetailTiles.set(k,{mesh,material,texture});
+ }
+ for(const [k,rec] of aerialDetailTiles){if(wanted.has(k))continue;scene.remove(rec.mesh);rec.material.dispose();rec.texture.dispose();aerialDetailTiles.delete(k);}
+}
+function startMapWorker(){if(mapWorker||mapWorkerLoading)return;mapWorkerLoading=true;try{if(!('Worker'in window)||!('OffscreenCanvas'in window))throw new Error('This browser does not support background map rendering. Please use current Chrome or Edge.');const blob=new Blob([MAP_WORKER_SOURCE],{type:'text/javascript'});const url=URL.createObjectURL(blob);mapWorker=new Worker(url);mapWorker.onmessage=e=>{const m=e.data||{};if(m.type==='status')$('#mapStatus').textContent=m.message;else if(m.type==='ready'){mapWorkerReady=true;$('#mapStatus').textContent=`Loaded ${m.roads.toLocaleString()} county road features and ${m.boundaries} city boundaries. Building footprints are being converted into the 3D world.`;requestMapRender();}else if(m.type==='building-progress'){$('#mapStatus').textContent='Downloading county building footprints… '+m.count.toLocaleString()+' received.';}else if(m.type==='world'){buildGISWorld(m);}else if(m.type==='world-error'){worldGISStatus='error';worldGISResolve?.(false);$('#mapStatus').textContent='3D regional data unavailable. Keeping the generated fallback town. '+m.message;}else if(m.type==='water'){if(mapOpen){$('#mapStatus').textContent='Street network, city limits and '+m.count.toLocaleString()+' water features loaded.';}}else if(m.type==='frame'){if(mapBitmap)mapBitmap.close?.();mapFrame=m,mapBitmap=m.bitmap;drawTownMap();}else if(m.type==='error'){mapWorkerError=m.message;worldGISStatus='error';worldGISResolve?.(false);$('#mapStatus').textContent='Map data error: '+m.message;drawTownMap();}};mapWorker.onerror=e=>{worldGISStatus='error';worldGISResolve?.(false);$('#mapStatus').textContent='Map worker failed: '+(e.message||'unknown worker error');};$('#mapStatus').textContent='Loading official street and water vectors in background…';mapWorker.postMessage({type:'load'});}catch(err){mapWorkerLoading=false;mapWorkerError=String(err?.message||err);worldGISStatus='error';worldGISResolve?.(false);$('#mapStatus').textContent=mapWorkerError;}}
 function resizeMapBuffers(){const rect=mapCanvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,1.8),w=Math.max(1,rect.width),h=Math.max(1,rect.height),bw=Math.max(1,Math.floor(w*dpr)),bh=Math.max(1,Math.floor(h*dpr));if(mapCanvas.width!==bw||mapCanvas.height!==bh){mapCanvas.width=bw;mapCanvas.height=bh;mapDpr=dpr;mapLastSize={w,h,dpr};}return{w,h,dpr};}
 function requestMapRender(){if(!mapWorkerReady||!mapWorker||!mapOpen)return;clearTimeout(mapRenderTimer);mapRenderTimer=setTimeout(()=>{if(!mapOpen||!mapWorkerReady)return;const {w,h,dpr}=resizeMapBuffers();mapWorker.postMessage({type:'render',w,h,dpr,scale:mapScale});$('#mapStatus').textContent='Updating cached vector detail…';},130);}
 let mapFrame=null;function drawPlayerMarker(){const f=mapFrame;if(!f?.b)return;const {w,h,dpr,scale,b}=f,p=(inCar?playerCar.root:player).position;const lon=GEO.lon+p.x/(111320*Math.cos(GEO.lat*Math.PI/180)*GEO.k),lat=GEO.lat-p.z/(110540*GEO.k);const cos=Math.cos((b.north+b.south)/2*Math.PI/180),gw=(b.east-b.west)*111320*cos,gh=(b.north-b.south)*110540,sc=Math.min((w-34)/gw,(h-34)/gh)*scale;const x=((w-gw*sc)/2+(lon-b.west)*111320*cos*sc-mapPanX)*dpr,y=((h-gh*sc)/2+(b.north-lat)*110540*sc-mapPanY)*dpr,d=camera.getWorldDirection(new THREE.Vector3());if(route.length){mapCtx.save();mapCtx.strokeStyle='#9b30d9';mapCtx.lineWidth=4*dpr;mapCtx.beginPath();for(const q of route){const lo=GEO.lon+q.x/(111320*Math.cos(GEO.lat*Math.PI/180)*GEO.k),la=GEO.lat-q.z/(110540*GEO.k);mapCtx.lineTo(((w-gw*sc)/2+(lo-b.west)*111320*cos*sc-mapPanX)*dpr,((h-gh*sc)/2+(b.north-la)*110540*sc-mapPanY)*dpr);}mapCtx.stroke();mapCtx.restore();}mapCtx.save();mapCtx.translate(x,y);mapCtx.scale(dpr,dpr);mapCtx.rotate(Math.atan2(d.x,-d.z));mapCtx.fillStyle='#d62839';mapCtx.strokeStyle='#fff';mapCtx.lineWidth=2.5;mapCtx.beginPath();mapCtx.moveTo(0,-13);mapCtx.lineTo(9,10);mapCtx.lineTo(0,5);mapCtx.lineTo(-9,10);mapCtx.closePath();mapCtx.fill();mapCtx.stroke();mapCtx.restore();}
@@ -1404,7 +1480,7 @@ const legacyStaticMeshes=scene.children.filter(o=>o.userData?.staticBatch);
 
 let perfFrames=0,perfTime=0,lastPerfUpdate=performance.now(),shadowRefresh=0,gameLoopPaused=false;
 function animate(){if(gameLoopPaused)return;if(mapOpen||settingsOpen||shopOpen||inventoryOpen){gameLoopPaused=true;$('#perfReadout').textContent='PAUSED · MAP/UI';return;}requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.045);updateDayNight(dt);animateRig(cashierRig,dt,0,false,animClock,false);
- if(started){const o=inCar?playerCar.root:player;o.position.y-=o.userData.elev||0;if(inCar)updateVehicle(dt);else updatePlayer(dt);elev=bridgeY(o.position.x,o.position.z,elev);o.position.y+=elev;o.userData.elev=elev;updateImportedCharacter(dt);updateCamera(dt);cullChunks();updateNav();}else{camera.position.set(0,3.9,9);camera.lookAt(0,1.1,0);}
+ if(started){const o=inCar?playerCar.root:player;updateAerialDetailTiles();o.position.y-=o.userData.elev||0;if(inCar)updateVehicle(dt);else updatePlayer(dt);elev=bridgeY(o.position.x,o.position.z,elev);o.position.y+=elev;o.userData.elev=elev;updateImportedCharacter(dt);updateCamera(dt);cullChunks();updateNav();}else{camera.position.set(0,3.9,9);camera.lookAt(0,1.1,0);}
  updateScanner(dt);
  const rendered=!document.hidden&&started;if(rendered){shadowRefresh+=dt;if(shadowRefresh>=.10){renderer.shadowMap.needsUpdate=true;shadowRefresh=0;}try{renderSceneFrame(dt);perfFrames++;}catch(err){started=false;window.__yakimaBoot.started=false;startScreen.style.display='flex';errorScreen.style.display='flex';$('#errorText').textContent='3D rendering stopped: '+(err?.message||err);}}
  const now=performance.now();if(now-lastPerfUpdate>500){const fps=Math.round(perfFrames*1000/(now-lastPerfUpdate));$('#perfReadout').textContent=rendered?fps+' FPS · '+renderer.info.render.calls+' DC · '+staticBatchStats.batchCount+' B':(document.hidden?'PAUSED · TAB HIDDEN':'READY · '+staticBatchStats.batchCount+' BATCHES');perfFrames=0;lastPerfUpdate=now;}
