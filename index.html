@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#101820">
-<title>Yakima Afterglow | Build 027 GIS Finalization Progress Fix</title>
+<title>Yakima Afterglow | Build 028 Performance Profile Initialization Fix</title>
 <style>
 :root{color-scheme:dark;--panel:rgba(13,20,25,.88);--line:rgba(255,255,255,.14);--muted:#aeb9bd;--text:#f3f4ef;--gold:#d4ae78;--green:#a8c58d}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#9aa9b0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text)}button{font:inherit}#game{position:fixed;inset:0;width:100%;height:100%;display:block;outline:0}
@@ -124,7 +124,7 @@ body{background:#171615;color:#f3eee7}
 <body>
 <canvas id="game" aria-label="Yakima 3D game"></canvas>
 <div id="hud">
-  <div class="brand glass"><b>YAKIMA PROJECT</b><span>YAKIMA VALLEY · AFTERGLOW BUILD 026</span></div>
+  <div class="brand glass"><b>YAKIMA PROJECT</b><span>YAKIMA VALLEY · AFTERGLOW BUILD 028</span></div>
   <div class="stats glass"><div class="statlabel">CASH</div><div class="statvalue" id="cashReadout">$100.00</div><div class="statlabel">TIME / SKY</div><div class="statvalue" id="timeReadout">DAY · 12:00</div><div class="statlabel">MOVEMENT</div><div class="statvalue" id="movementReadout">IDLE</div><div class="statlabel">POLICE ATTENTION</div><div class="statvalue wanted-stars" id="wantedReadout">☆☆☆☆☆</div><div class="statlabel">SYSTEM / FPS · DRAW CALLS</div><div class="statvalue" id="perfReadout">WARMING UP</div></div>
   <div class="actions"><button class="btn primary" id="mapButton">MAP [M]</button><button class="btn" id="settingsButton">SETTINGS [O]</button></div>
   <div class="help glass"><b>W / A / S / D</b> move · <b>SHIFT</b> jog · <b>SPACE</b> jump<br><b>Q</b> scanner focus · <b>LEFT CLICK</b> scan pulse<br><b>RIGHT MOUSE</b> hold to look around<br><b>E</b> interact · hold <b>E</b> inventory<br><b>R</b> handbrake while driving · <b>M</b> map · <b>O</b> settings</div>
@@ -139,7 +139,7 @@ body{background:#171615;color:#f3eee7}
   <div class="product"><div class="emoji">🍎</div><b>Apple</b><div class="price">$1.00</div><button data-item="apple">BUY</button></div>
   <div class="product"><div class="emoji">🍊</div><b>Orange</b><div class="price">$1.00</div><button data-item="orange">BUY</button></div>
 </div><div class="shopstatus" id="shopStatus">Choose a drink or fruit.</div></div></div>
-<div id="startScreen" style="display:flex"><div class="startcard menu-card"><div class="eyebrow">AN ORIGINAL OPEN-WORLD STORY · WASHINGTON</div><div class="menu-kicker">YAKIMA VALLEY / 1980s-INSPIRED NIGHTLIFE</div><h1 class="menu-title">AFTERGLOW <span>YAKIMA</span></h1><p>Warm asphalt. Long valley sunsets. Neon storefronts. A changing city that feels lived in. Explore a fictionalized Yakima district built for this original open-world project.</p><div class="menu-divider"></div><div class="controls"><div class="control"><b>W / A / S / D</b><span>Move around</span></div><div class="control"><b>SHIFT</b><span>Jog</span></div><div class="control"><b>RIGHT MOUSE</b><span>Hold to look</span></div><div class="control"><b>Q</b><span>Toggle scanner focus</span></div><div class="control"><b>SPACE</b><span>Jump</span></div><div class="control"><b>E</b><span>Tap to interact · hold for inventory</span></div><div class="control"><b>R</b><span>Handbrake / drift</span></div><div class="control"><b>W A S D</b><span>Drive when in the car</span></div><div class="control"><b>M</b><span>Open custom map</span></div><div class="control"><b>O</b><span>Settings</span></div></div><button id="startButton">ENTER THE VALLEY</button><div class="menu-foot">SINGLE PLAYER · LOCAL SAVE · BUILD 026</div></div></div>
+<div id="startScreen" style="display:flex"><div class="startcard menu-card"><div class="eyebrow">AN ORIGINAL OPEN-WORLD STORY · WASHINGTON</div><div class="menu-kicker">YAKIMA VALLEY / 1980s-INSPIRED NIGHTLIFE</div><h1 class="menu-title">AFTERGLOW <span>YAKIMA</span></h1><p>Warm asphalt. Long valley sunsets. Neon storefronts. A changing city that feels lived in. Explore a fictionalized Yakima district built for this original open-world project.</p><div class="menu-divider"></div><div class="controls"><div class="control"><b>W / A / S / D</b><span>Move around</span></div><div class="control"><b>SHIFT</b><span>Jog</span></div><div class="control"><b>RIGHT MOUSE</b><span>Hold to look</span></div><div class="control"><b>Q</b><span>Toggle scanner focus</span></div><div class="control"><b>SPACE</b><span>Jump</span></div><div class="control"><b>E</b><span>Tap to interact · hold for inventory</span></div><div class="control"><b>R</b><span>Handbrake / drift</span></div><div class="control"><b>W A S D</b><span>Drive when in the car</span></div><div class="control"><b>M</b><span>Open custom map</span></div><div class="control"><b>O</b><span>Settings</span></div></div><button id="startButton">ENTER THE VALLEY</button><div class="menu-foot">SINGLE PLAYER · LOCAL SAVE · BUILD 028</div></div></div>
 <div id="loadingScreen" aria-live="polite">
  <div class="loading-cinema" id="loadingCinema">
   <div class="loading-photo" id="loadingPhotoA" aria-hidden="true"></div>
@@ -158,7 +158,7 @@ body{background:#171615;color:#f3eee7}
   </div>
  </div>
 </div>
-<div id="errorScreen"><div class="startcard"><div class="eyebrow">STARTUP ERROR · BUILD 027</div><h1>3D ENGINE DID NOT LOAD</h1><p>The game could not finish starting. Check the message below, then reload the page.</p><div id="errorText"></div><button class="btn primary" style="margin-top:16px;width:100%" onclick="location.reload()">RELOAD GAME</button></div></div>
+<div id="errorScreen"><div class="startcard"><div class="eyebrow">STARTUP ERROR · BUILD 028</div><h1>3D ENGINE DID NOT LOAD</h1><p>The game could not finish starting. Check the message below, then reload the page.</p><div id="errorText"></div><button class="btn primary" style="margin-top:16px;width:100%" onclick="location.reload()">RELOAD GAME</button></div></div>
 <script>
 // Install a tiny boot listener before the large 3D module initializes. This captures
 // an early click and reports module/import errors instead of leaving a dead start button.
@@ -188,6 +188,16 @@ window.__yakimaBoot={startRequested:false,moduleReady:false,started:false};
 </script>
 <script type="module">
 import * as THREE from 'three';
+
+// BUILD 028 FIX: initialize the laptop profile before renderer/shadow setup reads it.
+const YAKIMA_PERF_PROFILE=(()=>{
+ const cores=Number(navigator.hardwareConcurrency)||0,memory=Number(navigator.deviceMemory)||0;
+ // Browser APIs do not expose a reliable laptop flag, so use available CPU/RAM signals.
+ const constrained=(cores>0&&cores<=4)||(memory>0&&memory<=8);
+ return{constrained,maxPixelRatio:constrained?1.35:1.65,shadowMapSize:constrained?1536:2048,shadowRefreshSeconds:constrained?.30:.20,minAdaptiveScale:constrained?.78:.84};
+})();
+let adaptiveRenderScale=1;
+window.__yakimaPerfProfile={...YAKIMA_PERF_PROFILE,adaptiveRenderScale};
 // Addons are optional: each loads dynamically so one failed download cannot stop the game.
 const mergeGeometries=await import('three/addons/utils/BufferGeometryUtils.js').then(m=>m.mergeGeometries).catch(err=>{console.warn('Geometry merging unavailable.',err);return null;});
 // Visual pipeline is initialized with dynamic imports so a post-processing CDN hiccup never blocks the base game.
@@ -1037,14 +1047,6 @@ function renderMap(o){lastRender=o;if(!loaded||!o)return;const {w,h,dpr,scale}=o
  const bitmap=canvas.transferToImageBitmap();postMessage({type:'frame',bitmap,w,h,dpr,scale,b},[bitmap]);}
 onmessage=async(e)=>{const m=e.data||{};if(m.type==='load'){await loadData();}else if(m.type==='render'){lastRender=m;renderMap(m);}};
 `;
-const YAKIMA_PERF_PROFILE=(()=>{
- const cores=Number(navigator.hardwareConcurrency)||0,memory=Number(navigator.deviceMemory)||0;
- // Browser APIs do not expose a reliable laptop flag, so use available CPU/RAM signals.
- const constrained=(cores>0&&cores<=4)||(memory>0&&memory<=8);
- return{constrained,maxPixelRatio:constrained?1.35:1.65,shadowMapSize:constrained?1536:2048,shadowRefreshSeconds:constrained?.30:.20,minAdaptiveScale:constrained?.78:.84};
-})();
-let adaptiveRenderScale=1;
-window.__yakimaPerfProfile={...YAKIMA_PERF_PROFILE,adaptiveRenderScale};
 function pxr(){let k=100;try{k=+localStorage.getItem('yakimaRes')||100;}catch(_){}return Math.min(devicePixelRatio||1,YAKIMA_PERF_PROFILE.maxPixelRatio)*k/100*adaptiveRenderScale;}
 let nav=null,wayNode=null,route=[],navT=0;const CELL=80,key=(x,z)=>Math.floor(x/CELL)+','+Math.floor(z/CELL);
 function initNav(payload){const nodes=[],ids=new Map(),grid=new Map();const node=(x,z)=>{const k=Math.round(x)+','+Math.round(z);let i=ids.get(k);if(i===undefined){i=nodes.length;ids.set(k,i);nodes.push({x,z,e:[]});const g=key(x,z);if(!grid.has(g))grid.set(g,[]);grid.get(g).push(i);}return i;};
