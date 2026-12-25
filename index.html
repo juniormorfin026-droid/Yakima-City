@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#101820">
-<title>Yakima Afterglow | Build 025 Cinematic + GIS Pagination Fix</title>
+<title>Yakima Afterglow | Build 027 GIS Finalization Progress Fix</title>
 <style>
 :root{color-scheme:dark;--panel:rgba(13,20,25,.88);--line:rgba(255,255,255,.14);--muted:#aeb9bd;--text:#f3f4ef;--gold:#d4ae78;--green:#a8c58d}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#9aa9b0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text)}button{font:inherit}#game{position:fixed;inset:0;width:100%;height:100%;display:block;outline:0}
@@ -80,40 +80,37 @@ body{background:#171615;color:#f3eee7}
 
 #wantedReadout{display:none}
 
-/* BUILD 025: full-screen Yakima photo loading sequence */
-#loadingScreen{display:none;position:fixed;inset:0;z-index:20;align-items:stretch;justify-content:stretch;padding:0;overflow:hidden;background:#080b0e;color:#fff}
+/* BUILD 026: side-flow Yakima photo carousel + minimal loading indicator */
+#loadingScreen{display:none;position:fixed;inset:0;z-index:20;align-items:stretch;justify-content:stretch;padding:0;overflow:hidden;background:#080b0e;color:#fff;opacity:1;transition:opacity 1.45s ease;}
+#loadingScreen.fade-out{opacity:0;pointer-events:none}
 .loading-cinema{position:absolute;inset:0;overflow:hidden;isolation:isolate;background:#080b0e}
-.loading-photo{position:absolute;inset:-2%;z-index:0;opacity:0;background-size:cover;background-position:center center;background-repeat:no-repeat;transform:scale(1.08);filter:saturate(.82) contrast(1.05) brightness(.85);transition:opacity .95s ease;will-change:opacity,transform,clip-path,filter}
-.loading-photo.active{z-index:1;opacity:1;animation:yakimaPhotoDrift 8s cubic-bezier(.16,.55,.3,1) both}
-.loading-photo.wipe-out{z-index:3;opacity:1;animation:yakimaPhotoWipe 1.05s cubic-bezier(.72,0,.22,1) forwards}
-@keyframes yakimaPhotoDrift{0%{transform:scale(1.08) translate3d(0,0,0)}100%{transform:scale(1.17) translate3d(-1.2%,-.8%,0)}}
-@keyframes yakimaPhotoWipe{0%{clip-path:inset(0 0 0 0);transform:translateX(0) scale(1.08);filter:brightness(.88) saturate(.82);opacity:1}65%{filter:brightness(.38) saturate(.7)}100%{clip-path:inset(0 0 0 100%);transform:translateX(5.5%) scale(1.13);filter:brightness(.12) saturate(.5);opacity:.12}}
-.loading-vignette{position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(90deg,rgba(4,7,10,.76) 0%,rgba(4,7,10,.32) 43%,rgba(4,7,10,.06) 76%),linear-gradient(0deg,rgba(4,7,10,.92) 0%,rgba(4,7,10,.12) 52%,rgba(4,7,10,.38) 100%),radial-gradient(ellipse at 56% 43%,transparent 35%,rgba(0,0,0,.42) 100%)}
-.loading-wipe{position:absolute;z-index:5;top:-8%;bottom:-8%;left:-42%;width:34%;opacity:0;pointer-events:none;transform:skewX(-12deg);background:linear-gradient(90deg,transparent 0%,rgba(5,8,11,.42) 32%,rgba(5,8,11,.97) 72%,rgba(5,8,11,.2) 100%)}
-.loading-cinema.wipe-running .loading-wipe{animation:yakimaShadeWipe 1.08s cubic-bezier(.6,0,.25,1) both}
-@keyframes yakimaShadeWipe{0%{left:-42%;opacity:0}18%{opacity:1}100%{left:112%;opacity:.85}}
+.loading-photo{position:absolute;inset:-2%;z-index:0;opacity:0;background-size:cover;background-position:center center;background-repeat:no-repeat;transform:translate3d(108%,0,0) scale(1.04);backface-visibility:hidden;will-change:transform,opacity}
+.loading-photo.entering{z-index:3;opacity:1;animation:yakimaSlideEnter 1.48s cubic-bezier(.13,.79,.17,1) both}
+.loading-photo.active{z-index:1;opacity:1;transform:translate3d(0,0,0) scale(1.02);animation:yakimaPhotoHold 7s linear both}
+.loading-photo.leaving{z-index:2;opacity:1;animation:yakimaSlideExit 1.28s cubic-bezier(.69,0,.88,.32) both}
+@keyframes yakimaSlideEnter{0%{transform:translate3d(108%,0,0) scale(1.045);opacity:1}76%{transform:translate3d(-1.35%,0,0) scale(1.028);opacity:1}100%{transform:translate3d(0,0,0) scale(1.02);opacity:1}}
+@keyframes yakimaSlideExit{0%{transform:translate3d(0,0,0) scale(1.02);opacity:1}100%{transform:translate3d(-108%,0,0) scale(1.035);opacity:1}}
+@keyframes yakimaPhotoHold{0%{transform:translate3d(0,0,0) scale(1.02)}100%{transform:translate3d(-.7%,0,0) scale(1.065)}}
+.loading-vignette{position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(90deg,rgba(4,7,10,.78) 0%,rgba(4,7,10,.36) 43%,rgba(4,7,10,.06) 76%),linear-gradient(0deg,rgba(4,7,10,.91) 0%,rgba(4,7,10,.12) 52%,rgba(4,7,10,.38) 100%),radial-gradient(ellipse at 56% 43%,transparent 35%,rgba(0,0,0,.42) 100%)}
 .loading-topline{position:absolute;z-index:6;top:clamp(20px,4vh,42px);left:clamp(20px,4vw,54px);display:flex;align-items:center;gap:15px;text-shadow:0 2px 12px rgba(0,0,0,.8)}
 .loading-topline b{font-size:clamp(15px,2vw,22px);font-weight:950;letter-spacing:.24em;color:#fff}
 .loading-topline span{padding-left:15px;border-left:1px solid rgba(255,255,255,.55);font-size:9px;letter-spacing:.2em;color:rgba(255,255,255,.82)}
 .loading-copy{position:absolute;z-index:6;left:clamp(22px,5vw,72px);bottom:clamp(142px,20vh,215px);width:min(690px,82vw);text-shadow:0 3px 18px rgba(0,0,0,.72)}
 .loading-copy.loading-copy-enter{animation:yakimaCaptionEnter .82s cubic-bezier(.2,.7,.2,1) both}
-@keyframes yakimaCaptionEnter{0%{opacity:0;transform:translate3d(0,18px,0);filter:blur(3px)}100%{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}}
+@keyframes yakimaCaptionEnter{0%{opacity:0;transform:translate3d(0,18px,0)}100%{opacity:1;transform:translate3d(0,0,0)}}
 .loading-copy .eyebrow{font-size:9px;letter-spacing:.27em;color:#e8c39a}
 .loading-copy h2{margin:12px 0 8px;color:#fff;font-size:clamp(30px,5vw,66px);line-height:.98;letter-spacing:.045em;font-weight:950}
 .loading-copy p{margin:0;max-width:570px;min-height:0;color:rgba(255,255,255,.86);font-size:clamp(12px,1.4vw,15px);line-height:1.55}
 .loading-credit{margin-top:15px;color:rgba(255,255,255,.65);font-size:8px;letter-spacing:.12em;text-transform:uppercase}
 .loading-credit a{color:rgba(255,255,255,.84);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}
-.loading-footer{position:absolute;z-index:7;right:clamp(20px,4vw,54px);bottom:clamp(18px,3.4vh,36px);width:min(440px,calc(100vw - 44px));padding:15px 17px 13px;background:rgba(5,9,12,.62);border:1px solid rgba(255,255,255,.2);box-shadow:0 14px 44px rgba(0,0,0,.24);backdrop-filter:blur(12px)}
-.loading-footer-head,.loading-footer-bottom{display:flex;justify-content:space-between;gap:12px;align-items:center}
-.loading-footer-head{color:#e8c39a;font-size:8px;letter-spacing:.18em}
-.loading-footer-head b{color:#fff;font-size:10px;letter-spacing:.12em;font-variant-numeric:tabular-nums}
-.loading-footer h3{margin:9px 0 0;color:#fff;font-size:11px;line-height:1.35;font-weight:650;min-height:16px}
-.loading-footer .load-track{height:3px;background:rgba(255,255,255,.18);margin-top:12px;overflow:hidden}
-.loading-footer .load-track div{height:100%;width:0;background:linear-gradient(90deg,#e8b17b,#f2e0c5);box-shadow:0 0 14px rgba(235,183,126,.45);transition:width .32s ease}
-.loading-footer-bottom{margin-top:10px;color:rgba(255,255,255,.58);font-size:7px;letter-spacing:.14em;text-transform:uppercase}
-#loadTip{max-width:64%;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media(max-width:650px){.loading-topline{top:18px;left:18px;gap:10px}.loading-topline b{font-size:15px}.loading-topline span{font-size:7px;letter-spacing:.13em;padding-left:10px}.loading-copy{left:20px;right:20px;bottom:170px;width:auto}.loading-copy h2{font-size:clamp(29px,9vw,44px)}.loading-copy p{font-size:12px}.loading-footer{left:14px;right:14px;bottom:14px;width:auto;padding:12px 13px}.loading-footer-bottom{font-size:6px}}
-@media(prefers-reduced-motion:reduce){.loading-photo.active,.loading-photo.wipe-out,.loading-cinema.wipe-running .loading-wipe,.loading-copy.loading-copy-enter{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+.loading-indicator{position:absolute;z-index:7;left:clamp(22px,4vw,54px);bottom:clamp(22px,4vh,42px);display:flex;align-items:center;gap:13px;text-shadow:0 2px 12px rgba(0,0,0,.9);pointer-events:none}
+.loading-spinner{width:24px;height:24px;flex:0 0 24px;border:2px solid rgba(255,255,255,.23);border-top-color:#f2c99b;border-right-color:#f2c99b;border-radius:50%;animation:yakimaSpinner .82s linear infinite;will-change:transform}
+@keyframes yakimaSpinner{to{transform:rotate(360deg)}}
+.loading-indicator-copy{display:flex;flex-direction:column;gap:4px;min-width:0}
+.loading-indicator-copy b{font-size:9px;letter-spacing:.22em;color:#f2c99b}
+.loading-indicator-copy span{font-size:10px;letter-spacing:.08em;color:rgba(255,255,255,.82);max-width:min(62vw,430px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:650px){.loading-topline{top:18px;left:18px;gap:10px}.loading-topline b{font-size:15px}.loading-topline span{font-size:7px;letter-spacing:.13em;padding-left:10px}.loading-copy{left:20px;right:20px;bottom:160px;width:auto}.loading-copy h2{font-size:clamp(29px,9vw,44px)}.loading-copy p{font-size:12px}.loading-indicator{left:20px;bottom:24px}.loading-indicator-copy span{max-width:72vw}}
+@media(prefers-reduced-motion:reduce){.loading-photo.entering,.loading-photo.active,.loading-photo.leaving,.loading-copy.loading-copy-enter{animation-duration:.01ms!important;animation-iteration-count:1!important}.loading-spinner{animation-duration:1.8s!important}#loadingScreen{transition-duration:.2s}}
 
 </style>
 <script type="importmap">
@@ -127,7 +124,7 @@ body{background:#171615;color:#f3eee7}
 <body>
 <canvas id="game" aria-label="Yakima 3D game"></canvas>
 <div id="hud">
-  <div class="brand glass"><b>YAKIMA PROJECT</b><span>YAKIMA VALLEY · AFTERGLOW BUILD 025</span></div>
+  <div class="brand glass"><b>YAKIMA PROJECT</b><span>YAKIMA VALLEY · AFTERGLOW BUILD 026</span></div>
   <div class="stats glass"><div class="statlabel">CASH</div><div class="statvalue" id="cashReadout">$100.00</div><div class="statlabel">TIME / SKY</div><div class="statvalue" id="timeReadout">DAY · 12:00</div><div class="statlabel">MOVEMENT</div><div class="statvalue" id="movementReadout">IDLE</div><div class="statlabel">POLICE ATTENTION</div><div class="statvalue wanted-stars" id="wantedReadout">☆☆☆☆☆</div><div class="statlabel">SYSTEM / FPS · DRAW CALLS</div><div class="statvalue" id="perfReadout">WARMING UP</div></div>
   <div class="actions"><button class="btn primary" id="mapButton">MAP [M]</button><button class="btn" id="settingsButton">SETTINGS [O]</button></div>
   <div class="help glass"><b>W / A / S / D</b> move · <b>SHIFT</b> jog · <b>SPACE</b> jump<br><b>Q</b> scanner focus · <b>LEFT CLICK</b> scan pulse<br><b>RIGHT MOUSE</b> hold to look around<br><b>E</b> interact · hold <b>E</b> inventory<br><b>R</b> handbrake while driving · <b>M</b> map · <b>O</b> settings</div>
@@ -142,13 +139,12 @@ body{background:#171615;color:#f3eee7}
   <div class="product"><div class="emoji">🍎</div><b>Apple</b><div class="price">$1.00</div><button data-item="apple">BUY</button></div>
   <div class="product"><div class="emoji">🍊</div><b>Orange</b><div class="price">$1.00</div><button data-item="orange">BUY</button></div>
 </div><div class="shopstatus" id="shopStatus">Choose a drink or fruit.</div></div></div>
-<div id="startScreen" style="display:flex"><div class="startcard menu-card"><div class="eyebrow">AN ORIGINAL OPEN-WORLD STORY · WASHINGTON</div><div class="menu-kicker">YAKIMA VALLEY / 1980s-INSPIRED NIGHTLIFE</div><h1 class="menu-title">AFTERGLOW <span>YAKIMA</span></h1><p>Warm asphalt. Long valley sunsets. Neon storefronts. A changing city that feels lived in. Explore a fictionalized Yakima district built for this original open-world project.</p><div class="menu-divider"></div><div class="controls"><div class="control"><b>W / A / S / D</b><span>Move around</span></div><div class="control"><b>SHIFT</b><span>Jog</span></div><div class="control"><b>RIGHT MOUSE</b><span>Hold to look</span></div><div class="control"><b>Q</b><span>Toggle scanner focus</span></div><div class="control"><b>SPACE</b><span>Jump</span></div><div class="control"><b>E</b><span>Tap to interact · hold for inventory</span></div><div class="control"><b>R</b><span>Handbrake / drift</span></div><div class="control"><b>W A S D</b><span>Drive when in the car</span></div><div class="control"><b>M</b><span>Open custom map</span></div><div class="control"><b>O</b><span>Settings</span></div></div><button id="startButton">ENTER THE VALLEY</button><div class="menu-foot">SINGLE PLAYER · LOCAL SAVE · BUILD 025</div></div></div>
+<div id="startScreen" style="display:flex"><div class="startcard menu-card"><div class="eyebrow">AN ORIGINAL OPEN-WORLD STORY · WASHINGTON</div><div class="menu-kicker">YAKIMA VALLEY / 1980s-INSPIRED NIGHTLIFE</div><h1 class="menu-title">AFTERGLOW <span>YAKIMA</span></h1><p>Warm asphalt. Long valley sunsets. Neon storefronts. A changing city that feels lived in. Explore a fictionalized Yakima district built for this original open-world project.</p><div class="menu-divider"></div><div class="controls"><div class="control"><b>W / A / S / D</b><span>Move around</span></div><div class="control"><b>SHIFT</b><span>Jog</span></div><div class="control"><b>RIGHT MOUSE</b><span>Hold to look</span></div><div class="control"><b>Q</b><span>Toggle scanner focus</span></div><div class="control"><b>SPACE</b><span>Jump</span></div><div class="control"><b>E</b><span>Tap to interact · hold for inventory</span></div><div class="control"><b>R</b><span>Handbrake / drift</span></div><div class="control"><b>W A S D</b><span>Drive when in the car</span></div><div class="control"><b>M</b><span>Open custom map</span></div><div class="control"><b>O</b><span>Settings</span></div></div><button id="startButton">ENTER THE VALLEY</button><div class="menu-foot">SINGLE PLAYER · LOCAL SAVE · BUILD 026</div></div></div>
 <div id="loadingScreen" aria-live="polite">
  <div class="loading-cinema" id="loadingCinema">
-  <div class="loading-photo active" id="loadingPhotoA" aria-hidden="true"></div>
+  <div class="loading-photo" id="loadingPhotoA" aria-hidden="true"></div>
   <div class="loading-photo" id="loadingPhotoB" aria-hidden="true"></div>
   <div class="loading-vignette" aria-hidden="true"></div>
-  <div class="loading-wipe" aria-hidden="true"></div>
   <div class="loading-topline"><b>AFTERGLOW</b><span>YAKIMA VALLEY · WASHINGTON</span></div>
   <div class="loading-copy" id="loadingCopy">
    <div class="eyebrow" id="loadingSceneKicker">THE VALLEY · WASHINGTON</div>
@@ -156,15 +152,13 @@ body{background:#171615;color:#f3eee7}
    <p id="loadingSceneCaption">A city built around the valley, one street at a time.</p>
    <div class="loading-credit"><span>PHOTO</span> <a id="loadingPhotoAuthor" target="_blank" rel="noreferrer">PHOTO CREDIT</a><span> · </span><a id="loadingPhotoLicense" target="_blank" rel="noreferrer">LICENSE</a></div>
   </div>
-  <div class="loading-footer">
-   <div class="loading-footer-head"><span>WORLD INITIALIZATION</span><b id="loadPct">0%</b></div>
-   <h3 id="loadStatus">Warming the evening light…</h3>
-   <div class="load-track"><div id="loadBar"></div></div>
-   <div class="loading-footer-bottom"><span>YAKIMA + UNION GAP</span><span id="loadTip">Preparing the complete world…</span></div>
+  <div class="loading-indicator" role="status" aria-live="polite">
+   <span class="loading-spinner" aria-hidden="true"></span>
+   <div class="loading-indicator-copy"><b>LOADING YAKIMA VALLEY</b><span id="loadStatus">Preparing the complete world…</span></div>
   </div>
  </div>
 </div>
-<div id="errorScreen"><div class="startcard"><div class="eyebrow">STARTUP ERROR · BUILD 025</div><h1>3D ENGINE DID NOT LOAD</h1><p>The game could not finish starting. Check the message below, then reload the page.</p><div id="errorText"></div><button class="btn primary" style="margin-top:16px;width:100%" onclick="location.reload()">RELOAD GAME</button></div></div>
+<div id="errorScreen"><div class="startcard"><div class="eyebrow">STARTUP ERROR · BUILD 027</div><h1>3D ENGINE DID NOT LOAD</h1><p>The game could not finish starting. Check the message below, then reload the page.</p><div id="errorText"></div><button class="btn primary" style="margin-top:16px;width:100%" onclick="location.reload()">RELOAD GAME</button></div></div>
 <script>
 // Install a tiny boot listener before the large 3D module initializes. This captures
 // an early click and reports module/import errors instead of leaving a dead start button.
@@ -245,7 +239,7 @@ let cameraYaw=0,cameraPitch=.18,cameraDistance=7.8,sensitivity=1;
 try{const n=Number(localStorage.getItem('yakimaSensitivity'));if(n>=.2&&n<=2.5)sensitivity=n;}catch(_){}
 $('#sensitivitySlider').value=String(sensitivity);$('#sensitivityValue').textContent=sensitivity.toFixed(2)+'x';
 const hemi=new THREE.HemisphereLight(0xeaf2ff,0x8e8268,1.35);scene.add(hemi);
-const sun=new THREE.DirectionalLight(0xffe2b7,2.15);sun.position.set(-55,90,45);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=2.8;Object.assign(sun.shadow.camera,{left:-62,right:62,top:62,bottom:-62,near:1,far:185});sun.shadow.camera.updateProjectionMatrix();scene.add(sun.target);renderer.shadowMap.needsUpdate=true;sun.shadow.normalBias=.035;sun.shadow.bias=-.00015;scene.add(sun);
+const sun=new THREE.DirectionalLight(0xffe2b7,2.15);sun.position.set(-55,90,45);sun.castShadow=true;sun.shadow.mapSize.set(YAKIMA_PERF_PROFILE.shadowMapSize,YAKIMA_PERF_PROFILE.shadowMapSize);sun.shadow.radius=2.8;Object.assign(sun.shadow.camera,{left:-62,right:62,top:62,bottom:-62,near:1,far:185});sun.shadow.camera.updateProjectionMatrix();scene.add(sun.target);renderer.shadowMap.needsUpdate=true;sun.shadow.normalBias=.035;sun.shadow.bias=-.00015;scene.add(sun);
 const ambientFill=new THREE.AmbientLight(0xffffff,.12);scene.add(ambientFill);
 const materialCache=new Map();
 const mat=(color,roughness=.9,metalness=0)=>{const key=[color,roughness,metalness].join('|');let value=materialCache.get(key);if(!value){value=new THREE.MeshStandardMaterial({color,roughness,metalness});materialCache.set(key,value);}return value;};
@@ -817,65 +811,74 @@ const YAKIMA_LOADING_SLIDES=[
  {title:'UNION GAP · MCALLISTER HOUSE',kicker:'UNION GAP · HISTORIC LANDMARK',caption:'A real Union Gap landmark, bringing the nearby community into the loading-screen sequence.',src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/McAllister_House_Union_Gap_90001603_NRHP_Yakima_County%2C_WA.jpg/960px-McAllister_House_Union_Gap_90001603_NRHP_Yakima_County%2C_WA.jpg',author:'Jon Roanhaus',authorUrl:'https://commons.wikimedia.org/wiki/User:Jon_Roanhaus',license:'CC BY-SA 3.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/3.0/',source:'https://commons.wikimedia.org/wiki/File:McAllister_House_Union_Gap_90001603_NRHP_Yakima_County,_WA.jpg'},
  {title:'ORCHARDS SOUTH OF UNION GAP',kicker:'THE VALLEY · PARKER, WASHINGTON',caption:'The orchard rows and dry hills south of Union Gap, a defining part of the Yakima Valley landscape.',src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Orchards_8014.jpg/1280px-Orchards_8014.jpg',author:'Chris Light',authorUrl:'https://commons.wikimedia.org/wiki/User:Chris_Light',license:'CC BY-SA 4.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/4.0/',source:'https://commons.wikimedia.org/wiki/File:Orchards_8014.jpg'}
 ];
-let yakimaLoadingTimer=0,yakimaLoadingSlideIndex=-1,yakimaLoadingLayer=0;
-function stopYakimaLoadingCinema(){if(yakimaLoadingTimer){clearInterval(yakimaLoadingTimer);yakimaLoadingTimer=0;}}
+let yakimaLoadingTimers=[],yakimaLoadingSlideIndex=-1,yakimaLoadingLayer=0;
+function scheduleYakimaLoading(fn,delay){const timer=window.setTimeout(()=>{yakimaLoadingTimers=yakimaLoadingTimers.filter(t=>t!==timer);fn();},delay);yakimaLoadingTimers.push(timer);return timer;}
+function stopYakimaLoadingCinema(){for(const timer of yakimaLoadingTimers)clearTimeout(timer);yakimaLoadingTimers=[];}
 function startYakimaLoadingCinema(){
  stopYakimaLoadingCinema();
  const root=$('#loadingCinema'),layers=[$('#loadingPhotoA'),$('#loadingPhotoB')];
  const kicker=$('#loadingSceneKicker'),title=$('#loadingSceneTitle'),caption=$('#loadingSceneCaption'),author=$('#loadingPhotoAuthor'),license=$('#loadingPhotoLicense'),copy=$('#loadingCopy');
- if(!root||!layers[0]||!layers[1])return;
- YAKIMA_LOADING_SLIDES.forEach(slide=>{const preload=new Image();preload.decoding='async';preload.src=slide.src;});
+ if(!root||!layers[0]||!layers[1]||!YAKIMA_LOADING_SLIDES.length)return;
+ const preloadSlide=index=>{const image=new Image();image.decoding='async';image.src=YAKIMA_LOADING_SLIDES[index].src;};
  const applyText=slide=>{kicker.textContent=slide.kicker;title.textContent=slide.title;caption.textContent=slide.caption;author.textContent=slide.author;author.href=slide.source;license.textContent=slide.license;license.href=slide.licenseUrl;license.title='Photo source: '+slide.source;};
+ const enterMs=1480,holdMs=7000,cleanupMs=1320;
  yakimaLoadingSlideIndex=0;yakimaLoadingLayer=0;
- layers[0].className='loading-photo active';layers[0].style.backgroundImage='url("'+YAKIMA_LOADING_SLIDES[0].src+'")';
- layers[1].className='loading-photo';layers[1].style.backgroundImage='none';applyText(YAKIMA_LOADING_SLIDES[0]);
+ layers[0].className='loading-photo entering';layers[0].style.backgroundImage='url("'+YAKIMA_LOADING_SLIDES[0].src+'")';
+ layers[1].className='loading-photo';layers[1].style.backgroundImage='none';
+ preloadSlide(1);applyText(YAKIMA_LOADING_SLIDES[0]);
  copy.classList.remove('loading-copy-enter');void copy.offsetWidth;copy.classList.add('loading-copy-enter');
  const advance=()=>{
-  const nextIndex=(yakimaLoadingSlideIndex+1)%YAKIMA_LOADING_SLIDES.length,nextLayer=1-yakimaLoadingLayer,oldLayer=yakimaLoadingLayer,slide=YAKIMA_LOADING_SLIDES[nextIndex],next=layers[nextLayer],old=layers[oldLayer];
-  next.className='loading-photo';next.style.backgroundImage='url("'+slide.src+'")';void next.offsetWidth;next.classList.add('active');
-  old.classList.remove('active','wipe-out');void old.offsetWidth;old.classList.add('wipe-out');
-  root.classList.remove('wipe-running');void root.offsetWidth;root.classList.add('wipe-running');
+  const nextIndex=(yakimaLoadingSlideIndex+1)%YAKIMA_LOADING_SLIDES.length,nextLayer=1-yakimaLoadingLayer,oldLayer=yakimaLoadingLayer;
+  const slide=YAKIMA_LOADING_SLIDES[nextIndex],next=layers[nextLayer],old=layers[oldLayer];
+  preloadSlide((nextIndex+1)%YAKIMA_LOADING_SLIDES.length);
+  next.className='loading-photo';next.style.backgroundImage='url("'+slide.src+'")';void next.offsetWidth;next.className='loading-photo entering';
+  old.className='loading-photo leaving';
   copy.classList.remove('loading-copy-enter');void copy.offsetWidth;applyText(slide);copy.classList.add('loading-copy-enter');
-  window.setTimeout(()=>{old.className='loading-photo';old.style.backgroundImage='none';},1120);
-  window.setTimeout(()=>root.classList.remove('wipe-running'),1180);
+  scheduleYakimaLoading(()=>{old.className='loading-photo';old.style.backgroundImage='none';},cleanupMs);
+  scheduleYakimaLoading(()=>{next.className='loading-photo active';scheduleYakimaLoading(advance,holdMs);},enterMs);
   yakimaLoadingSlideIndex=nextIndex;yakimaLoadingLayer=nextLayer;
  };
- yakimaLoadingTimer=window.setInterval(advance,6200);
+ scheduleYakimaLoading(()=>{layers[0].className='loading-photo active';scheduleYakimaLoading(advance,holdMs);},enterMs);
 }
 
 let loadingWorld=false;
 async function startGame(){
  if(started||loadingWorld)return;loadingWorld=true;
- const button=$('#startButton'),screen=$('#loadingScreen'),bar=$('#loadBar'),pct=$('#loadPct'),status=$('#loadStatus'),tip=$('#loadTip');
- const progress=(p,msg,detail)=>{const n=Math.max(0,Math.min(99,Math.round(p)));bar.style.width=n+'%';pct.textContent=n+'%';status.textContent=msg;tip.textContent=detail||'Keeping the full scene intact while assets are prepared.';};
- button.disabled=true;button.textContent='PREPARING…';startScreen.style.display='none';screen.style.display='flex';startYakimaLoadingCinema();startMapWorker();
+ const button=$('#startButton'),screen=$('#loadingScreen'),status=$('#loadStatus');
+ const progress=(_p,msg)=>{if(status)status.textContent=msg;worldBuildStage=msg;worldBuildStageAt=performance.now();};
+ let stageHeartbeat=0;
+ button.disabled=true;button.textContent='PREPARING…';startScreen.style.display='none';screen.classList.remove('fade-out');screen.style.display='flex';startYakimaLoadingCinema();startMapWorker();
+ stageHeartbeat=window.setInterval(()=>{if(!loadingWorld||!status)return;const idleFor=performance.now()-worldBuildStageAt;if(idleFor>12000)status.textContent='Still working · '+worldBuildStage+' · large GIS batches can take a while on this laptop…';},2500);
  try{
-  progress(8,'Preparing the player, vehicle and renderer…','Nothing will continue loading behind the gameplay screen.');
-  const characterPromise=loadCharacterAsset(p=>progress(18+Math.round(p*7),'Loading the rigged player model and animation set…','Preparing the complete character rig.'));
+  progress(8,'Preparing the player, vehicle and renderer…');
+  const characterPromise=loadCharacterAsset(p=>progress(18+Math.round(p*7),'Loading the rigged player model and animation set…'));
   const vehiclePromise=loadPlayerVehicleAsset();
   const postPromise=Promise.resolve(postProcessingReady||false);
-  progress(22,'Loading the complete Yakima and Union Gap world…','Official road geometry and all returned building footprints are being built.');
+  progress(22,'Building Yakima and Union Gap from county GIS data…');
   const gisPromise=worldGISPromise.then(async ready=>{if(extras)await extras;return ready;});
   const [postReady,characterReady,vehicleReady,gisReady]=await Promise.all([postPromise,characterPromise,vehiclePromise,gisPromise]);
-  progress(86,'Preparing nearby street signs…','Finishing the spawn district before gameplay begins.');
+  progress(86,'Preparing nearby street signs…');
   await prepareInitialSigns();
-  progress(88,'Finishing scene preparation…','All world construction and named-place detailing has finished.');
+  progress(88,'Finishing the world and its local details…');
   if(regionalWorldReady){
-   progress(91,'Preparing the first high-resolution aerial tile…','Neighbouring tiles will stream in two at a time after entry.');
+   progress(91,'Preparing the first high-resolution aerial tile…');
    const centerTile=await updateAerialDetailTiles(true,true);
    if(!centerTile)console.warn('Initial high-resolution aerial tile unavailable; full-region county imagery remains underneath.');
   }
-  progress(96,'Warming the renderer and scene materials…','Compiling shaders and uploading the first-frame resources.');
+  progress(96,'Warming the renderer and scene materials…');
   if(typeof renderer.compileAsync==='function'){try{await renderer.compileAsync(scene,camera);}catch(err){console.warn('Shader prewarm skipped; renderer will compile on first use.',err);}}
   renderSceneFrame(0);await yieldToFrame();renderSceneFrame(0);await yieldToFrame();
   clock.getDelta();started=true;window.__yakimaBoot.started=true;loadingWorld=false;
-  stopYakimaLoadingCinema();screen.style.display='none';button.disabled=false;button.textContent='ENTER THE VALLEY';
-  // Only the initial high-resolution tile is uploaded before entry. Adjacent photo tiles
-  // are requested when the player crosses into a new tile, one upload at a time.
+  clearInterval(stageHeartbeat);stopYakimaLoadingCinema();
+  // The world is live behind the overlay now. Fade the whole loading scene away gently.
+  screen.classList.add('fade-out');
+  await new Promise(resolve=>window.setTimeout(resolve,1500));
+  screen.style.display='none';screen.classList.remove('fade-out');
+  button.disabled=false;button.textContent='ENTER THE VALLEY';
   showToast((gisReady?'Yakima region ready':'Local fallback ready')+' · '+(characterReady?'rigged character':'local character')+' · '+(vehicleReady?'classic coupe':'procedural coupe')+'.');
   if(!postReady)console.warn('Post processing unavailable; direct renderer remains active.');
  }catch(err){
-  loadingWorld=false;started=false;window.__yakimaBoot.started=false;stopYakimaLoadingCinema();screen.style.display='none';startScreen.style.display='flex';button.disabled=false;button.textContent='ENTER THE VALLEY';errorScreen.style.display='flex';$('#errorText').textContent='World preparation failed: '+(err?.message||err);
+  clearInterval(stageHeartbeat);loadingWorld=false;started=false;window.__yakimaBoot.started=false;stopYakimaLoadingCinema();screen.classList.remove('fade-out');screen.style.display='none';startScreen.style.display='flex';button.disabled=false;button.textContent='ENTER THE VALLEY';errorScreen.style.display='flex';$('#errorText').textContent='World preparation failed: '+(err?.message||err);
  }
 }
 $('#startButton').addEventListener('click',startGame);
@@ -1034,7 +1037,15 @@ function renderMap(o){lastRender=o;if(!loaded||!o)return;const {w,h,dpr,scale}=o
  const bitmap=canvas.transferToImageBitmap();postMessage({type:'frame',bitmap,w,h,dpr,scale,b},[bitmap]);}
 onmessage=async(e)=>{const m=e.data||{};if(m.type==='load'){await loadData();}else if(m.type==='render'){lastRender=m;renderMap(m);}};
 `;
-function pxr(){let k=100;try{k=+localStorage.getItem('yakimaRes')||100;}catch(_){}return Math.min(devicePixelRatio||1,1.65)*k/100;}
+const YAKIMA_PERF_PROFILE=(()=>{
+ const cores=Number(navigator.hardwareConcurrency)||0,memory=Number(navigator.deviceMemory)||0;
+ // Browser APIs do not expose a reliable laptop flag, so use available CPU/RAM signals.
+ const constrained=(cores>0&&cores<=4)||(memory>0&&memory<=8);
+ return{constrained,maxPixelRatio:constrained?1.35:1.65,shadowMapSize:constrained?1536:2048,shadowRefreshSeconds:constrained?.30:.20,minAdaptiveScale:constrained?.78:.84};
+})();
+let adaptiveRenderScale=1;
+window.__yakimaPerfProfile={...YAKIMA_PERF_PROFILE,adaptiveRenderScale};
+function pxr(){let k=100;try{k=+localStorage.getItem('yakimaRes')||100;}catch(_){}return Math.min(devicePixelRatio||1,YAKIMA_PERF_PROFILE.maxPixelRatio)*k/100*adaptiveRenderScale;}
 let nav=null,wayNode=null,route=[],navT=0;const CELL=80,key=(x,z)=>Math.floor(x/CELL)+','+Math.floor(z/CELL);
 function initNav(payload){const nodes=[],ids=new Map(),grid=new Map();const node=(x,z)=>{const k=Math.round(x)+','+Math.round(z);let i=ids.get(k);if(i===undefined){i=nodes.length;ids.set(k,i);nodes.push({x,z,e:[]});const g=key(x,z);if(!grid.has(g))grid.set(g,[]);grid.get(g).push(i);}return i;};
  for(const r of payload.roads){const v=r.k==='freeway'?1.8:r.k==='major'?1.3:1;for(const l of r.l)for(let i=0;i<l.length-2;i+=2){const a=node(l[i],l[i+1]),b=node(l[i+2],l[i+3]),d=Math.hypot(l[i+2]-l[i],l[i+3]-l[i+1]);if(r.o!==-1)nodes[a].e.push([b,d/v,r.n]);if(r.o!==1)nodes[b].e.push([a,d/v,r.n]);}}
@@ -1109,7 +1120,8 @@ async function streetFurniture(){const lamps=[],tops=[];for(let i=0;i<nav.nodes.
  await instances(new THREE.CylinderGeometry(.1,.16,6,8),0xffffff,lamps,tex('metal','#59646a'));await instances(new THREE.BoxGeometry(.9,.28,.9),0xfff0c0,tops,tex('metal','#e8dcae'));
  await instances(new THREE.CylinderGeometry(.08,.08,3.4,6),0xffffff,labels.map(l=>[l.x,1.7,l.z,0]),tex('metal','#8b9297'));}
 let extras=null,realCount=0,elev=0;const decks=[];
-function loadMsg(t){const e=$('#loadStatus');if(e)e.textContent=t;}
+let worldBuildStage='Preparing regional world';let worldBuildStageAt=performance.now();
+function loadMsg(t){worldBuildStage=String(t||'Preparing regional world');worldBuildStageAt=performance.now();const e=$('#loadStatus');if(e)e.textContent=worldBuildStage;const m=$('#mapStatus');if(m&&worldBuildStage)m.textContent=worldBuildStage;}
 async function osmRoads(payload){loadMsg('Loading accurate streets and bridges…');const els=await osm('way["highway"~"^(motorway|trunk|primary|secondary|tertiary|residential|unclassified|living_street)(_link)?$"]'+BBOX+';out geom;');if(els.length<200)return;
  payload.roads=els.map(e=>{const t=e.tags||{},h=t.highway,l=e.geometry.flatMap(g=>geoXZ(g.lon,g.lat));let len=0;for(let i=0;i<l.length-2;i+=2)len+=Math.hypot(l[i+2]-l[i],l[i+3]-l[i+1]);
   return{n:t.name||t.ref||'',k:/motorway|trunk/.test(h)?'freeway':/primary|secondary|tertiary/.test(h)?'major':'local',l:[l],o:t.oneway==='-1'?-1:t.oneway==='yes'||h==='motorway'?1:0,br:!!t.bridge&&t.bridge!=='no'&&+t.layer>0&&len>35};});await buildBridges(payload.roads);}
@@ -1444,13 +1456,14 @@ async function buildGISWorld(payload){
     orientedBox('darkFrame',cx,cz,ux,uz,vx,vz,x,z,y,.045,h,.09,0x52656a,yaw);
     if(withShutters){orientedBox('shutter',cx,cz,ux,uz,vx,vz,x-w*.5-.12,z,y,.16,h+.07,.075,0x74695d,yaw);orientedBox('shutter',cx,cz,ux,uz,vx,vz,x+w*.5+.12,z,y,.16,h+.07,.075,0x74695d,yaw);}
   }
-  async function buildRoofs(){for(const [key,b] of roofBuffers){if(!b.idx.length)continue;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(b.p,3));g.setIndex(b.idx);g.computeVertexNormals();const mesh=new THREE.Mesh(g,roofMats[b.style]);mesh.name='GIS_BuildingRoofs_'+key;mesh.castShadow=true;mesh.receiveShadow=true;mesh.userData.noBatch=true;scene.add(mesh);chunks.push({o:mesh,x:b.gx*BUILDING_CHUNK_SIZE+BUILDING_CHUNK_SIZE/2,z:b.gz*BUILDING_CHUNK_SIZE+BUILDING_CHUNK_SIZE/2,r:BUILDING_CHUNK_SIZE*1.25});await yieldToFrame();}roofBuffers.clear();}
+  async function buildRoofs(){const entries=[...roofBuffers.entries()];let done=0;loadMsg('Building roof geometry · 0 / '+entries.length.toLocaleString()+' batches…');for(const [key,b] of entries){if(b.idx.length){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(b.p,3));g.setIndex(b.idx);g.computeVertexNormals();const mesh=new THREE.Mesh(g,roofMats[b.style]);mesh.name='GIS_BuildingRoofs_'+key;mesh.castShadow=true;mesh.receiveShadow=true;mesh.userData.noBatch=true;scene.add(mesh);chunks.push({o:mesh,x:b.gx*BUILDING_CHUNK_SIZE+BUILDING_CHUNK_SIZE/2,z:b.gz*BUILDING_CHUNK_SIZE+BUILDING_CHUNK_SIZE/2,r:BUILDING_CHUNK_SIZE*1.25});}done++;if(done%8===0||done===entries.length){loadMsg('Building roof geometry · '+done.toLocaleString()+' / '+entries.length.toLocaleString()+' batches…');await yieldToFrame();}}roofBuffers.clear();}
   async function buildDetailInstances(){
     const sets=[
       ['pane',paneMat],['frame',frameMat],['darkFrame',darkFrameMat],['shutter',doorMat],['door',doorMat],['doorGlass',paneMat],['base',concreteMat],['porchDeck',concreteMat],['porchPost',frameMat],['porchRoof',roofMetalMat],['porchStep',concreteMat],['chimney',mat(0x8c7565,.96)],['garage',darkFrameMat],['parapet',frameMat],['hvac',roofMetalMat],['storeGlass',paneMat],['storeAwning',mat(0x7d5550,.72)],['treeTrunk',treeBark],['treeLeaf',leafA]
     ];
-    const batchSize=1800;
-    for(const [key,material] of sets){const arr=detailSets[key];if(!arr.length)continue;const cells=new Map();
+    const batchSize=1800;let completedSets=0;const totalSets=sets.length;
+    loadMsg('Organizing building details · 0 / '+totalSets+' detail types…');
+    for(const [key,material] of sets){const arr=detailSets[key];if(!arr.length){completedSets++;continue;}loadMsg('Organizing '+key+' details · '+arr.length.toLocaleString()+' instances…');const cells=new Map();
       for(let i=0;i<arr.length;i++){const item=arr[i],e=item.m.elements,cx=Math.floor(e[12]/BUILDING_CHUNK_SIZE),cz=Math.floor(e[14]/BUILDING_CHUNK_SIZE),cellKey=cx+','+cz;let list=cells.get(cellKey);if(!list){list=[];cells.set(cellKey,list);}list.push(item);if(i%12000===11999)await yieldToFrame();}
       for(const [cellKey,list] of cells){const [cx,cz]=cellKey.split(',').map(Number);
        for(let start=0;start<list.length;start+=batchSize){const end=Math.min(list.length,start+batchSize),inst=new THREE.InstancedMesh(boxGeo,material,end-start);inst.name='GIS_'+key+'_'+cellKey+'_'+Math.floor(start/batchSize);
@@ -1458,7 +1471,7 @@ async function buildGISWorld(payload){
         inst.instanceMatrix.needsUpdate=true;if(inst.instanceColor)inst.instanceColor.needsUpdate=true;inst.castShadow=['porchPost','treeTrunk','treeLeaf','chimney','hvac'].includes(key);inst.receiveShadow=true;inst.userData.noBatch=true;inst.computeBoundingSphere();scene.add(inst);chunks.push({o:inst,x:cx*BUILDING_CHUNK_SIZE+BUILDING_CHUNK_SIZE/2,z:cz*BUILDING_CHUNK_SIZE+BUILDING_CHUNK_SIZE/2,r:BUILDING_CHUNK_SIZE*1.25});await yieldToFrame();
        }
       }
-      arr.length=0;
+      arr.length=0;completedSets++;loadMsg('Building details · '+completedSets+' / '+totalSets+' types complete…');await yieldToFrame();
     }
   }
   const tagAtBuilding=await buildingTags();let buildingFeatureErrors=0;
@@ -1556,14 +1569,16 @@ async function buildGISWorld(payload){
    }catch(featureErr){buildingFeatureErrors++;if(buildingFeatureErrors<=5)console.warn('Skipping malformed county building footprint '+i,featureErr);}
    finally{if(i%12===11||i===payload.buildings.length-1){loadMsg('Constructing individual buildings… '+(i+1).toLocaleString()+' / '+payload.buildings.length.toLocaleString()+' · '+built.toLocaleString()+' built');await yieldToFrame();}}
   }
-  loadMsg('Finalizing '+built.toLocaleString()+' mapped buildings…');
+  loadMsg('Finalizing '+built.toLocaleString()+' mapped buildings · preparing aerial roof surfaces…');
   realCount=built;
-  for(const [key,b] of aerialRoofBuffers){if(!b.p.length)continue;const roofImageGeo=new THREE.BufferGeometry();roofImageGeo.setAttribute('position',new THREE.Float32BufferAttribute(b.p,3));roofImageGeo.setAttribute('uv',new THREE.Float32BufferAttribute(b.uv,2));roofImageGeo.computeVertexNormals();const roofImageMesh=new THREE.Mesh(roofImageGeo,aerialRoofMat);roofImageMesh.name='GIS_Actual_Aerial_Roof_Imagery_'+key;roofImageMesh.receiveShadow=true;roofImageMesh.castShadow=false;roofImageMesh.userData.noBatch=true;scene.add(roofImageMesh);chunks.push({o:roofImageMesh,x:b.gx*BUILDING_CHUNK_SIZE+BUILDING_CHUNK_SIZE/2,z:b.gz*BUILDING_CHUNK_SIZE+BUILDING_CHUNK_SIZE/2,r:BUILDING_CHUNK_SIZE*1.25});await yieldToFrame();}
+  let aerialRoofDone=0;const aerialRoofTotal=aerialRoofBuffers.size;
+  for(const [key,b] of aerialRoofBuffers){if(!b.p.length)continue;const roofImageGeo=new THREE.BufferGeometry();roofImageGeo.setAttribute('position',new THREE.Float32BufferAttribute(b.p,3));roofImageGeo.setAttribute('uv',new THREE.Float32BufferAttribute(b.uv,2));roofImageGeo.computeVertexNormals();const roofImageMesh=new THREE.Mesh(roofImageGeo,aerialRoofMat);roofImageMesh.name='GIS_Actual_Aerial_Roof_Imagery_'+key;roofImageMesh.receiveShadow=true;roofImageMesh.castShadow=false;roofImageMesh.userData.noBatch=true;scene.add(roofImageMesh);chunks.push({o:roofImageMesh,x:b.gx*BUILDING_CHUNK_SIZE+BUILDING_CHUNK_SIZE/2,z:b.gz*BUILDING_CHUNK_SIZE+BUILDING_CHUNK_SIZE/2,r:BUILDING_CHUNK_SIZE*1.25});aerialRoofDone++;if(aerialRoofDone%8===0||aerialRoofDone===aerialRoofTotal){loadMsg('Finalizing aerial roof surfaces · '+aerialRoofDone.toLocaleString()+' / '+aerialRoofTotal.toLocaleString()+'…');await yieldToFrame();}}
   aerialRoofBuffers.clear();
-  for(const key of [...buildingBatches.keys()]){flushBuildingBatch(key);await yieldToFrame();}
-  await buildRoofs();await buildDetailInstances();
+  const buildingBatchKeys=[...buildingBatches.keys()];let buildingBatchDone=0;loadMsg('Combining building wall batches · 0 / '+buildingBatchKeys.length.toLocaleString()+'…');
+  for(const key of buildingBatchKeys){flushBuildingBatch(key);buildingBatchDone++;if(buildingBatchDone%8===0||buildingBatchDone===buildingBatchKeys.length){loadMsg('Combining building wall batches · '+buildingBatchDone.toLocaleString()+' / '+buildingBatchKeys.length.toLocaleString()+'…');await yieldToFrame();}}
+  loadMsg('Building roof geometry…');await buildRoofs();loadMsg('Instancing windows, doors and exterior details…');await buildDetailInstances();loadMsg('Rebuilding collision grid and preparing Yakima Valley…');
   $('#mapStatus').textContent='3D region: '+built.toLocaleString()+' individual building footprints · '+houseCount.toLocaleString()+' residential houses · '+shopCount.toLocaleString()+' commercial buildings · '+industrialCount.toLocaleString()+' industrial properties.'+(buildingFeatureErrors?' · '+buildingFeatureErrors.toLocaleString()+' malformed outlines skipped':'');
-  rebuildCollisionGrid();regionalWorldReady=true;
+  loadMsg('Final collision and world setup…');rebuildCollisionGrid();regionalWorldReady=true;
   // Water geometry is sourced from mapped local hydrography.
   try{await addValleyExtras(payload,before);rebuildCollisionGrid();}catch(err){console.warn("Extra details skipped",err);}
   const details=payload.buildings.length+' county building footprints';worldGISStatus='ready';worldGISResolve?.(true);showToast('Regional map loaded · '+lineCount.toLocaleString()+' real road sections');
@@ -1725,12 +1740,25 @@ function batchStaticWorld(){
 const staticBatchStats=batchStaticWorld();
 const legacyStaticMeshes=scene.children.filter(o=>o.userData?.staticBatch);
 
-let perfFrames=0,perfTime=0,lastPerfUpdate=performance.now(),shadowRefresh=0,gameLoopPaused=false;
+let perfFrames=0,perfTime=0,lastPerfUpdate=performance.now(),shadowRefresh=0,gameLoopPaused=false,slowPerfWindows=0,fastPerfWindows=0;
+function applyAdaptiveRenderScale(next){
+ const value=THREE.MathUtils.clamp(Math.round(next*100)/100,YAKIMA_PERF_PROFILE.minAdaptiveScale,1);
+ if(Math.abs(value-adaptiveRenderScale)<.015)return;
+ adaptiveRenderScale=value;window.__yakimaPerfProfile.adaptiveRenderScale=value;
+ const ratio=pxr();renderer.setPixelRatio(ratio);renderer.setSize(innerWidth,innerHeight);
+ if(composer){composer.setPixelRatio(ratio);composer.setSize(innerWidth,innerHeight);}
+}
+function tuneLaptopPerformance(fps){
+ if(!YAKIMA_PERF_PROFILE.constrained||!Number.isFinite(fps)||fps<1)return;
+ if(fps<34){slowPerfWindows++;fastPerfWindows=0;if(slowPerfWindows>=3){applyAdaptiveRenderScale(adaptiveRenderScale-.06);slowPerfWindows=0;}}
+ else if(fps>54){fastPerfWindows++;slowPerfWindows=0;if(fastPerfWindows>=7){applyAdaptiveRenderScale(adaptiveRenderScale+.04);fastPerfWindows=0;}}
+ else{slowPerfWindows=0;fastPerfWindows=0;}
+}
 function animate(){if(gameLoopPaused)return;if(mapOpen||settingsOpen||shopOpen||inventoryOpen){gameLoopPaused=true;$('#perfReadout').textContent='PAUSED · MAP/UI';return;}requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.045);updateDayNight(dt);animateRig(cashierRig,dt,0,false,animClock,false);
  if(started){const o=inCar?playerCar.root:player;updateAerialDetailTiles();o.position.y-=o.userData.elev||0;if(inCar)updateVehicle(dt);else updatePlayer(dt);elev=bridgeY(o.position.x,o.position.z,elev);o.position.y+=elev;o.userData.elev=elev;updateImportedCharacter(dt);updateCamera(dt);cullChunks();updateNav();}else{camera.position.set(0,3.9,9);camera.lookAt(0,1.1,0);}
  updateScanner(dt);
- const rendered=!document.hidden&&started;if(rendered){shadowRefresh+=dt;if(shadowRefresh>=.20){renderer.shadowMap.needsUpdate=true;shadowRefresh=0;}try{renderSceneFrame(dt);perfFrames++;}catch(err){started=false;window.__yakimaBoot.started=false;startScreen.style.display='flex';errorScreen.style.display='flex';$('#errorText').textContent='3D rendering stopped: '+(err?.message||err);}}
- const now=performance.now();if(now-lastPerfUpdate>500){const fps=Math.round(perfFrames*1000/(now-lastPerfUpdate));$('#perfReadout').textContent=rendered?fps+' FPS · '+renderer.info.render.calls+' DC · '+staticBatchStats.batchCount+' B':(document.hidden?'PAUSED · TAB HIDDEN':'READY · '+staticBatchStats.batchCount+' BATCHES');perfFrames=0;lastPerfUpdate=now;}
+ const rendered=!document.hidden&&started;if(rendered){shadowRefresh+=dt;if(shadowRefresh>=YAKIMA_PERF_PROFILE.shadowRefreshSeconds){renderer.shadowMap.needsUpdate=true;shadowRefresh=0;}try{renderSceneFrame(dt);perfFrames++;}catch(err){started=false;window.__yakimaBoot.started=false;startScreen.style.display='flex';errorScreen.style.display='flex';$('#errorText').textContent='3D rendering stopped: '+(err?.message||err);}}
+ const now=performance.now();if(now-lastPerfUpdate>500){const fps=Math.round(perfFrames*1000/(now-lastPerfUpdate));if(rendered)tuneLaptopPerformance(fps);$('#perfReadout').textContent=rendered?fps+' FPS · '+renderer.info.render.calls+' DC · '+staticBatchStats.batchCount+' B':(document.hidden?'PAUSED · TAB HIDDEN':'READY · '+staticBatchStats.batchCount+' BATCHES');perfFrames=0;lastPerfUpdate=now;}
 }
 function resumeGameLoop(){if(gameLoopPaused&&!mapOpen&&!settingsOpen&&!shopOpen&&!inventoryOpen){gameLoopPaused=false;clock.getDelta();requestAnimationFrame(animate);}}
 $("#renderSlider").value=renderDist;$("#renderSlider").addEventListener("input",e=>setRenderDist(e.target.value));setRenderDist(renderDist);await grain();
