@@ -2,163 +2,444 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Yakima Nights</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#11121b">
+<title>Yakima City Drive</title>
+<link href="https://unpkg.com/maplibre-gl@6.23.1/dist/maplibre-gl.css" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--red:#e34b42;--cream:#f2e8d4;--muted:#a9a18f}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#111;font-family:Arial,Helvetica,sans-serif;color:var(--cream)}
-canvas{display:block;width:100vw;height:100vh;touch-action:none}
-#hud{position:fixed;inset:0;pointer-events:none}
-.panel{background:linear-gradient(135deg,rgba(12,14,15,.9),rgba(24,25,24,.72));border:1px solid rgba(242,232,212,.17);box-shadow:0 8px 30px #0008;backdrop-filter:blur(8px)}
-#brand{position:absolute;top:18px;left:18px;padding:11px 15px;border-left:3px solid var(--red)}
-#brand strong{display:block;font-size:17px;letter-spacing:3px}#brand small{color:#c8bba4;letter-spacing:2px;font-size:9px}
-#mission{position:absolute;top:18px;left:50%;transform:translateX(-50%);padding:11px 16px;min-width:230px;text-align:center}
-#mission b{font-size:10px;letter-spacing:2px;color:var(--red)}#mission div{font-size:13px;margin-top:5px}
-#stats{position:absolute;right:18px;top:18px;padding:10px 13px;text-align:right;font-size:11px;line-height:1.7;min-width:125px}
-#stats strong{font-size:17px;color:#fff}
-#location{position:absolute;left:18px;bottom:20px;padding:10px 14px;max-width:240px}
-#location b{font-size:12px;letter-spacing:1px}#location small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
-#help{position:absolute;right:18px;bottom:18px;padding:10px 13px;color:#d3c8b6;font-size:10px;line-height:1.7;text-align:right}
-#map{position:absolute;right:18px;top:105px;width:148px;height:116px;border:1px solid #ffffff35;background:#111b;box-shadow:0 8px 24px #0008}
-#toast{position:absolute;top:28%;left:50%;transform:translate(-50%,-50%);font-size:12px;letter-spacing:2px;background:#151515dd;padding:12px 18px;border-bottom:2px solid var(--red);opacity:0;transition:opacity .25s}
-#touch{display:none;position:absolute;bottom:100px;left:18px;gap:8px;pointer-events:auto}
-#touch button{background:#14191ddd;border:1px solid #ffffff45;color:#fff;border-radius:8px;width:52px;height:48px;font-size:17px;touch-action:none}
-#touch2{display:none;position:absolute;bottom:100px;right:18px;pointer-events:auto}
-#touch2 button{background:#14191ddd;border:1px solid #ffffff45;color:#fff;border-radius:9px;padding:13px 16px;margin-left:5px}
-#start{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 45%,#6a352b 0%,#241b1a 40%,#090b0d 100%);z-index:5}
-#start .card{width:min(560px,90vw);padding:30px;border:1px solid #ffffff2b;background:#101314d9;box-shadow:0 25px 80px #000b}
-#start h1{font-size:clamp(32px,7vw,58px);line-height:.9;margin:0;color:#f4e8d2;letter-spacing:3px}
-#start h1 span{color:var(--red)}#start p{color:#b9b1a4;line-height:1.6;font-size:13px;max-width:440px}
-#start button{border:0;background:var(--red);color:white;font-weight:bold;letter-spacing:2px;padding:15px 23px;margin-top:8px;cursor:pointer}
-#start .sub{font-size:10px;letter-spacing:2px;color:#8d867c;margin-top:19px}
-@media(max-width:700px){#mission{top:88px;min-width:190px}#stats{top:18px}#map{top:155px;width:112px;height:90px}#help{display:none}#touch,#touch2{display:flex}#brand{top:14px;left:12px}#stats{right:12px;top:14px}#location{left:12px;bottom:14px}}
+:root{--ink:#f7f3ed;--muted:#b9bcc8;--panel:rgba(12,14,23,.84);--line:rgba(255,255,255,.13);--pink:#ff4f87;--cyan:#5ce3eb;--gold:#ffcc78}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body,#map{height:100%;width:100%;margin:0;overflow:hidden;background:#11121b;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}
+#map{position:absolute;inset:0}
+.maplibregl-ctrl-attrib{font-size:9px!important;max-width:68vw;background:rgba(10,12,20,.72)!important;color:#ddd!important}
+.maplibregl-ctrl-attrib a{color:#9de8ed!important}
+.maplibregl-ctrl-group{background:rgba(12,14,23,.8)!important;border:1px solid var(--line)!important;box-shadow:none!important}
+.maplibregl-ctrl-group button{background:transparent!important}
+.maplibregl-ctrl-group button span{filter:invert(1)}
+.topbar{position:absolute;z-index:5;top:calc(env(safe-area-inset-top) + 10px);left:12px;right:12px;display:flex;align-items:flex-start;justify-content:space-between;pointer-events:none;gap:10px}
+.brand,.stats,.righttools,.bottomleft,.pedals,.bottomcenter{pointer-events:auto}
+.brand{padding:10px 13px 9px;background:var(--panel);border:1px solid var(--line);border-radius:14px;backdrop-filter:blur(12px);box-shadow:0 8px 26px #0005;min-width:146px}
+.brand small{display:block;color:var(--cyan);font-size:9px;letter-spacing:2.1px;font-weight:800}
+.brand strong{display:block;font-size:17px;line-height:1.08;letter-spacing:.3px;margin-top:3px}
+.brand span{font-size:9px;color:var(--muted);letter-spacing:1.5px}
+.stats{display:flex;gap:7px;align-items:flex-start}
+.stat{min-width:70px;padding:9px 11px;background:var(--panel);border:1px solid var(--line);border-radius:12px;backdrop-filter:blur(12px);text-align:center}
+.stat small{display:block;color:var(--muted);font-size:8px;letter-spacing:1.4px;font-weight:800}
+.stat strong{display:block;font-size:19px;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat em{font-style:normal;color:var(--gold);font-size:9px}
+.righttools{position:absolute;z-index:5;top:calc(env(safe-area-inset-top) + 91px);right:12px;display:flex;flex-direction:column;gap:7px;align-items:flex-end}
+.toolbtn,.actionbtn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:11px;padding:9px 11px;font-size:10px;font-weight:800;letter-spacing:1px;backdrop-filter:blur(12px);box-shadow:0 5px 18px #0004;cursor:pointer}
+.toolbtn.active{border-color:var(--cyan);color:var(--cyan);background:rgba(10,37,45,.88)}
+.toolbtn:active,.actionbtn:active{transform:scale(.97)}
+.bottomleft{position:absolute;z-index:6;left:16px;bottom:calc(env(safe-area-inset-bottom) + 21px);width:142px;height:142px;display:grid;place-items:center;touch-action:none}
+.joybase{position:absolute;width:136px;height:136px;border-radius:50%;border:1px solid #ffffff2e;background:radial-gradient(circle at 50% 45%,#32394b99,#11131fc9 72%);box-shadow:inset 0 0 22px #0008,0 9px 28px #0006;}
+.joybase:before,.joybase:after{content:"";position:absolute;background:#ffffff19}
+.joybase:before{height:1px;left:15px;right:15px;top:50%}.joybase:after{width:1px;top:15px;bottom:15px;left:50%}
+.joyknob{position:absolute;width:56px;height:56px;border-radius:50%;background:linear-gradient(145deg,#454d60,#171b29);border:1px solid #ffffff66;box-shadow:0 4px 15px #0009,inset 0 1px 3px #ffffff40;display:grid;place-items:center;transform:translate(0,0);pointer-events:none}
+.joyknob:after{content:"";width:17px;height:17px;border-radius:50%;background:linear-gradient(135deg,var(--pink),#8a3b86);box-shadow:0 0 14px #ff4f8788}
+.joylabel{position:absolute;bottom:-17px;font-size:8px;letter-spacing:1.6px;color:#e4e2e9bb;font-weight:900}
+.pedals{position:absolute;z-index:6;right:16px;bottom:calc(env(safe-area-inset-bottom) + 24px);display:flex;flex-direction:column;gap:10px;align-items:center}
+.pedal{width:70px;height:70px;border-radius:50%;border:1px solid #ffffff55;background:linear-gradient(145deg,#3b253eeb,#171a2bea);color:#fff;box-shadow:0 7px 22px #0008,inset 0 1px 4px #fff3;font-weight:900;font-size:10px;letter-spacing:1px;touch-action:none}
+.pedal.gas{border-color:#ff6b9b99;background:linear-gradient(145deg,#9f2f5aee,#3b1c39ee)}
+.pedal.brake{width:58px;height:58px;background:linear-gradient(145deg,#35445aee,#1b2433ee);border-color:#80e8ee88}
+.pedal:active{transform:scale(.96)}
+.bottomcenter{position:absolute;z-index:5;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 12px);display:flex;gap:6px;white-space:nowrap}
+.actionbtn{padding:8px 9px;font-size:9px}
+.locationpill{position:absolute;z-index:4;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 92px);background:#0c0e17b8;border:1px solid #ffffff20;border-radius:999px;padding:6px 12px;color:#e9e7ed;font-size:9px;letter-spacing:1.1px;font-weight:800;white-space:nowrap;backdrop-filter:blur(10px);max-width:72vw;overflow:hidden;text-overflow:ellipsis}
+.crosshair{position:absolute;z-index:3;left:50%;top:51%;transform:translate(-50%,-50%);width:46px;height:76px;pointer-events:none;filter:drop-shadow(0 5px 8px #000a)}
+.car{width:100%;height:100%;display:block}
+.speedstrip{position:absolute;z-index:4;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 126px);font-size:8px;letter-spacing:1.5px;color:#ffffffae;text-shadow:0 2px 5px #000;white-space:nowrap}
+.toast{position:absolute;z-index:10;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(10,13,23,.93);border:1px solid #ffffff28;border-radius:15px;padding:13px 17px;font-size:12px;line-height:1.45;text-align:center;max-width:82vw;box-shadow:0 15px 55px #0009;display:none}
+.toast.show{display:block}
+
+.loading{position:absolute;z-index:20;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#10131e,#1e2639 58%,#422a48);transition:opacity .6s;pointer-events:none}
+.loading.hide{opacity:0}
+.loadbox{text-align:center;padding:26px}
+.loadmark{width:58px;height:58px;margin:0 auto 18px;border:1px solid #ffffff55;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,#fa548d,#633f7a);box-shadow:0 0 35px #ff4f8744;font-size:24px}
+.loadbox strong{display:block;font-size:19px;letter-spacing:2px}.loadbox span{display:block;margin-top:8px;color:#c8c7d2;font-size:10px;letter-spacing:1.4px}
+.loadbar{width:180px;height:3px;margin:17px auto 0;background:#ffffff22;border-radius:9px;overflow:hidden}.loadbar i{display:block;width:100%;height:100%;background:var(--cyan)}
+.note{position:absolute;z-index:4;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 178px);font-size:8px;letter-spacing:.9px;color:#f1eaf0aa;text-shadow:0 2px 5px #000;white-space:nowrap;pointer-events:none}
+@media(max-width:390px){.brand{min-width:128px;padding:8px 10px}.brand strong{font-size:15px}.stat{min-width:61px;padding:8px}.stat strong{font-size:17px}.bottomcenter{bottom:calc(env(safe-area-inset-bottom) + 8px);gap:4px}.actionbtn{padding:7px 7px;font-size:8px}.bottomleft{left:10px;width:126px;height:126px}.joybase{width:122px;height:122px}.pedals{right:10px}.pedal{width:63px;height:63px}}
+@media(min-width:760px){.bottomleft{left:30px}.pedals{right:30px}.righttools{right:24px}.topbar{left:24px;right:24px}}
 </style>
 </head>
 <body>
-<canvas id="game"></canvas>
-<div id="hud">
- <div id="brand" class="panel"><strong>YAKIMA <span style="color:#e34b42">NIGHTS</span></strong><small>VALLEY STORIES • FREE ROAM</small></div>
- <div id="mission" class="panel"><b>LOCAL JOB</b><div id="missionText">Cruise to the Capitol Theatre</div></div>
- <div id="stats" class="panel"><div>TIME <strong id="clock">18:42</strong></div><div>VEHICLE <span id="vehicle">ON FOOT</span></div><div>REPUTATION <span id="rep">0</span></div></div>
- <canvas id="map" width="296" height="232"></canvas>
- <div id="location" class="panel"><b id="place">DOWNTOWN YAKIMA</b><small id="street">Explore the valley</small></div>
- <div id="help" class="panel">WASD / ARROWS&nbsp; MOVE & DRIVE<br>E&nbsp; ENTER OR EXIT VEHICLE<br>SPACE&nbsp; HAND BRAKE<br>SHIFT&nbsp; SPRINT / BOOST<br>MOBILE&nbsp; USE ON-SCREEN CONTROLS</div>
- <div id="toast">NEW AREA DISCOVERED</div>
- <div id="touch"><button data-k="ArrowUp">▲</button><button data-k="ArrowLeft">◀</button><button data-k="ArrowDown">▼</button><button data-k="ArrowRight">▶</button></div>
- <div id="touch2"><button data-k="e">ENTER</button><button data-k=" ">BRAKE</button></div>
+<div id="map" aria-label="3D map of Yakima, Washington"></div>
+<div class="loading" id="loading"><div class="loadbox"><div class="loadmark">YD</div><strong>YAKIMA CITY DRIVE</strong><span>BUILDING THE REAL CITY MAP</span><div class="loadbar"><i></i></div></div></div>
+<div class="topbar">
+  <div class="brand"><small>WASHINGTON · USA</small><strong>YAKIMA CITY</strong><span>OPEN WORLD DRIVE</span></div>
+  <div class="stats">
+    <div class="stat"><small>SPEED</small><strong id="speed">0</strong><em>MPH</em></div>
+    <div class="stat"><small>HEADING</small><strong id="heading">N</strong><em id="coords">46.602 · -120.506</em></div>
+  </div>
 </div>
-<div id="start"><div class="card">
- <h1>YAKIMA<br><span>NIGHTS</span></h1>
- <p>A fictional open-world city adventure set across a stylized Yakima, Washington. Cruise the downtown grid, follow the river, discover local landmarks and take on small city jobs.</p>
- <button id="play">START EXPLORING</button>
- <div class="sub">A SMALL CITY. A LONG NIGHT. YOUR ROUTE.</div>
-</div></div>
-<script>
-(()=>{
-const canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),map=document.getElementById('map'),mx=map.getContext('2d');
-let W=innerWidth,H=innerHeight,dpr=Math.min(devicePixelRatio||1,2);
-function resize(){W=innerWidth;H=innerHeight;canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
-addEventListener('resize',resize);resize();
-const world={w:5600,h:4300};
-const roads=[],parks=[],buildings=[],landmarks=[],cars=[],people=[],parkTrees=[];
-function road(x1,y1,x2,y2,w=72,name='Street'){roads.push({x1,y1,x2,y2,w,name})}
-function rect(x,y,w,h,type='building',name=''){buildings.push({x,y,w,h,type,name})}
-function park(x,y,w,h,name){parks.push({x,y,w,h,name});landmarks.push({x:x+w/2,y:y+h/2,name,kind:'PARK'});for(let i=0;i<Math.floor(w*h/9000);i++)parkTrees.push({x:x+Math.random()*w,y:y+Math.random()*h,r:5+Math.random()*7})}
-function landmark(x,y,name,kind='LANDMARK'){landmarks.push({x,y,name,kind})}
-// Main downtown street grid, aligned to Yakima's real north-south / east-west layout.
-const dx=2250,dy=1720,step=190;
-for(let i=-6;i<=6;i++){let x=dx+i*step;road(x,dy-1050,x,dy+1100, i%3===0?92:62, i<0?`N ${Math.abs(i)}th St`:i>0?`S ${i}th St`:'Front St')}
-for(let j=-5;j<=5;j++){let y=dy+j*step;road(dx-1320,y,dx+1260,y,j%3===0?88:58,j<0?`E ${String.fromCharCode(68+j+5)} St`:`Yakima Ave / ${j}`)}
-// Regional corridors
-road(900,850,900,3550,112,'N 16th Ave');road(1250,800,1250,3600,82,'S 1st Ave');
-road(900,920,3650,920,105,'Fruitvale Blvd');road(700,2900,4300,2900,120,'W Nob Hill Blvd');
-road(700,3450,4300,3450,94,'Tieton Dr');road(3500,650,3500,3850,110,'I-82');
-road(260,2100,5100,2100,76,'Summitview Ave');road(4300,900,4300,3650,76,'University Pkwy');
-road(300,3850,5100,3850,82,'Ahtanum Rd');
-// River / greenway / parks
-park(3750,700,620,460,'Miller Park');park(3900,1370,430,340,'Kiwanis Park');park(4000,2300,620,620,'Sarg Hubbard Park');
-park(720,2450,560,620,'Franklin Park');park(4520,1050,420,760,'Yakima Area Arboretum');
-landmark(3650,1100,'Yakima River','RIVER');landmark(3650,2050,'Yakima Greenway','TRAIL');
-landmark(1680,1550,'The Depot','HISTORIC');landmark(2250,1710,'Capitol Theatre','THEATRE');
-landmark(2390,1570,'A.E. Larson Building','LANDMARK');landmark(1250,2750,'Yakima Valley Museum','MUSEUM');
-landmark(4450,2720,'Sarg Hubbard Park','PARK');landmark(4700,1500,'Yakima Area Arboretum','PARK');
-landmark(1050,1800,'Downtown Yakima','DISTRICT');landmark(3050,3350,'Union Gap Road','ROAD');
-// Building blocks generated around streets with gaps for intersections.
-for(let x=520;x<5100;x+=145){for(let y=520;y<3800;y+=142){
- let nearRoad=roads.some(r=>r.x1===r.x2?Math.abs(x+70-r.x1)<r.w/2+25:(Math.abs(y+65-r.y1)<r.w/2+25&&x+70>Math.min(r.x1,r.x2)&&x<Math.max(r.x1,r.x2)));
- let parkHit=parks.some(p=>x<p.x+p.w&&x+100>p.x&&y<p.y+p.h&&y+90>p.y);
- if(!nearRoad&&!parkHit&&Math.random()>.19){let w=55+Math.random()*55,h=48+Math.random()*60;rect(x+Math.random()*18,y+Math.random()*15,w,h,Math.random()>.8?'warehouse':'building') }
-}}
-const player={x:dx+110,y:dy+60,a:0,speed:0,car:null,walk:2.5};
-const cam={x:player.x,y:player.y};
-const keys={};let started=false,rep=0,mission=0,lastArea='',gameTime=18.7,toastTimer=0;
-const missionList=[{x:2250,y:1710,text:'Cruise to the Capitol Theatre',name:'Capitol Theatre'},{x:1680,y:1550,text:'Visit The Depot',name:'The Depot'},{x:1250,y:2750,text:'Explore Franklin Park and the museum',name:'Yakima Valley Museum'},{x:4300,y:2700,text:'Follow the river to Sarg Hubbard Park',name:'Sarg Hubbard Park'}];
-document.getElementById('play').onclick=()=>{started=true;document.getElementById('start').style.display='none';say('Welcome to Yakima. Find your own route.');};
-function say(t){let el=document.getElementById('toast');el.textContent=t;el.style.opacity=1;toastTimer=2.6}
-function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
-function dist(a,b,x,y){return Math.hypot(a-x,b-y)}
-function roadAt(x,y){for(const r of roads){if(r.x1===r.x2){if(Math.abs(x-r.x1)<r.w/2&&y>=Math.min(r.y1,r.y2)&&y<=Math.max(r.y1,r.y2))return r}else if(Math.abs(y-r.y1)<r.w/2&&x>=Math.min(r.x1,r.x2)&&x<=Math.max(r.x1,r.x2))return r}return null}
-function makeCar(x,y,a,color,traffic=false){return{x,y,a,speed:traffic?1.2+Math.random()*1.2:0,color,traffic,turn:0}}
-const palette=['#b84a3e','#d3c2a2','#647a78','#d7d1c4','#35404a','#a87a43'];
-for(let i=0;i<42;i++){let r=roads[Math.floor(Math.random()*roads.length)],vertical=r.x1===r.x2;let x=vertical?r.x1+(Math.random()-.5)*12:r.x1+Math.random()*(r.x2-r.x1),y=vertical?r.y1+Math.random()*(r.y2-r.y1):r.y1+(Math.random()-.5)*12;cars.push(makeCar(x,y,vertical?Math.PI/2:0,palette[i%palette.length],true))}\n// Parked rides are available to enter near the downtown starting area.\ncars.push(makeCar(player.x+70,player.y+38,0,'#b84a3e'),makeCar(player.x-85,player.y-42,Math.PI,'#d3c2a2'),makeCar(1680,1550,Math.PI/2,'#647a78'),makeCar(2450,2100,0,'#a87a43'));
-for(let i=0;i<75;i++){let p=parks[Math.floor(Math.random()*parks.length)];people.push({x:p.x+Math.random()*p.w,y:p.y+Math.random()*p.h,a:Math.random()*6.28,s:.25+Math.random()*.3})}
-function nearestLandmark(){let best=null,bd=1e9;for(const l of landmarks){let d=dist(player.x,player.y,l.x,l.y);if(d<bd){bd=d;best=l}}return{best,bd}}
-function toggleCar(){if(player.car){player.x=player.car.x+Math.cos(player.car.a+Math.PI/2)*38;player.y=player.car.y+Math.sin(player.car.a+Math.PI/2)*38;player.car=null;player.speed=0;say('On foot');return}
- let best=null,bd=100;for(const c of cars){if(c.traffic)continue;let d=dist(player.x,player.y,c.x,c.y);if(d<bd){bd=d;best=c}}
- if(best){player.car=best;say('Vehicle acquired');}else{let r=roadAt(player.x,player.y);if(r){let c=makeCar(player.x+50,player.y+30,0,'#b84a3e');cars.push(c);player.car=c;say('You found a parked ride')}else say('Get closer to a parked car')}
+<div class="locationpill" id="location">DOWNTOWN YAKIMA</div>
+<div class="speedstrip">GEOGRAPHIC SCALE · COUNTY AERIALS · MAPPED 3D DATA</div>
+<div class="righttools">
+  <button class="toolbtn active" id="satBtn">2021 COUNTY AERIAL</button>
+  <button class="toolbtn" id="naipBtn">2023 AERIAL</button>
+  <button class="toolbtn active" id="buildBtn">3D BUILDINGS</button>
+  <button class="toolbtn" id="footprintsBtn">2023 COUNTY FOOTPRINTS</button>
+  <button class="toolbtn active" id="businessBtn">BUSINESS NAMES</button>
+  <button class="toolbtn active" id="billboardBtn">MAPPED BILLBOARDS</button>
+  <button class="toolbtn active" id="terrainBtn">TERRAIN</button>
+  <button class="toolbtn" id="cityBtn">WHOLE CITY</button>
+  <button class="toolbtn" id="streetViewBtn">STREET VIEW</button>
+</div>
+<div class="crosshair" aria-hidden="true">
+<svg class="car" viewBox="0 0 64 112" xmlns="http://www.w3.org/2000/svg">
+ <defs><linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff91b2"/><stop offset=".5" stop-color="#d83f79"/><stop offset="1" stop-color="#70294f"/></linearGradient><linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8cecf1"/><stop offset="1" stop-color="#26384e"/></linearGradient></defs>
+ <ellipse cx="32" cy="57" rx="25" ry="49" fill="#000" opacity=".42"/>
+ <path d="M18 8 Q32 0 46 8 L54 23 L58 80 Q55 98 45 104 L19 104 Q9 98 6 80 L10 23Z" fill="url(#body)" stroke="#ffd0de" stroke-width="1.4"/>
+ <path d="M17 22 Q32 14 47 22 L49 39 Q32 44 15 39Z" fill="url(#glass)" stroke="#f8c6d7" stroke-width="1"/>
+ <path d="M14 43 Q32 48 50 43 L49 74 Q32 80 15 74Z" fill="#8b2f5b" opacity=".7"/>
+ <path d="M16 80 Q32 84 48 80 L44 94 Q32 99 20 94Z" fill="url(#glass)" stroke="#f8c6d7" stroke-width="1"/>
+ <path d="M10 19 L4 28 L5 42 L11 43 M54 19 L60 28 L59 42 L53 43" fill="#171a26" stroke="#89909e" stroke-width="1"/>
+ <path d="M8 13 L16 15 M56 13 L48 15" stroke="#fff3d1" stroke-width="3" stroke-linecap="round"/>
+ <path d="M12 94 L20 98 M52 94 L44 98" stroke="#ff496d" stroke-width="3" stroke-linecap="round"/>
+ <path d="M25 6 L39 6" stroke="#fff" opacity=".8" stroke-width="1.5"/>
+</svg></div>
+<div class="note">LEFT THUMB: STEER + ACCELERATE · RIGHT PEDALS: DRIVE / BRAKE</div>
+<div class="bottomleft" id="joy" aria-label="Driving joystick"><div class="joybase"></div><div class="joyknob" id="knob"></div><div class="joylabel">DRIVE CONTROL</div></div>
+<div class="pedals"><button class="pedal gas" id="gas">ACCEL</button><button class="pedal brake" id="brake">BRAKE</button></div>
+<div class="bottomcenter">
+  <button class="actionbtn" id="homeBtn">DOWNTOWN</button>
+  <button class="actionbtn" id="viewBtn">CHASE CAM</button>
+  <button class="actionbtn" id="helpBtn">HOW TO PLAY</button>
+</div>
+<div class="toast" id="toast"></div>
+<script type="module">
+import * as maplibregl from 'https://unpkg.com/maplibre-gl@6.23.1/dist/maplibre-gl.mjs';
+
+const START = [-120.5059, 46.6021];
+const BOUNDARY_URL = 'https://maps.yakimacounty.us/server/rest/services/Accela/Map_Accela_GIS/MapServer/3/query?where=1%3D1&outFields=NAME%2CSQMI&returnGeometry=true&outSR=4326&f=geojson';
+const COUNTY_FOOTPRINT_URL = 'https://maps.yakimacounty.us/server/rest/services/Assessor/Taxlots/MapServer/5/query';
+const OVERPASS_ENDPOINTS = ['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
+const $ = id => document.getElementById(id);
+const map = new maplibregl.Map({
+  container:'map', style:'https://tiles.openfreemap.org/styles/bright', center:START,
+  zoom:16.2, pitch:58, bearing:0, minZoom:11.5, maxZoom:19.2,
+  maxPitch:75, antialias:true, attributionControl:true,
+  canvasContextAttributes:{antialias:true, powerPreference:'high-performance'}
+});
+map.addControl(new maplibregl.NavigationControl({showCompass:false,showZoom:true,visualizePitch:true}),'bottom-right');
+map.touchZoomRotate.enableRotation();
+map.dragRotate.enable();
+
+let cityBounds = null;
+let satelliteOn = true;
+let naipOn = false;
+let buildingsOn = true;
+let businessNamesOn = true;
+let billboardsOn = true;
+let billboardFetchBusy = false;
+let billboardTimer = 0;
+let billboardLastCenter = null;
+let billboardLastZoom = 0;
+let billboardAbort = null;
+let terrainOn = true;
+let followCam = true;
+let player = {lng:START[0],lat:START[1],heading:0,speed:0};
+let joy = {x:0,y:0};
+let gasHeld = false, brakeHeld = false;
+let lastFrame = performance.now(), lastRender = 0;
+let mapReady = false;
+let countyFootprintsOn = false;
+let footprintFetchBusy = false;
+let footprintTimer = 0;
+let footprintLastCenter = null;
+let footprintLastZoom = 0;
+
+function toast(message, ms=2600){
+  const el=$('toast'); el.textContent=message; el.classList.add('show');
+  clearTimeout(toast.timer); toast.timer=setTimeout(()=>el.classList.remove('show'),ms);
 }
-function input(){let up=keys.w||keys.W||keys.ArrowUp,down=keys.s||keys.S||keys.ArrowDown,left=keys.a||keys.A||keys.ArrowLeft,right=keys.d||keys.D||keys.ArrowRight;
- if(player.car){let c=player.car;let throttle=up?1:down?-.65:0;c.speed+=throttle*.18;c.speed*=keys[' ']?.88:.985;c.speed=clamp(c.speed,-2.4,keys.Shift?8:5.6);c.a+=((right?1:0)-(left?1:0))*.035*(Math.abs(c.speed)/4+.25)*(c.speed<0?-1:1);c.x+=Math.cos(c.a)*c.speed;c.y+=Math.sin(c.a)*c.speed;player.x=c.x;player.y=c.y;player.a=c.a;
- }else{let v=keys.Shift?4:2.5,dx=(right?1:0)-(left?1:0),dy=(down?1:0)-(up?1:0);if(dx||dy){let n=Math.hypot(dx,dy);player.x+=dx/n*v;player.y+=dy/n*v;player.a=Math.atan2(dy,dx)}}
- player.x=clamp(player.x,100,world.w-100);player.y=clamp(player.y,100,world.h-100);
+function firstSymbolLayer(){return map.getStyle().layers.find(l=>l.type==='symbol')?.id;}
+function addRealWorldLayers(){
+  const styleLayers=map.getStyle().layers;
+  // Satellite photography is the ground surface. Keep vector roads and labels above it.
+  map.addSource('yakima-imagery',{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,attribution:'Imagery © Esri, Maxar, Earthstar Geographics, and the GIS User Community'});
+  map.addLayer({id:'yakima-satellite',type:'raster',source:'yakima-imagery',paint:{'raster-opacity':1,'raster-saturation':-0.04,'raster-contrast':0.05,'raster-brightness-min':0.01,'raster-brightness-max':1}},styleLayers[0]?.id);
+  // County orthophotography is the primary aerial layer; Esri imagery remains beneath it as fallback.
+  map.addSource('yakima-county-2021-orthos',{type:'raster',tiles:['https://maps.yakimacounty.us/server/rest/services/Imagery/2021_Orthophotography/MapServer/tile/{z}/{y}/{x}'],tileSize:256,attribution:'Yakima County GIS · 2021 Orthophotography'});
+  map.addLayer({id:'yakima-county-2021-orthos',type:'raster',source:'yakima-county-2021-orthos',paint:{'raster-opacity':1,'raster-fade-duration':180}},styleLayers[0]?.id);
+  // USDA/County 2023 NAIP imagery is a newer, wider-coverage comparison layer.
+  // It is kept switchable because 2021 county orthophotos have finer local detail.
+  map.addSource('yakima-naip-2023',{type:'raster',tiles:['https://maps.yakimacounty.us/server/rest/services/Imagery/NAIP2023/MapServer/tile/{z}/{y}/{x}'],tileSize:256,attribution:'Yakima County GIS · NAIP 2023'});
+  map.addLayer({id:'yakima-naip-2023',type:'raster',source:'yakima-naip-2023',layout:{visibility:'none'},paint:{'raster-opacity':1,'raster-fade-duration':160}},styleLayers[0]?.id);
+  for(const layer of styleLayers){
+    if(layer.type==='background') map.setLayoutProperty(layer.id,'visibility','none');
+    if(layer.type==='fill' && !/(water|road|transportation|bridge|tunnel)/i.test(layer.id)){
+      map.setLayoutProperty(layer.id,'visibility','none');
+    }
+  }
+  // OpenFreeMap vector tiles include real OSM building polygons and available render heights.
+  map.addSource('yakima-building-data',{type:'vector',url:'https://tiles.openfreemap.org/planet',attribution:'© OpenStreetMap contributors (ODbL) · OpenFreeMap'});
+  map.addLayer({
+    id:'yakima-3d-buildings',source:'yakima-building-data', 'source-layer':'building',type:'fill-extrusion',minzoom:14.5,
+    filter:['!=',['get','hide_3d'],true],
+    paint:{
+      'fill-extrusion-color':['case',['all',['has','colour'],['!=',['get','colour'],'']],['get','colour'],['interpolate',['linear'],['coalesce',['to-number',['get','render_height']],8],0,'#aa9581',12,'#a48e7e',35,'#77717a',100,'#575c6c']],
+      'fill-extrusion-height':['interpolate',['linear'],['zoom'],14.5,0,15.5,['max',3,['coalesce',['to-number',['get','render_height']],['to-number',['get','height']],['*',['to-number',['coalesce',['get','building:levels'],1]],3.2],4]]],
+      'fill-extrusion-base':['coalesce',['to-number',['get','render_min_height']],0],
+      'fill-extrusion-opacity':0.97,'fill-extrusion-vertical-gradient':true
+    }
+  },firstSymbolLayer());
+
+  // Business/venue names use real OSM POI records at their mapped coordinates.
+  map.addLayer({
+    id:'yakima-real-business-names',source:'yakima-building-data','source-layer':'poi',type:'symbol',minzoom:15.3,
+    filter:['has','name'],
+    layout:{
+      'text-field':['coalesce',['get','name_en'],['get','name']],
+      'text-font':['Open Sans Semibold','Arial Unicode MS Bold'],
+      'text-size':['interpolate',['linear'],['zoom'],15.3,9,17,11,19,13],
+      'text-max-width':13,'text-padding':3,'text-offset':[0,0.55],
+      'text-allow-overlap':false,'text-ignore-placement':false,
+      'symbol-sort-key':['coalesce',['get','rank'],99]
+    },
+    paint:{'text-color':'#fff4d6','text-halo-color':'#101521','text-halo-width':1.5,'text-halo-blur':0.25}
+  },firstSymbolLayer());
+
+  // Billboard points are not fabricated: this layer is populated only from real OSM records.
+  map.addSource('yakima-mapped-billboards',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
+  makeBillboardIcon();
+  map.addLayer({
+    id:'yakima-billboard-markers',source:'yakima-mapped-billboards',type:'symbol',minzoom:15.2,
+    layout:{
+      'icon-image':'yakima-billboard-icon','icon-size':['interpolate',['linear'],['zoom'],15.2,0.32,17,0.48,19,0.62],
+      'icon-anchor':'bottom','icon-allow-overlap':false,
+      'text-field':['coalesce',['get','message'],['get','advertiser'],['get','operator'],'MAPPED BILLBOARD'],
+      'text-font':['Open Sans Semibold','Arial Unicode MS Bold'],'text-size':9,
+      'text-offset':[0,1.25],'text-anchor':'top','text-max-width':16,'text-optional':true
+    },
+    paint:{'text-color':'#ffe0a4','text-halo-color':'#101521','text-halo-width':1.7}
+  },firstSymbolLayer());
+
+  // 2023 assessor building outlines are an independent local reference layer.
+  // They are shown only when requested and are fetched for the current viewport.
+  map.addSource('yakima-2023-footprint-outline',{type:'geojson',data:{type:'FeatureCollection',features:[]},attribution:'Yakima County Assessor · Building Footprints 2023'});
+  map.addLayer({id:'yakima-2023-footprints-fill',type:'fill',source:'yakima-2023-footprint-outline',minzoom:15.2,paint:{'fill-color':'#d7c7ad','fill-opacity':0.13}});
+  map.addLayer({id:'yakima-2023-footprints-line',type:'line',source:'yakima-2023-footprint-outline',minzoom:15.2,paint:{'line-color':'#ffdcaa','line-width':1.05,'line-opacity':0.92}});
+  // County assessor polygons are real building footprints. They have no Z values,
+  // so the fallback massing is deliberately low and visibly neutral rather than
+  // pretending the county supplied surveyed heights. OSM 3D attributes remain above.
+  map.addLayer({id:'yakima-county-building-massing',type:'fill-extrusion',source:'yakima-2023-footprint-outline',minzoom:15.2,
+    paint:{'fill-extrusion-color':'#827f78','fill-extrusion-height':6.2,'fill-extrusion-base':0,'fill-extrusion-opacity':0.88,'fill-extrusion-vertical-gradient':true}},'yakima-3d-buildings');
+  map.setLayoutProperty('yakima-county-building-massing','visibility','visible');
+  map.setLayoutProperty('yakima-2023-footprints-fill','visibility','none');
+  map.setLayoutProperty('yakima-2023-footprints-line','visibility','none');
+
+  // Elevation model gives the surrounding valley and hills real terrain relief.
+  map.addSource('yakima-terrain-dem',{type:'raster-dem',tiles:['https://elevation-tiles-prod.s3.amazonaws.com/terrarium/{z}/{x}/{y}.png'],tileSize:256,maxzoom:15,encoding:'terrarium',attribution:'Terrain elevation data © AWS Terrain Tiles'});
+  map.setTerrain({source:'yakima-terrain-dem',exaggeration:1.08});
+  map.setLight({anchor:'viewport',color:'#fff0dc',intensity:0.42,position:[1.5,210,55]});
+  map.addSource('yakima-city-boundary',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
+  map.addLayer({id:'yakima-boundary-glow',type:'line',source:'yakima-city-boundary',paint:{'line-color':'#ff4f87','line-width':5,'line-opacity':0.2,'line-blur':3}});
+  map.addLayer({id:'yakima-boundary-line',type:'line',source:'yakima-city-boundary',paint:{'line-color':'#ff79a4','line-width':2,'line-dasharray':[2,2],'line-opacity':0.9}});
+  loadCityBoundary();
 }
-function update(dt){if(!started)return;input();
- for(const c of cars){if(!c.traffic)continue;c.x+=Math.cos(c.a)*c.speed;c.y+=Math.sin(c.a)*c.speed;if(c.x<100||c.x>world.w-100||c.y<100||c.y>world.h-100){c.a+=Math.PI/2;c.x=clamp(c.x,100,world.w-100);c.y=clamp(c.y,100,world.h-100)}}
- for(const p of people){p.x+=Math.cos(p.a)*p.s;p.y+=Math.sin(p.a)*p.s;if(Math.random()<.008)p.a+=Math.random()*2-1;let park=parks.find(k=>p.x>k.x&&p.x<k.x+k.w&&p.y>k.y&&p.y<k.y+k.h);if(!park){p.a+=Math.PI+Math.random()}}
- cam.x+=(player.x-cam.x)*.12;cam.y+=(player.y-cam.y)*.12;gameTime=(gameTime+dt*.035)%24;
- let {best,bd}=nearestLandmark();let area=bd<210?best.name:(roadAt(player.x,player.y)?.name||'Yakima Valley');document.getElementById('place').textContent=area.toUpperCase();document.getElementById('street').textContent=player.car?'Driving • '+Math.round(Math.abs(player.car.speed)*12)+' mph':'On foot • Free roam';
- if(area!==lastArea&&bd<210){lastArea=area;say('DISCOVERED • '+area.toUpperCase());rep+=10;document.getElementById('rep').textContent=rep}
- let target=missionList[mission];if(dist(player.x,player.y,target.x,target.y)<115){rep+=100;document.getElementById('rep').textContent=rep;mission=(mission+1)%missionList.length;say('JOB COMPLETE  +100 REP');}
- document.getElementById('missionText').textContent=missionList[mission].text;document.getElementById('vehicle').textContent=player.car?'PERSONAL RIDE':'ON FOOT';
- let hh=Math.floor(gameTime),mm=Math.floor((gameTime-hh)*60);document.getElementById('clock').textContent=String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0');
- if(toastTimer>0){toastTimer-=dt;if(toastTimer<=0)document.getElementById('toast').style.opacity=0}
+function makeBillboardIcon(){
+  if(map.hasImage('yakima-billboard-icon')) return;
+  const c=document.createElement('canvas'); c.width=96; c.height=112;
+  const g=c.getContext('2d');
+  g.scale(2,2);
+  // A small 3D billboard pictogram; its position and any printed content come from mapped data.
+  g.shadowColor='#000';g.shadowBlur=5;g.shadowOffsetY=2;
+  g.fillStyle='#b7c3cf';g.fillRect(23,51,4,48);g.fillRect(67,51,4,48);
+  g.fillStyle='#303744';g.fillRect(8,8,80,51);
+  g.fillStyle='#e2e8ed';g.fillRect(12,12,72,43);
+  g.strokeStyle='#fff';g.lineWidth=1.3;g.strokeRect(8.7,8.7,78.6,49.6);
+  g.shadowBlur=0;g.shadowOffsetY=0;
+  g.fillStyle='#d1d8df';g.fillRect(15,61,8,4);g.fillRect(65,61,8,4);
+  g.fillStyle='#27313e';g.fillRect(42,62,12,30);
+  g.fillStyle='#f2b65c';g.fillRect(44,65,8,23);
+  map.addImage('yakima-billboard-icon',c,{pixelRatio:2});
 }
-function drawRoad(r){ctx.lineCap='butt';ctx.strokeStyle='#292d2e';ctx.lineWidth=r.w+9;ctx.beginPath();ctx.moveTo(r.x1,r.y1);ctx.lineTo(r.x2,r.y2);ctx.stroke();ctx.strokeStyle='#555453';ctx.lineWidth=r.w;ctx.stroke();ctx.strokeStyle='#b8a77b';ctx.lineWidth=2;ctx.setLineDash([24,25]);ctx.beginPath();ctx.moveTo(r.x1,r.y1);ctx.lineTo(r.x2,r.y2);ctx.stroke();ctx.setLineDash([])}
-function draw(){ctx.clearRect(0,0,W,H);let zoom=Math.min(W/1050,H/720,1.25);if(W<650)zoom*=.88;ctx.save();ctx.translate(W/2,H/2);ctx.scale(zoom,zoom);ctx.translate(-cam.x,-cam.y);
- // valley ground
- ctx.fillStyle='#8a8069';ctx.fillRect(0,0,world.w,world.h);
- // subtle terrain patches
- for(let i=0;i<35;i++){let x=(i*761)%world.w,y=(i*991)%world.h;ctx.fillStyle=i%2?'#91866d':'#827b68';ctx.fillRect(x,y,220,150)}
- // river and banks, east of downtown
- ctx.fillStyle='#607c7b';ctx.beginPath();ctx.moveTo(3600,0);ctx.bezierCurveTo(3450,900,3860,1350,3650,2200);ctx.bezierCurveTo(3550,2900,3930,3400,3780,4300);ctx.lineTo(4180,4300);ctx.bezierCurveTo(4300,3350,3980,2800,4100,2100);ctx.bezierCurveTo(4290,1300,3900,800,4050,0);ctx.closePath();ctx.fill();
- ctx.strokeStyle='#8fa59a';ctx.lineWidth=7;ctx.stroke();
- for(const p of parks){ctx.fillStyle='#60785b';ctx.fillRect(p.x,p.y,p.w,p.h);ctx.strokeStyle='#9ca47b';ctx.lineWidth=5;ctx.strokeRect(p.x+4,p.y+4,p.w-8,p.h-8);}
- for(const b of buildings){ctx.fillStyle='#0003';ctx.fillRect(b.x+7,b.y+8,b.w,b.h);ctx.fillStyle=b.type==='warehouse'?'#9a8e7a':['#c2b39a','#a99c89','#b9ad98','#9d9b8c'][Math.floor((b.x+b.y)%4)];ctx.fillRect(b.x,b.y,b.w,b.h);ctx.fillStyle='#d9cbb2';ctx.fillRect(b.x+5,b.y+5,b.w-10,5);ctx.fillStyle='#5d6663';for(let wx=b.x+12;wx<b.x+b.w-8;wx+=19)ctx.fillRect(wx,b.y+17,7,7)}
- for(const t of parkTrees){ctx.fillStyle='#405b45';ctx.beginPath();ctx.arc(t.x,t.y,t.r,0,6.28);ctx.fill()}\n for(const r of roads)drawRoad(r);
- // freeway median
- ctx.strokeStyle='#a9a18d';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(3500,650);ctx.lineTo(3500,3850);ctx.stroke();
- // park paths
- for(const p of parks){ctx.strokeStyle='#c7bda0';ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(p.x+20,p.y+p.h*.55);ctx.lineTo(p.x+p.w*.8,p.y+p.h*.48);ctx.stroke()}
- // landmark markers
- for(const l of landmarks){ctx.fillStyle='#e7d5b4';ctx.beginPath();ctx.arc(l.x,l.y,8,0,6.28);ctx.fill();ctx.strokeStyle='#422f29';ctx.lineWidth=3;ctx.stroke();ctx.font='bold 17px Arial';ctx.fillStyle='#191b1a';ctx.fillText(l.name,l.x+13,l.y-12)}
- // traffic and player's ride
- for(const c of cars){ctx.save();ctx.translate(c.x,c.y);ctx.rotate(c.a);ctx.fillStyle='#0005';ctx.fillRect(-25,-11,55,27);ctx.fillStyle=c.color;ctx.fillRect(-24,-10,48,20);ctx.fillStyle='#252e32';ctx.fillRect(-9,-8,19,16);ctx.fillStyle='#e6d6ae';ctx.fillRect(18,-7,5,5);ctx.fillRect(18,2,5,5);ctx.restore()}
- for(const p of people){ctx.fillStyle='#272523';ctx.beginPath();ctx.arc(p.x,p.y,5,0,6.28);ctx.fill();ctx.fillStyle='#d6bda1';ctx.beginPath();ctx.arc(p.x,p.y-2,3,0,6.28);ctx.fill()}
- if(!player.car){ctx.save();ctx.translate(player.x,player.y);ctx.rotate(player.a);ctx.fillStyle='#0005';ctx.beginPath();ctx.ellipse(3,6,10,6,0,0,6.28);ctx.fill();ctx.fillStyle='#e0c5a1';ctx.beginPath();ctx.arc(0,0,7,0,6.28);ctx.fill();ctx.fillStyle='#273c43';ctx.fillRect(-5,5,10,13);ctx.restore()}
- // player locator halo
- ctx.strokeStyle='#f2e8d4';ctx.lineWidth=2;ctx.beginPath();ctx.arc(player.x,player.y,24,0,6.28);ctx.stroke();
- ctx.restore();
- // minimap
- mx.clearRect(0,0,296,232);mx.fillStyle='#716d5c';mx.fillRect(0,0,296,232);mx.fillStyle='#55716e';mx.fillRect(194,0,28,232);
- mx.fillStyle='#54704f';for(const p of parks)mx.fillRect(p.x/world.w*296,p.y/world.h*232,p.w/world.w*296,p.h/world.h*232);
- mx.strokeStyle='#b6ae9c';mx.lineWidth=2;for(const r of roads){mx.beginPath();mx.moveTo(r.x1/world.w*296,r.y1/world.h*232);mx.lineTo(r.x2/world.w*296,r.y2/world.h*232);mx.stroke()}
- mx.fillStyle='#ed5a4f';mx.beginPath();mx.arc(player.x/world.w*296,player.y/world.h*232,5,0,6.28);mx.fill();
- mx.strokeStyle='#fff';mx.lineWidth=1;mx.strokeRect(1,1,294,230);
+function scheduleBillboardLoad(force=false){
+  if(!mapReady || !billboardsOn || !map.getSource('yakima-mapped-billboards')) return;
+  const z=map.getZoom();
+  if(z<15.2){map.getSource('yakima-mapped-billboards').setData({type:'FeatureCollection',features:[]});return;}
+  const center=map.getCenter();
+  const moved=!billboardLastCenter || center.distanceTo(billboardLastCenter)>420 || Math.abs(z-billboardLastZoom)>0.55;
+  if(!force && !moved) return;
+  clearTimeout(billboardTimer);
+  billboardTimer=setTimeout(loadMappedBillboards,700);
 }
-let prev=performance.now();function loop(t){let dt=Math.min((t-prev)/1000,.04);prev=t;update(dt);draw();requestAnimationFrame(loop)}requestAnimationFrame(loop);
-addEventListener('keydown',e=>{keys[e.key]=true;if(e.key==='e'||e.key==='E')toggleCar();if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault()});
-addEventListener('keyup',e=>keys[e.key]=false);
-document.querySelectorAll('[data-k]').forEach(b=>{let k=b.dataset.k;b.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true;if(k==='e')toggleCar()});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false))});
-})();
+async function loadMappedBillboards(){
+  if(billboardFetchBusy || !billboardsOn || map.getZoom()<15.2) return;
+  billboardFetchBusy=true;
+  if(billboardAbort) billboardAbort.abort();
+  billboardAbort=new AbortController();
+  const bounds=map.getBounds(), c=map.getCenter(), z=map.getZoom();
+  const south=bounds.getSouth().toFixed(6),west=bounds.getWest().toFixed(6),north=bounds.getNorth().toFixed(6),east=bounds.getEast().toFixed(6);
+  const query=`[out:json][timeout:18];(nwr["advertising"="billboard"](${south},${west},${north},${east});nwr["man_made"="advertising"](${south},${west},${north},${east}););out center tags;`;
+  try{
+    let data=null, lastError=null;
+    for(const endpoint of OVERPASS_ENDPOINTS){
+      try{
+        const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:'data='+encodeURIComponent(query),signal:billboardAbort.signal});
+        if(!res.ok) throw new Error('Overpass returned '+res.status);
+        data=await res.json();break;
+      }catch(err){lastError=err;if(err.name==='AbortError')throw err;}
+    }
+    if(!data) throw lastError||new Error('No billboard data endpoint responded');
+    const features=[];
+    for(const e of (data.elements||[])){
+      const lon=e.type==='node'?e.lon:e.center?.lon,lat=e.type==='node'?e.lat:e.center?.lat;
+      if(!Number.isFinite(lon)||!Number.isFinite(lat)) continue;
+      const t=e.tags||{};
+      features.push({type:'Feature',id:`${e.type}/${e.id}`,geometry:{type:'Point',coordinates:[lon,lat]},properties:{...t,osm_id:e.id,osm_type:e.type}});
+    }
+    map.getSource('yakima-mapped-billboards').setData({type:'FeatureCollection',features});
+    billboardLastCenter=c;billboardLastZoom=z;
+    if(features.length) console.info(`Loaded ${features.length} mapped Yakima advertising structures`);
+  }catch(err){if(err.name!=='AbortError')console.warn('Mapped billboard layer unavailable:',err);}
+  finally{
+    billboardFetchBusy=false;
+    if(billboardsOn){const now=map.getCenter();if(now.distanceTo(c)>420||Math.abs(map.getZoom()-z)>0.55)scheduleBillboardLoad(true);}
+  }
+}
+function walkCoords(coords, cb){
+  if(!Array.isArray(coords)) return;
+  if(typeof coords[0]==='number' && typeof coords[1]==='number'){cb(coords);return;}
+  for(const c of coords) walkCoords(c,cb);
+}
+function scheduleFootprintLoad(force=false){
+  if(!mapReady || !countyFootprintsOn || !map.getSource('yakima-2023-footprint-outline')) return;
+  const zoom=map.getZoom();
+  if(zoom<15.2){map.getSource('yakima-2023-footprint-outline').setData({type:'FeatureCollection',features:[]});return;}
+  const center=map.getCenter();
+  const moved=!footprintLastCenter || center.distanceTo(footprintLastCenter)>220 || Math.abs(zoom-footprintLastZoom)>0.65;
+  if(!force && !moved) return;
+  clearTimeout(footprintTimer);
+  footprintTimer=setTimeout(loadCountyFootprints,450);
+}
+async function loadCountyFootprints(){
+  if(footprintFetchBusy || !countyFootprintsOn || map.getZoom()<15.2) return;
+  footprintFetchBusy=true;
+  const source=map.getSource('yakima-2023-footprint-outline');
+  const bounds=map.getBounds();
+  const requestedCenter=map.getCenter();
+  const requestedZoom=map.getZoom();
+  const geometry=[bounds.getWest(),bounds.getSouth(),bounds.getEast(),bounds.getNorth()].join(',');
+  const allFeatures=[];
+  try{
+    // The County service caps each response at 2,000 features. Page visible-area requests only.
+    for(let offset=0;offset<8000;offset+=2000){
+      const params=new URLSearchParams({
+        where:'1=1',geometry,geometryType:'esriGeometryEnvelope',inSR:'4326',
+        spatialRel:'esriSpatialRelIntersects',outFields:'OBJECTID,outline_id,Parcels_Di,status',
+        returnGeometry:'true',outSR:'4326',f:'geojson',resultRecordCount:'2000',resultOffset:String(offset)
+      });
+      const response=await fetch(COUNTY_FOOTPRINT_URL+'?'+params.toString());
+      if(!response.ok) throw new Error('County footprint service returned '+response.status);
+      const data=await response.json();
+      if(data.error) throw new Error(data.error.message||'County footprint query failed');
+      const page=data.features||[];
+      allFeatures.push(...page);
+      if(page.length<2000) break;
+    }
+    source.setData({type:'FeatureCollection',features:allFeatures});
+    footprintLastCenter=requestedCenter; footprintLastZoom=requestedZoom;
+    if(allFeatures.length) toast('County assessor building footprints loaded',1700);
+    else toast('No county building outlines returned for this view',2200);
+  }catch(e){
+    console.warn('County building footprints unavailable:',e);
+    toast('County footprint overlay could not load. 3D map remains available.',3000);
+  }finally{
+    footprintFetchBusy=false;
+    if(countyFootprintsOn){
+      const now=map.getCenter();
+      if(now.distanceTo(requestedCenter)>220 || Math.abs(map.getZoom()-requestedZoom)>0.65) scheduleFootprintLoad(true);
+    }
+  }
+}
+
+async function loadCityBoundary(){
+  try{
+    const controller=new AbortController(); const timeout=setTimeout(()=>controller.abort(),12000);
+    const response=await fetch(BOUNDARY_URL,{signal:controller.signal,mode:'cors'}); clearTimeout(timeout);
+    if(!response.ok) throw new Error('Boundary service unavailable');
+    const raw=await response.json();
+    const features=(raw.features||[]).filter(f=>String(f.properties?.NAME||'').toLowerCase().includes('yakima'));
+    if(!features.length) throw new Error('Yakima boundary was not returned');
+    const fc={type:'FeatureCollection',features}; map.getSource('yakima-city-boundary').setData(fc);
+    const b=new maplibregl.LngLatBounds();
+    for(const f of features) walkCoords(f.geometry?.coordinates,p=>b.extend(p));
+    if(!b.isEmpty()){
+      cityBounds=b;
+      $('cityBtn').classList.add('active');
+      toast('official yakima city-limit outline loaded',1800);
+    }
+  }catch(e){console.warn('City-limit boundary could not load:',e);}
+}
+map.on('load',()=>{
+  try{addRealWorldLayers();mapReady=true;$('loading').classList.add('hide');setTimeout(()=>$('loading').remove(),750);scheduleBillboardLoad(true);toast('yakima map loaded · real mapped data layers active',3000);}
+  catch(e){console.error(e);$('loading').classList.add('hide');toast('map opened, but one 3d layer did not load');}
+});
+map.on('error',e=>{if(e?.error) console.warn('Map tile:',e.error.message);});
+map.on('moveend',()=>{scheduleFootprintLoad(false);scheduleBillboardLoad(false);});
+
+function setJoy(x,y){
+  const max=43; const len=Math.hypot(x,y); if(len>1){x/=len;y/=len;}
+  joy.x=x;joy.y=y;
+  $('knob').style.transform=`translate(${x*max}px,${y*max}px)`;
+}
+const joyEl=$('joy');
+function joyPointer(e){const r=joyEl.getBoundingClientRect();const cx=r.left+r.width/2,cy=r.top+r.height/2;setJoy((e.clientX-cx)/(r.width*.36),(e.clientY-cy)/(r.height*.36));}
+joyEl.addEventListener('pointerdown',e=>{joyEl.setPointerCapture(e.pointerId);joyPointer(e);});
+joyEl.addEventListener('pointermove',e=>{if(e.buttons||e.pressure>0)joyPointer(e);});
+for(const ev of ['pointerup','pointercancel','lostpointercapture'])joyEl.addEventListener(ev,()=>setJoy(0,0));
+function bindHold(id,down,up){const el=$(id);el.addEventListener('pointerdown',e=>{e.preventDefault();el.setPointerCapture(e.pointerId);down();});for(const ev of ['pointerup','pointercancel','lostpointercapture'])el.addEventListener(ev,up);}
+bindHold('gas',()=>gasHeld=true,()=>gasHeld=false);
+bindHold('brake',()=>brakeHeld=true,()=>brakeHeld=false);
+window.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();if(e.key==='ArrowUp'||e.key==='w')gasHeld=true;if(e.key===' ')brakeHeld=true;if(e.key==='ArrowLeft'||e.key==='a')joy.x=-1;if(e.key==='ArrowRight'||e.key==='d')joy.x=1;if(e.key==='ArrowDown'||e.key==='s')joy.y=1;});
+window.addEventListener('keyup',e=>{if(e.key==='ArrowUp'||e.key==='w')gasHeld=false;if(e.key===' ')brakeHeld=false;if(['ArrowLeft','ArrowRight','a','d'].includes(e.key))joy.x=0;if(['ArrowDown','s'].includes(e.key))joy.y=0;});
+
+function tick(now){
+  const dt=Math.min((now-lastFrame)/1000,.05);lastFrame=now;
+  if(mapReady){
+    const throttle=Math.max(0,-joy.y)+(gasHeld?1:0);
+    const reverse=Math.max(0,joy.y)+(brakeHeld?0.0:0);
+    const target=brakeHeld?0:(throttle>0?Math.min(27,throttle*27):(reverse>0?-Math.min(7,reverse*7):0));
+    const response=brakeHeld?5.5:(Math.abs(target)>Math.abs(player.speed)?1.5:2.2);
+    player.speed+=(target-player.speed)*Math.min(1,response*dt);
+    const steering=Math.max(-1,Math.min(1,joy.x));
+    if(Math.abs(player.speed)>.15) player.heading=(player.heading+steering*(30+Math.abs(player.speed)*2.15)*dt*Math.sign(player.speed)+360)%360;
+    const distance=player.speed*dt;
+    const headingRad=player.heading*Math.PI/180;
+    const north=Math.cos(headingRad)*distance, east=Math.sin(headingRad)*distance;
+    player.lat+=north/111320;
+    player.lng+=east/(111320*Math.cos(player.lat*Math.PI/180));
+    if(now-lastRender>32){
+      if(followCam){map.setCenter([player.lng,player.lat]);map.setBearing(player.heading);}
+      lastRender=now;
+      $('speed').textContent=Math.round(Math.abs(player.speed)*2.23694);
+      const dirs=['N','NE','E','SE','S','SW','W','NW'];$('heading').textContent=dirs[Math.round(player.heading/45)%8];
+      $('coords').textContent=`${player.lat.toFixed(3)} · ${player.lng.toFixed(3)}`;
+      const nearStart=Math.hypot((player.lat-START[1])*111320,(player.lng-START[0])*111320*Math.cos(player.lat*Math.PI/180));
+      $('location').textContent=nearStart<650?'DOWNTOWN YAKIMA':`YAKIMA · ${player.lat.toFixed(4)}, ${player.lng.toFixed(4)}`;
+    }
+  }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+
+$('satBtn').addEventListener('click',()=>{satelliteOn=!satelliteOn;for(const id of ['yakima-satellite','yakima-county-2021-orthos'])if(map.getLayer(id))map.setLayoutProperty(id,'visibility',satelliteOn?'visible':'none');$('satBtn').classList.toggle('active',satelliteOn);});
+$('naipBtn').addEventListener('click',()=>{naipOn=!naipOn;if(map.getLayer('yakima-naip-2023'))map.setLayoutProperty('yakima-naip-2023','visibility',naipOn?'visible':'none');$('naipBtn').classList.toggle('active',naipOn);toast(naipOn?'2023 NAIP aerial imagery enabled':'2023 NAIP imagery hidden',1800);});
+$('businessBtn').addEventListener('click',()=>{businessNamesOn=!businessNamesOn;if(map.getLayer('yakima-real-business-names'))map.setLayoutProperty('yakima-real-business-names','visibility',businessNamesOn?'visible':'none');$('businessBtn').classList.toggle('active',businessNamesOn);});
+$('billboardBtn').addEventListener('click',()=>{billboardsOn=!billboardsOn;if(map.getLayer('yakima-billboard-markers'))map.setLayoutProperty('yakima-billboard-markers','visibility',billboardsOn?'visible':'none');$('billboardBtn').classList.toggle('active',billboardsOn);if(billboardsOn){scheduleBillboardLoad(true);toast('Loading only billboards mapped at real coordinates',2200);}else{clearTimeout(billboardTimer);toast('Mapped billboard markers hidden',1500);}});
+$('streetViewBtn').addEventListener('click',()=>{const c=map.getCenter();const url=`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${c.lat.toFixed(6)},${c.lng.toFixed(6)}`;window.open(url,'_blank','noopener');});
+$('footprintsBtn').addEventListener('click',()=>{countyFootprintsOn=!countyFootprintsOn;for(const id of ['yakima-2023-footprints-fill','yakima-2023-footprints-line'])if(map.getLayer(id))map.setLayoutProperty(id,'visibility',countyFootprintsOn?'visible':'none');$('footprintsBtn').classList.toggle('active',countyFootprintsOn);if(countyFootprintsOn){scheduleFootprintLoad(true);toast('Loading county assessor building footprints');}else{clearTimeout(footprintTimer);toast('2023 footprint overlay hidden');}});
+$('buildBtn').addEventListener('click',()=>{buildingsOn=!buildingsOn;for(const id of ['yakima-3d-buildings','yakima-county-building-massing'])if(map.getLayer(id))map.setLayoutProperty(id,'visibility',buildingsOn?'visible':'none');$('buildBtn').classList.toggle('active',buildingsOn);});
+$('terrainBtn').addEventListener('click',()=>{terrainOn=!terrainOn;try{if(map.getSource('yakima-terrain-dem'))map.setTerrain(terrainOn?{source:'yakima-terrain-dem',exaggeration:1.45}:null);}catch(e){console.warn(e)}$('terrainBtn').classList.toggle('active',terrainOn);});
+$('cityBtn').addEventListener('click',()=>{if(cityBounds){followCam=false;map.fitBounds(cityBounds,{padding:{top:80,bottom:130,left:35,right:35},duration:0,maxZoom:14.3});$('viewBtn').textContent='FREE CAM';toast('full official city limits');}else{map.flyTo({center:START,zoom:13.2,pitch:35,duration:0});toast('city boundary is still loading. showing the yakima area.');}});
+$('homeBtn').addEventListener('click',()=>{player={lng:START[0],lat:START[1],heading:0,speed:0};setJoy(0,0);followCam=true;map.flyTo({center:START,zoom:16.2,pitch:58,bearing:0,duration:0});$('viewBtn').textContent='CHASE CAM';toast('back in downtown yakima');});
+$('viewBtn').addEventListener('click',()=>{followCam=!followCam;$('viewBtn').textContent=followCam?'CHASE CAM':'FREE CAM';if(followCam){map.easeTo({center:[player.lng,player.lat],bearing:player.heading,pitch:58,duration:0});}else{map.easeTo({pitch:42,duration:0});}toast(followCam?'camera follows your car':'free camera · drag the map');});
+$('helpBtn').addEventListener('click',()=>toast('DRIVE: left joystick steers and accelerates. County aerial imagery is the ground reference. 3D buildings combine OpenStreetMap geometry and available height tags with county assessor footprints. County footprints have no surveyed height values, so unmatched structures use neutral low-rise massing. Business names and billboards appear only where mapped. STREET VIEW opens Google Maps at the current coordinates.',10500));
+
+// The map uses geographic coordinates, official county building outlines, county aerial imagery, OpenStreetMap 3D building attributes, and mapped advertising records when present. It does not fabricate missing billboards or façade scans.
 </script>
-</body></html>
+</body>
+</html>
